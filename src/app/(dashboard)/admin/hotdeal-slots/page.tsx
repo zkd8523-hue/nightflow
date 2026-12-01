@@ -31,6 +31,7 @@ interface RawPartner {
     name: string | null;
     display_name: string | null;
     instagram: string | null;
+    last_seen_at: string | null;
   } | null;
 }
 
@@ -70,7 +71,7 @@ export default async function AdminHotdealSlotsPage({
   const { data: clubsRaw } = await supabase
     .from("clubs")
     .select(
-      "id, name, area, partners:club_partners(md_id, user:users!club_partners_md_id_fkey(id, name, display_name, instagram))"
+      "id, name, area, partners:club_partners(md_id, user:users!club_partners_md_id_fkey(id, name, display_name, instagram, last_seen_at))"
     )
     .is("deleted_at", null)
     .order("area", { ascending: true })
@@ -101,8 +102,11 @@ export default async function AdminHotdealSlotsPage({
         id: p.user.id,
         name: pickName(p.user.name, p.user.display_name),
         instagram: p.user.instagram,
+        lastSeenAt: p.user.last_seen_at,
       });
     }
+    // 최근 접속순 정렬 (접속 기록 없는 MD는 맨 뒤) — 맨 앞이 일괄 자동 배정 대상
+    partners.sort((a, b) => (b.lastSeenAt ?? "").localeCompare(a.lastSeenAt ?? ""));
     return { id: c.id, name: c.name, area: c.area, partners };
   });
 

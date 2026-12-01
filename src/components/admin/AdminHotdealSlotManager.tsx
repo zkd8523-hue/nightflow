@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Loader2, UserCheck, X, ChevronDown, Search } from "lucide-react";
+import { Loader2, UserCheck, X, ChevronDown, Search, Zap } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { createClient } from "@/lib/supabase/client";
 
@@ -11,6 +11,18 @@ export interface PartnerMd {
   id: string;
   name: string;
   instagram: string | null;
+  lastSeenAt: string | null;
+}
+
+// "3시간 전" 형태의 최근 접속 표시
+function formatLastSeen(iso: string | null): string {
+  if (!iso) return "접속 기록 없음";
+  const min = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+  if (min < 1) return "방금 접속";
+  if (min < 60) return `${min}분 전 접속`;
+  const hr = Math.floor(min / 60);
+  if (hr < 24) return `${hr}시간 전 접속`;
+  return `${Math.floor(hr / 24)}일 전 접속`;
 }
 
 // 검색 가능한 MD 콤보박스 — 닫혀있을 땐 반복 placeholder 없이 깔끔하게,
@@ -116,6 +128,9 @@ function MdCombobox({
                   {md.instagram && (
                     <span className="text-muted-foreground ml-1">@{md.instagram}</span>
                   )}
+                  <span className="block text-[11px] text-muted-foreground font-normal">
+                    {formatLastSeen(md.lastSeenAt)}
+                  </span>
                 </button>
               ))
             )}
@@ -204,6 +219,46 @@ export function AdminHotdealSlotManager({ clubs, slotByClub, selectedWeek, weekO
 
   const assignedCount = clubs.filter((c) => slotByClub[c.id]).length;
 
+  // 일괄 자동 배정 대상: 빈 슬롯 + 접속 기록 있는 파트너가 있는 클럽 → 최근 접속 MD
+  const autoTargets = clubs
+    .filter((c) => !slotByClub[c.id] && c.partners[0]?.lastSeenAt)
+    .map((c) => ({ club: c, md: c.partners[0] }));
+  const [bulkRunning, setBulkRunning] = useState(false);
+
+  const assignAllRecent = async () => {
+    if (autoTargets.length === 0) return;
+    const preview = autoTargets
+      .slice(0, 10)
+      .map((t) => `· ${t.club.name} → ${t.md.name} (${formatLastSeen(t.md.lastSeenAt)})`)
+      .join("\n");
+    const more = autoTargets.length > 10 ? `\n…외 ${autoTargets.length - 10}곳` : "";
+    if (!confirm(`빈 슬롯 ${autoTargets.length}곳을 최근 접속 파트너로 배정할까요?\n\n${preview}${more}`)) return;
+
+    setBulkRunning(true);
+    let ok = 0;
+    const failed: string[] = [];
+    for (const t of autoTargets) {
+      const { data, error } = await supabase.rpc("admin_assign_hotdeal_slot", {
+        p_club_id: t.club.id,
+        p_week_start: selectedWeek,
+        p_md_id: t.md.id,
+      });
+      const result = data as { success: boolean; error?: string } | null;
+      if (error || !result?.success) {
+        failed.push(`${t.club.name}: ${result?.error || error?.message || "실패"}`);
+      } else {
+        ok++;
+      }
+    }
+    setBulkRunning(false);
+    if (failed.length === 0) {
+      toast.success(`${ok}곳 배정 완료`);
+    } else {
+      toast.error(`${ok}곳 배정, ${failed.length}곳 실패 — ${failed.slice(0, 3).join(" / ")}`);
+    }
+    router.refresh();
+  };
+
   return (
     <div className="space-y-6">
       {/* 주차 선택 */}
@@ -223,6 +278,14 @@ export function AdminHotdealSlotManager({ clubs, slotByClub, selectedWeek, weekO
         <span className="text-muted-foreground text-sm">
           배정 {assignedCount} / 전체 {clubs.length}
         </span>
+        <button
+          onClick={assignAllRecent}
+          disabled={bulkRunning || autoTargets.length === 0}
+          className="ml-auto inline-flex items-center gap-1.5 bg-inverse text-inverse-foreground font-bold text-[12px] px-3.5 py-2 rounded-lg disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          {bulkRunning ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5" />}
+          빈 슬롯 최근 접속 파트너로 일괄 배정 ({autoTargets.length})
+        </button>
       </div>
 
       {/* 클럽 목록 */}
@@ -300,7 +363,8 @@ export function AdminHotdealSlotManager({ clubs, slotByClub, selectedWeek, weekO
 
       <p className="text-muted-foreground text-[12px] leading-relaxed">
         · 빈 슬롯에만 배정할 수 있어요. 이미 차지된 슬롯은 먼저 <b>해제</b>한 뒤 다시 배정하세요.<br />
-        · 배정된 파트너는 그 주에 다른 클럽 슬롯을 가질 수 없어요 (주당 1슬롯).<br />
+        · 일괄 배정은 클럽별 파트너 중 가장 최근에 접속한 1명으로 채워요. 접속 기록이 없는 클럽은 건너뛰어요.<br />
+        · 관리자 배정은 한 파트너가 같은 주에 여러 클럽 슬롯을 가질 수 있어요.<br />
         · 빈 슬롯을 그대로 두면 월요일 오후 6시 오픈 후 파트너가 선착순으로 차지할 수 있어요.
       </p>
     </div>
