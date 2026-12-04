@@ -10,7 +10,7 @@ type PinnedEntry = { id: string; until?: string; newBadge?: boolean };
 
 const PINNED_ENTRIES: PinnedEntry[] = [
   { id: "4004d7b6-b3d2-4ec4-8c42-32d82405ded0" }, // La Rosa (홍대) — 영구 고정
-  { id: "c99d9dc1-058f-4348-b795-cf0bc00d54d8", until: "2026-12-16", newBadge: true }, // Palace (강남) — 3주 NEW 상위노출
+  // Palace(강남) 3주 NEW 상위노출은 2026-12-04 운영자 요청으로 조기 종료.
 ];
 
 function isActive(e: PinnedEntry): boolean {
