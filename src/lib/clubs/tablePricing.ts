@@ -30,7 +30,7 @@ export function bookingFloor(area: string | null | undefined): number {
 // ⚠️ 폼의 CLUB_BUDGET_TIERS_OVERRIDE(ForeignRequestForm.tsx) 첫 값과 같아야 한다.
 export const CLUB_MIN_SPEND_OVERRIDE: Record<string, number> = {
   "4004d7b6-b3d2-4ec4-8c42-32d82405ded0": 150_000, // La Rosa
-  "cc7db051-b75d-4c1f-9f95-29f7d8ce70d7": 1_000_000, // DM SEOUL (2026-10-29)
+  "cc7db051-b75d-4c1f-9f95-29f7d8ce70d7": 550_000, // DM SEOUL (2026-12-04: 딥아이스 2병 + TC 5만)
   "6a19815e-c22b-4bc5-8bb5-dd84b872a7b4": 2_500_000, // +82 (2026-10-29)
 };
 

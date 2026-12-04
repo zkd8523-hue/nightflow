@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DM_SEOUL_ID } from "@/lib/clubs/gangnamPicks";
 import Link from "next/link";
 import { MapPin, ExternalLink, ArrowUpRight } from "lucide-react";
 import { DrinkMenuViewer } from "@/components/clubs/DrinkMenuViewer";
@@ -117,7 +118,19 @@ export function ForeignClubDetailPanel({
 
   return (
     <div>
-      {club.thumbnail_url && (
+      {/* DM SEOUL은 사진 대신 현장 영상 + 로고 배지(2026-12-04, DmSpotlight 팝업과 같은 소스).
+          좌우 화살표·스와이프는 "다음 클럽" 넘김이라 사진 안 캐러셀을 따로 두지 않는다. */}
+      {club.id === DM_SEOUL_ID ? (
+        <div className="relative w-full h-48 bg-black">
+          <video src="/promo/dm-seoul.mp4" poster="/promo/dm-seoul-poster.jpg" autoPlay muted loop playsInline preload="metadata"
+            className="h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+          {club.thumbnail_url && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={club.thumbnail_url} alt={`${name} logo`} className="absolute bottom-3 left-4 h-14 w-14 rounded-[14px] border-2 border-white object-cover shadow-lg" />
+          )}
+        </div>
+      ) : club.thumbnail_url && (
         <div className="relative w-full h-48">
           <Image src={club.thumbnail_url} alt={name} fill className="object-cover" sizes="(max-width: 640px) 100vw, 512px" />
         </div>

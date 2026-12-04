@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ForeignPageTracker } from "@/components/analytics/ForeignPageTracker";
 import { RealTablePrices, fetchRealTablePrices, realTablePricesJsonLd, realTablePricesFaqs } from "@/components/foreign/RealTablePrices";
 import { MarketFaq, marketFaqs } from "@/components/foreign/MarketFaq";
+import { DmSpotlight } from "@/components/foreign/DmSpotlight";
 
 export const metadata: Metadata = {
   title: {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
       "首爾夜店包廂價格 2026 — 23家真實酒單（50萬韓元起）",
   },
   description:
-    "首爾夜店包廂實際要花多少：梨泰院、弘大低消50萬韓元，江南多數夜店140萬韓元（DM SEOUL 100萬韓元），由各夜店真實酒單選酒湊滿。含套餐實價與內容，無中介費。",
+    "首爾夜店包廂實際要花多少：梨泰院、弘大低消50萬韓元，江南多數夜店140萬韓元（DM SEOUL 55萬韓元），由各夜店真實酒單選酒湊滿。含套餐實價與內容，無中介費。",
   // 包廂 우선(대만 실측 어휘), 桌位는 보조로 유지.
   keywords: [
     "首爾夜店包廂",
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "首爾夜店包廂價格 2026 — 23家真實酒單（50萬韓元起）",
-    description: "首爾夜店包廂實際要花多少：梨泰院、弘大低消50萬韓元，江南多數夜店140萬韓元（DM SEOUL 100萬韓元），由各夜店真實酒單選酒湊滿。含套餐實價與內容，無中介費。",
+    description: "首爾夜店包廂實際要花多少：梨泰院、弘大低消50萬韓元，江南多數夜店140萬韓元（DM SEOUL 55萬韓元），由各夜店真實酒單選酒湊滿。含套餐實價與內容，無中介費。",
     url: "https://nightflow.kr/zh-tw/vip-tables",
     locale: "zh_TW",
     type: "website",
@@ -151,6 +152,7 @@ export default async function ZhTwVipTablesPage() {
           <Link href="/zh-tw/faq" className="text-[12px] text-blue-400 hover:underline">查看 FAQ →</Link>
         </section>
       </div>
+      <DmSpotlight lang="zh-tw" placement="vip_tables" />
     </div>
   );
 }

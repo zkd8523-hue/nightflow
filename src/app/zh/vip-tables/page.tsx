@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ForeignPageTracker } from "@/components/analytics/ForeignPageTracker";
 import { RealTablePrices, fetchRealTablePrices, realTablePricesJsonLd, realTablePricesFaqs } from "@/components/foreign/RealTablePrices";
 import { MarketFaq, marketFaqs } from "@/components/foreign/MarketFaq";
+import { DmSpotlight } from "@/components/foreign/DmSpotlight";
 
 export const metadata: Metadata = {
   title: {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
       "首尔夜店卡座价格 2026 — 23家真实酒单（50万韩元起）",
   },
   description:
-    "首尔夜店卡座实际要花多少：梨泰院·弘大最低消费50万韩元，江南多数夜店140万韩元（DM SEOUL 100万韩元），由各夜店真实酒单选酒凑满。含套餐实价与内容，无中介费。",
+    "首尔夜店卡座实际要花多少：梨泰院·弘大最低消费50万韩元，江南多数夜店140万韩元（DM SEOUL 55万韩元），由各夜店真实酒单选酒凑满。含套餐实价与内容，无中介费。",
   keywords: [
     "首尔VIP卡座",
     "首尔VIP预订",
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "首尔夜店卡座价格 2026 — 23家真实酒单（50万韩元起）",
-    description: "首尔夜店卡座实际要花多少：梨泰院·弘大最低消费50万韩元，江南多数夜店140万韩元（DM SEOUL 100万韩元），由各夜店真实酒单选酒凑满。含套餐实价与内容，无中介费。",
+    description: "首尔夜店卡座实际要花多少：梨泰院·弘大最低消费50万韩元，江南多数夜店140万韩元（DM SEOUL 55万韩元），由各夜店真实酒单选酒凑满。含套餐实价与内容，无中介费。",
     url: "https://nightflow.kr/zh/vip-tables",
     locale: "zh_CN",
     type: "website",
@@ -146,6 +147,7 @@ export default async function ZhVipTablesPage() {
           <Link href="/zh/faq" className="text-[12px] text-blue-400 hover:underline">查看 FAQ →</Link>
         </section>
       </div>
+      <DmSpotlight lang="zh" placement="vip_tables" />
     </div>
   );
 }

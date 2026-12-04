@@ -19,6 +19,7 @@ import { SeeBookableSheetButton, bookableListHref } from "@/components/foreign/S
 import { canonicalAreaSlug } from "@/lib/clubs/slug";
 import { AgodaStrip } from "@/components/affiliate/AgodaStrip";
 import { isRatingShown } from "@/lib/clubs/ratingDisplay";
+import { isPickCard, pickRibbonLabel } from "@/lib/clubs/gangnamPicks";
 
 type Club = {
   id: string;
@@ -553,7 +554,7 @@ export function ClubsClient({
                       라벨을 이름 옆에 붙이면 긴 이름(CLUB BERMUDA)이 잘려서 별도 줄로 뺐다. */}
                   <div
                     className={`relative w-[140px] h-[140px] rounded-2xl overflow-clip bg-muted lg:w-full lg:h-[168px] ${
-                      club.area_pick ? "border-2 border-amber-500 ring-[3px] ring-amber-500/20" : "border border-border"
+                      isPickCard(club) ? "border-2 border-amber-500 ring-[3px] ring-amber-500/20" : "border border-border"
                     }`}
                   >
                     {club.thumbnail_url ? (
@@ -562,8 +563,8 @@ export function ClubsClient({
                       <div className="w-full h-full flex items-center justify-center text-muted-foreground text-[11px] font-bold">{noImage}</div>
                     )}
                     {/* 추천 리본 — 우상단 사선 띠. 4자 이내 라벨이라 120~168px 카드에 다 들어감. */}
-                    {club.area_pick && (
-                      <span className="nf-pick-ribbon" aria-label={t("우리의 추천", "Our pick", "イチオシ", "我们的推荐", "我們的推薦")} data-label={t("추천", "PICK", "推し", "推荐", "推薦")} />
+                    {isPickCard(club) && (
+                      <span className="nf-pick-ribbon" aria-label={t("우리의 추천", "Our pick", "イチオシ", "我们的推荐", "我們的推薦")} data-label={pickRibbonLabel(club.id, lang) ?? t("추천", "PICK", "推し", "推荐", "推薦")} />
                     )}
                   </div>
                   <p className="text-[13px] font-bold text-foreground mt-2 truncate">{displayClubName(club)}</p>

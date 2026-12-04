@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ForeignPageTracker } from "@/components/analytics/ForeignPageTracker";
 import { RealTablePrices, fetchRealTablePrices, realTablePricesJsonLd, realTablePricesFaqs } from "@/components/foreign/RealTablePrices";
 import { MarketFaq, marketFaqs } from "@/components/foreign/MarketFaq";
+import { DmSpotlight } from "@/components/foreign/DmSpotlight";
 
 export const metadata: Metadata = {
   title: {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
       "Seoul Club Table Prices 2026 — Real Menus from 23 Clubs (from ₩500,000)",
   },
   description:
-    "What a Seoul club table actually costs: minimum spend ₩500,000 in Itaewon and Hongdae, ₩1,400,000 in most Gangnam clubs (₩1,000,000 at DM SEOUL), filled from each club's own menu. Real set prices and what's in them. No broker fee.",
+    "What a Seoul club table actually costs: minimum spend ₩500,000 in Itaewon and Hongdae, ₩1,400,000 in most Gangnam clubs (₩550,000 at DM SEOUL), filled from each club's own menu. Real set prices and what's in them. No broker fee.",
   keywords: [
     // Seoul + VIP
     "Seoul VIP table",
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Seoul Club Table Prices 2026 — Real Menus from 23 Clubs (from ₩500,000)",
     description:
-      "What a Seoul club table actually costs: minimum spend ₩500,000 in Itaewon and Hongdae, ₩1,400,000 in most Gangnam clubs (₩1,000,000 at DM SEOUL), filled from each club's own menu. Real set prices and what's in them. No broker fee.",
+      "What a Seoul club table actually costs: minimum spend ₩500,000 in Itaewon and Hongdae, ₩1,400,000 in most Gangnam clubs (₩550,000 at DM SEOUL), filled from each club's own menu. Real set prices and what's in them. No broker fee.",
     url: "https://nightflow.kr/en/vip-tables",
     locale: "en_US",
     type: "website",
@@ -182,6 +183,7 @@ export default async function EnVipTablesPage() {
           </Link>
         </section>
       </div>
+      <DmSpotlight lang="en" placement="vip_tables" />
     </div>
   );
 }

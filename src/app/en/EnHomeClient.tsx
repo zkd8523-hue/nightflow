@@ -1,5 +1,6 @@
 "use client";
 
+import { isPickCard, pickRibbonLabel } from "@/lib/clubs/gangnamPicks";
 import { useState, useEffect, createContext, useContext, useRef } from "react";
 import Link from "next/link";
 import { type Lang, makeT, areaLabel } from "@/lib/i18n";
@@ -378,18 +379,19 @@ function FlagCarouselCard({ flag }: { flag: FlagItem }) {
 const GUEST_SPEND_AT_CLUBS_KRW = 30_000_000;
 
 // ── 지역 섹션 (강남=프리미엄 / 홍대=자유) + 클럽 리스트 + 지역 버튼 ──
+// 강남 맨 위(2026-12-04): 외국인 예약 요청이 사실상 전부 강남 테이블(최근 30일 제출 4/4·폼 강남 선택 51세션).
 const REGIONS = [
-  {
-    ko: "이태원",
-    en: "Itaewon",
-    emoji: "🌏",
-    tagline: "Global, borderless night",
-  },
   {
     ko: "강남",
     en: "Gangnam",
     emoji: "🍾",
     tagline: "Premium, luxury night",
+  },
+  {
+    ko: "이태원",
+    en: "Itaewon",
+    emoji: "🌏",
+    tagline: "Global, borderless night",
   },
   {
     ko: "홍대",
@@ -483,7 +485,10 @@ function ClubCarousel({
 }
 
 function ClubThumb({ club, onOpen }: { club: ClubItem; onOpen: () => void }) {
-  const { tr, t } = useTr();
+  const { tr, t, lang } = useTr();
+  // 강남 장르 양분(2026-12-04): DM=힙합·Ace=EDM 둘 다 강조, 리본엔 장르명.
+  const pick = isPickCard(club);
+  const genreRibbon = pickRibbonLabel(club.id, lang as Lang);
   const name = displayClubName(club);
   // 홈에서 이탈시키지 않고 제자리에서 상세 모달을 띄움 — "How it works" 교육 기회를 잃지 않도록.
   // (예전엔 /clubs 페이지로 바로 이동했음. RegionSection이 오픈 상태를 관리.)
@@ -509,7 +514,7 @@ function ClubThumb({ club, onOpen }: { club: ClubItem; onOpen: () => void }) {
           tagline은 위 이유로 여기 없지만 이 라벨은 추천 4곳에만 붙어 높이 편차가 아니라 강조다. */}
       <div
         className={`relative w-[120px] h-[80px] rounded-xl overflow-clip bg-muted lg:w-[168px] lg:h-[112px] ${
-          club.area_pick ? "border-2 border-amber-500 ring-[3px] ring-amber-500/20" : "border border-border"
+          pick ? "border-2 border-amber-500 ring-[3px] ring-amber-500/20" : "border border-border"
         }`}
       >
         {club.thumbnail_url ? (
@@ -519,8 +524,8 @@ function ClubThumb({ club, onOpen }: { club: ClubItem; onOpen: () => void }) {
           <div className="w-full h-full flex items-center justify-center text-muted-foreground text-[11px] font-bold">{tr("No image")}</div>
         )}
         {/* 추천 리본 — 우상단 사선 띠. 명시 5-arg t()로 고정(tr()은 사전에 없으면 영어로 샘). */}
-        {club.area_pick && (
-          <span className="nf-pick-ribbon" aria-label={t("우리의 추천", "Our pick", "イチオシ", "我们的推荐", "我們的推薦")} data-label={t("추천", "PICK", "推し", "推荐", "推薦")} />
+        {pick && (
+          <span className="nf-pick-ribbon" aria-label={t("우리의 추천", "Our pick", "イチオシ", "我们的推荐", "我們的推薦")} data-label={genreRibbon ?? t("추천", "PICK", "推し", "推荐", "推薦")} />
         )}
       </div>
       <p className="text-[12px] font-bold text-foreground mt-1.5 truncate lg:text-[13px] lg:mt-2">{name}</p>

@@ -16,6 +16,7 @@ import type { SeoLang } from "@/lib/seo/clubBookingSeo";
 import { formatWon, bookingFloor } from "@/lib/clubs/tablePricing";
 import { getKrwRates, formatAsOfLocale, type KrwRates } from "@/lib/utils/currency";
 import { fetchPremiumMenu, isSingleBottle, approxLocal, approxRange, displayLabel, AREA_LABEL, type PremiumRow } from "@/lib/foreign/premiumMenu";
+import { DmSpotlight } from "@/components/foreign/DmSpotlight";
 
 const BASE = "https://nightflow.kr";
 const OG_LOCALE: Record<SeoLang, string> = { en: "en_US", ja: "ja_JP", zh: "zh_CN", "zh-tw": "zh_TW" };
@@ -450,6 +451,7 @@ export async function GangnamTableBudgetPage({ lang }: { lang: SeoLang }) {
         <FaqFold title={c.faqH2} faqs={faqs} />
       </div>
       <StickyBookBar href={bookHref} label={c.cta} />
+      <DmSpotlight lang={lang} placement="gangnam_table_budget" />
     </div>
   );
 }

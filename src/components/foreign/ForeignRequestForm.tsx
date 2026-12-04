@@ -1,5 +1,6 @@
 "use client";
 
+import { DM_SEOUL_ID, DM_PROMO_COPY, isDmPromoActive, pickRibbonLabel, withGangnamOrder } from "@/lib/clubs/gangnamPicks";
 import { useState, useMemo, useEffect, useRef, useCallback, forwardRef, useImperativeHandle } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -70,7 +71,8 @@ type ClubItem = ForeignClubDetail;
 // 카드 탭 = 상세정보(ForeignClubDetailPanel) 오픈, 카드 우상단 체크 버튼 탭 = 선택.
 // (예전엔 꾹 누르기로 상세를 열었는데 발견성이 떨어져서, 탭 한 번으로 누구나 바로 상세를 보게 바꿈 —
 //  대신 선택은 카드 위에 얹은 별도 버튼으로 분리해 "빠른 선택"과 "상세 보기"가 서로 안 막히게 함.)
-const BROWSE_AREAS = ["이태원", "홍대", "강남"];
+// 강남 먼저(2026-12-04) — 외국인 예약 요청이 사실상 전부 강남 테이블.
+const BROWSE_AREAS = ["강남", "이태원", "홍대"];
 // 지역 칩 이모지 — /en 홈(EnHomeClient의 REGIONS)과 같은 기호를 쓴다. 손님이 홈에서
 // 보던 칩과 폼의 칩이 달라 보이면 같은 지역인지 한 번 더 확인하게 된다.
 // 여기 없는 지역(대구·광주 등)은 이모지 없이 이름만 — 아무 기호나 붙이면 오히려 오해를 산다.
@@ -88,6 +90,7 @@ const AREA_EMOJI: Record<string, string> = {
 const ITAEWON_RECOMMEND_CURATED = ["Dawn", "BADASS", "Day&night"];
 // 추천 쇼트리스트에서 장르 라벨을 달고 함께 Top pick이 되는 클럽(2026-10-29) — 강남은 Ace 단독이 아니라
 // 성격이 다른 두 곳을 나란히 보여준다. 순서 = 노출 순서. 값은 TAG_LABEL_I18N 장르 키.
+// 2026-12-04: 강남은 장르로 양분(EDM=Ace, 힙합=DM). 순서는 Ace → DM(운영자), 그다음 Lion은 gangnamPicks 고정 순서.
 const SHORTLIST_TOP_PICKS: Record<string, string> = { "Club Ace": "edm", "DM SEOUL": "hiphop" };
 const TOP_PICK_ORDER = Object.keys(SHORTLIST_TOP_PICKS);
 // 3개면 MD가 비교 제안하기 충분하고, 그 이상은 고르다 지쳐 폼을 못 끝낸다.
@@ -112,12 +115,23 @@ const FALLBACK_BUDGET_TIERS = [500000, 800000, 1500000];
 
 // La Rosa(홍대)만 예산 버튼 15/30/50만 — 사용자 요청(2026-09-30), 클럽 단위 예외.
 // 첫 값이 최소주문금액. ClubBookingSection.tsx의 CLUB_MIN_SPEND_OVERRIDE와 같은 클럽 ID.
-// 강남 DM SEOUL 100만·+82 250만 시작(2026-10-29, 사용자 요청) — 강남은 버튼 이름(Classic/Signature/VVIP)과
+// 강남 DM SEOUL 55만(2026-12-04)·+82 250만 시작(2026-10-29, 사용자 요청) — 강남은 버튼 이름(Classic/Signature/VVIP)과
 // 큰 금액 칩을 그대로 두고 금액만 바꾼다. Signature/VVIP는 지역 값(300만/1,000만) 유지, +82만 Signature 500만.
 const CLUB_BUDGET_TIERS_OVERRIDE: Record<string, number[]> = {
   "4004d7b6-b3d2-4ec4-8c42-32d82405ded0": [150000, 300000, 500000], // La Rosa
-  "cc7db051-b75d-4c1f-9f95-29f7d8ce70d7": [1000000, 3000000, 10000000], // DM SEOUL
+  // DM SEOUL(2026-12-04 운영자 확정) — 전부 TC 5만 포함 총액: 딥아이스 2병 / 딥아이스 5병 세트 / 돔페리뇽 5병 세트
+  "cc7db051-b75d-4c1f-9f95-29f7d8ce70d7": [550000, 1200000, 6850000], // DM SEOUL
   "6a19815e-c22b-4bc5-8bb5-dd84b872a7b4": [2500000, 5000000, 10000000], // +82
+};
+
+// 클럽 단위 버튼 이름 예외(2026-12-04) — DM SEOUL은 Start / Main / VVIP. 순서는 위 금액 3개와 같다.
+// [ko, en, ja, zh, zh-tw]
+const CLUB_TIER_LABELS_OVERRIDE: Record<string, [string, string, string, string, string][]> = {
+  "cc7db051-b75d-4c1f-9f95-29f7d8ce70d7": [
+    ["스타트", "Start", "スタート", "入门", "入門"],
+    ["메인", "Main", "メイン", "主推", "主推"],
+    ["VVIP", "VVIP", "VVIP", "VVIP", "VVIP"],
+  ],
 };
 
 // 강남은 버튼 3개를 공식(하한·1.5배·2배) 대신 AREA_BUDGET_TIERS 값 그대로 쓰고 맨 위를 VVIP로 부른다
@@ -957,7 +971,9 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
   const browseGroups = useMemo(() => {
     const filtered = clubs.filter((c) => {
       if (browseVenueType && !c.tags?.includes(makeTag("venue_type", browseVenueType))) return false;
-      if (browseGenre && !c.tags?.includes(makeTag("genre", browseGenre))) return false;
+      // 위 "Music" 선택(genre)도 같이 건다 — 안 걸어서 Music을 눌러도 아래 클럽 카드가 그대로였다(2026-12-04).
+      const g = browseGenre ?? genre;
+      if (g && !c.tags?.includes(makeTag("genre", g))) return false;
       return true;
     });
     const sorted = [...filtered].sort((a, b) => {
@@ -968,11 +984,14 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
       }
       return (b.google_review_count ?? 0) - (a.google_review_count ?? 0);
     });
+    // 강남 고정 순서 Ace → DM → Lion(운영자 2026-12-04), 추천순에서만. 나머지는 위 정렬 그대로.
+    const withGenrePicks = (arr: ClubItem[]) => (browseSortKey === "recommend" ? withGangnamOrder(arr) : arr);
     // 지역 그룹도 실제 데이터 기준 — BROWSE_AREAS로 고정하면 부산·대구·광주가 통째로 빠진다.
-    return scopeAreas
-      .map((a) => ({ area: a, items: sorted.filter((c) => c.area === a) }))
+    // 위에서 지역을 골랐으면 그 지역만(areaScope) — 강남을 골랐는데 이태원·홍대까지 나와 불편했다(2026-12-04).
+    return areaScope
+      .map((a) => ({ area: a, items: withGenrePicks(sorted.filter((c) => c.area === a)) }))
       .filter((g) => g.items.length > 0);
-  }, [clubs, browseSortKey, browseVenueType, browseGenre, scopeAreas]);
+  }, [clubs, browseSortKey, browseVenueType, browseGenre, genre, areaScope]);
 
   const contactPlaceholder: Record<ContactType, string> = {
     whatsapp: "+1 234 567 890",
@@ -1601,7 +1620,11 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
   // 버튼 등급 이름(2026-09-30). 첫 버튼에 "최소"를 달면 싸구려로 읽혀 "가성비"로 바꿨다.
   // 강남은 고액 손님 톤으로 클래식·시그니처·VVIP(2026-10-24). 이름은 금액 등급일 뿐 좌석 약속이
   // 아니다 — 140만이면 바 테이블일 수도 있어서, 예산에 맞는 좌석 중에서 고르게 해준다는 안내를 버튼 위에 같이 둔다.
-  const budgetTierLabels = explicitTierArea
+  const clubTierLabels = (() => {
+    const id = selectedClubIds.find((cid) => cid in CLUB_TIER_LABELS_OVERRIDE);
+    return id ? CLUB_TIER_LABELS_OVERRIDE[id].map((l) => t(...l)) : null;
+  })();
+  const budgetTierLabels = clubTierLabels ?? (explicitTierArea
     ? [
         t("클래식", "Classic", "クラシック", "经典", "經典"),
         t("시그니처", "Signature", "シグネチャー", "招牌", "招牌"),
@@ -1611,7 +1634,7 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
         t("가성비", "Value", "コスパ", "性价比", "CP值"),
         t("인기", "Popular", "人気", "热门", "熱門"),
         t("프리미엄", "Premium", "プレミアム", "高端", "頂級"),
-      ];
+      ]);
   // 메뉴판이 있는(= 예약 가능한) 클럽을 골랐을 때만 예시를 만든다. 못 만들면 그 버튼은 금액만.
   const tierExamples = useMemo(
     () => (selectedClubId && menuLoadedFor === selectedClubId && menuItems.length > 0
@@ -2298,7 +2321,42 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
       {/* Club — 추천(기본) / 아는 클럽 */}
       <section>
         {label(<Search className="w-4 h-4 text-money" />, t("클럽", "Club", "クラブ", "夜店", "夜店"))}
-        <div className="space-y-2">
+        {/* 클럽 카드를 이 화면에 바로 펼친다(2026-12-04 운영자) — 예전엔 "I know the club"을 눌러야
+            목록 시트가 떴고, 거기엔 고른 지역과 상관없이 전 지역이 다 나와서 불편했다.
+            지역을 골랐으면 그 지역만, Anywhere면 지역별 줄(강남 먼저). 카드 탭=선택(바로 메뉴로), ⓘ=상세. */}
+        {browseGroups.length > 0 && (
+          <div className="space-y-4">
+            <p className="text-[12px] text-muted-foreground">
+              {t("탭하면 상세 · ✓로 선택", "Tap for details · ✓ to select", "タップで詳細・✓で選択", "轻触看详情 · 点 ✓ 选择", "輕觸看詳情 · 點 ✓ 選擇")}
+            </p>
+            {browseGroups.map((g) => (
+              <div key={g.area} className="space-y-2">
+                {browseGroups.length > 1 && (
+                  <div className="flex items-baseline gap-2">
+                    <h3 className="text-[14px] font-black text-foreground">{areaLabel(g.area, lang)}</h3>
+                    <span className="text-[12px] text-muted-foreground">{g.items.length}</span>
+                  </div>
+                )}
+                <div key={`${area}-${g.area}`} className="flex gap-3 overflow-x-auto no-scrollbar snap-x -mx-4 px-4">
+                  {g.items.map((c) => (
+                    <ClubCard
+                      key={c.id}
+                      club={c}
+                      selected={selectedClubIds.includes(c.id)}
+                      onSelect={() => { setClubMode("known"); if (selectedClubIds.includes(c.id)) toggleClub(c.id); else chooseClub(c); }}
+                      onOpenDetail={() => openDetail(g.items, c, "inline")}
+                      lang={lang}
+                      note={closedOnDate(c) ? closedLabel : undefined}
+                      hoursHint={openDowsLine(c.open_dows) ?? undefined}
+                    />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        {/* "Not sure"는 클럽 목록 아래(운영자 2026-12-04) — 고를 클럽을 먼저 보여준다. */}
+        <div className="mt-4 space-y-2">
           <button
             type="button"
             onClick={() => setClubMode("recommend")}
@@ -2314,28 +2372,6 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
               </p>
             </div>
             <span className={`w-5 h-5 rounded-full border-[6px] ${clubMode === "recommend" ? "border-amber-500 bg-background" : "border-border"}`} />
-          </button>
-          <button
-            type="button"
-            onClick={() => { setClubMode("known"); setBrowseOpen(true); }}
-            className={`w-full flex items-center gap-3 p-3.5 rounded-2xl border text-left transition-colors ${
-              clubMode === "known" ? "bg-card border-amber-500" : "bg-card border-border"
-            }`}
-          >
-            <Search className="w-5 h-5 shrink-0 text-muted-foreground" />
-            <div className="min-w-0 flex-1">
-              <p className="text-[14px] font-black">{t("아는 클럽이 있어요", "I know the club", "行きたいクラブがある", "我知道要去哪家", "我知道要去哪家")}</p>
-              <p className="text-[12px] text-muted-foreground leading-snug">
-                {t(
-                  `예약 가능한 ${bookableTotal}곳에서 직접 고르기`,
-                  `Pick from ${bookableTotal} bookable clubs${area ? "" : " in Seoul"}`,
-                  `予約可能な ${bookableTotal} 軒から選ぶ`,
-                  `从 ${bookableTotal} 家可订夜店中选择`,
-                  `從 ${bookableTotal} 家可訂夜店中選擇`
-                )}
-              </p>
-            </div>
-            <ChevronRight className="w-4 h-4 text-muted-foreground shrink-0" />
           </button>
         </div>
         {/* 찜해둔 클럽 원탭 추가 — 둘러보며 하트한 것을 이름 재검색 없이 바로 담게 함 */}
@@ -2701,6 +2737,9 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
                         </p>
                       )}
                       {pp && <p className="text-[12px] text-muted-foreground tabular-nums">{pp}</p>}
+                      {c.id === DM_SEOUL_ID && isDmPromoActive() && (
+                        <p className="text-[12px] font-bold text-amber-500 leading-snug">{(DM_PROMO_COPY[lang as Lang] ?? DM_PROMO_COPY.en).badge}</p>
+                      )}
                     </div>
                     <span
                       aria-hidden
@@ -3729,6 +3768,14 @@ function ClubCard({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {club.thumbnail_url && <img src={club.thumbnail_url} alt={displayClubName(club)} draggable={false} className="w-full h-full object-cover" />}
         </button>
+        {/* 강남 장르 추천 띠(DM=HIP-HOP, Ace=EDM) — ✓ 버튼이 우상단이라 띠는 좌상단(2026-12-04). */}
+        {pickRibbonLabel(club.id, lang) && (
+          <span aria-hidden className="pointer-events-none absolute top-0 left-0 z-[1] h-16 w-16 overflow-clip">
+            <span className="absolute top-[11px] -left-[22px] w-24 -rotate-45 bg-amber-500 text-center text-[9px] font-black leading-4 tracking-[0.14em] text-black shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
+              {pickRibbonLabel(club.id, lang)}
+            </span>
+          </span>
+        )}
         {/* 시각 크기(24px 원)는 유지하되 터치 영역을 44px로 넓힌다 — 카드 전체는
             상세보기로 먹혀 있어, 이 버튼이 클럽을 고르는 유일하게 짧은 경로다. */}
         <button

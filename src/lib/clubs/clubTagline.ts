@@ -22,10 +22,10 @@ export function clubTagline(clubId: string | null | undefined, lang: Lang): stri
 // Club Ace 상세 하단의 대안 한 줄(2026-11-06). 에이스가 맞지 않는 손님(힙합·낮은 예산)에게 DM으로 가는 길.
 const ACE_IDS = new Set(["8f0e78f8-60c8-49a5-b865-47c4eabf97de", "35de296e-5fdc-435b-baf2-1c7c05538687"]);
 const DM_HINT: Record<Lang, string> = {
-  en: "Prefer hip-hop? DM SEOUL tables start at ₩1,000,000 (Fri & Sat) →",
-  ja: "ヒップホップ派なら — DM SEOULは₩1,000,000〜（金・土）→",
-  zh: "更喜欢嘻哈？DM SEOUL 卡座 ₩1,000,000 起（周五、周六）→",
-  "zh-tw": "更喜歡嘻哈？DM SEOUL 包廂 ₩1,000,000 起（週五、週六）→",
+  en: "Prefer hip-hop? DM SEOUL tables start at ₩550,000 (Fri & Sat) →",
+  ja: "ヒップホップ派なら — DM SEOULは₩550,000〜（金・土）→",
+  zh: "更喜欢嘻哈？DM SEOUL 卡座 ₩550,000 起（周五、周六）→",
+  "zh-tw": "更喜歡嘻哈？DM SEOUL 包廂 ₩550,000 起（週五、週六）→",
 };
 
 export function clubAltHint(clubId: string | null | undefined, lang: Lang): { text: string; slug: string } | null {

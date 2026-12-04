@@ -14,6 +14,7 @@ import { ClubsClient } from "../ClubsClient";
 import { clubSlug } from "@/lib/clubs/slug";
 import { localizeReviews } from "@/lib/clubs/reviewI18n";
 import { isRatingShown, shownReviews } from "@/lib/clubs/ratingDisplay";
+import { DmSpotlight } from "@/components/foreign/DmSpotlight";
 
 // 동네별 단독 페이지 — 외국인 SEO 핵심 라우트.
 // "Gangnam club booking", "Hongdae nightclub", "Itaewon club" 등
@@ -504,6 +505,7 @@ export default async function EnClubsAreaPage({
           </nav>
         );
       })()}
+      {config.koreanArea === "강남" && <DmSpotlight lang="en" placement="gangnam_club_list" />}
     </>
   );
 }

@@ -23,6 +23,8 @@ import { BookPopup } from "@/components/foreign/BookPopup";
 import { CopyAddressButton } from "@/components/foreign/CopyAddressButton";
 import { getKrwRates } from "@/lib/utils/currency";
 import { isRatingShown } from "@/lib/clubs/ratingDisplay";
+import { DmSpotlight } from "@/components/foreign/DmSpotlight";
+import { DM_SEOUL_ID } from "@/lib/clubs/gangnamPicks";
 
 // 클럽 개별 페이지 — 외국인 롱테일 SEO의 핵심.
 //
@@ -581,8 +583,13 @@ export default async function EnClubDetailPage({
         </div>
       </div>
       {/* 예약 유도 팝업(3초 뒤 1회). 예약 안 되는 클럽은 같은 지역 폼으로 — 폼이 예약 가능한 클럽을 추천한다. */}
-      <BookPopup lang="en" clubId={club.id} bookable={bookable}
-        href={bookable ? bookHref : `/flags/new?lang=en&area=${encodeURIComponent(club.area)}`} />
+      {/* 강남은 DM SEOUL 팝업(2026-12-04, DM 자기 페이지 제외), 그 외 지역은 컨시어지 팝업. 숨김 키 공유라 둘 중 하나만 뜬다. */}
+      {club.area === "강남" ? (
+        club.id !== DM_SEOUL_ID && <DmSpotlight lang="en" placement="gangnam_club_detail" fromClubId={club.id} />
+      ) : (
+        <BookPopup lang="en" clubId={club.id} bookable={bookable}
+          href={bookable ? bookHref : `/flags/new?lang=en&area=${encodeURIComponent(club.area)}`} />
+      )}
     </div>
     </ForeignShell>
   );

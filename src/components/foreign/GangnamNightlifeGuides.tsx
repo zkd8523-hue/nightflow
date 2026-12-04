@@ -22,6 +22,7 @@ import { getKrwRates } from "@/lib/utils/currency";
 import { approxLocal } from "@/lib/foreign/premiumMenu";
 import type { SeoLang } from "@/lib/seo/clubBookingSeo";
 import { bookingFloor, formatWon, wonCompact } from "@/lib/clubs/tablePricing";
+import { DmSpotlight } from "@/components/foreign/DmSpotlight";
 
 const BASE = "https://nightflow.kr";
 // 본문 "Updated …"와 JSON-LD dateModified가 어긋나지 않게 한 곳에서.
@@ -695,6 +696,7 @@ export async function GangnamGuide({ guide, lang }: { guide: GuideKey; lang: Seo
         </section>
       </article>
       <StickyBookBar href={bookHref} label={c.cta} />
+      <DmSpotlight lang={lang} placement={guide === "booking" ? "gangnam_booking_club" : "room_salon_vs_club"} />
     </div>
   );
 }
