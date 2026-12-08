@@ -25,6 +25,8 @@ export type ClubAnswerInput = {
   openDows: number[] | string[] | null;
   dresscode: string | null;
   instagram: string | null;
+  /** 업장 대표번호(clubs.phone). 있으면 "대표번호" 줄 — 화면에선 tel: 링크 */
+  phone?: string | null;
   rating: number | null;
   reviewCount: number | null;
   /** 세트(category=set, VVIP 제외) 최저가(평일). 없으면 null → 가격 줄 생략 */
@@ -114,6 +116,7 @@ export function buildClubAnswer(i: ClubAnswerInput): ClubAnswer {
   // 표본 10개 미만이거나 3.0 미만은 안 낸다 — 파트너 클럽 페이지가 "구글 평점 2.4"를 인용시키면 양쪽 다 손해.
   if (i.rating != null && i.rating >= 3.0 && (i.reviewCount ?? 0) >= 10) rows.push({ label: "구글 평점", value: `${i.rating.toFixed(1)} (리뷰 ${i.reviewCount})` });
   if (ig) rows.push({ label: "인스타", value: `@${ig}` });
+  if (i.phone?.trim()) rows.push({ label: "대표번호", value: i.phone.trim() });
   // 예약 불가인데 같은 지역에 되는 곳이 있으면 그걸 알린다(2026-09-26) — "게스트·핫딜 정보만"으로 끝내면
   // 들어온 사람이 갈 곳이 없다. " · " 뒤 문구는 ClubDetailContent가 예약 가능 목록 링크로 바꿔 그린다.
   // 같은 지역에 없으면(수원 등) 전 지역 수로.

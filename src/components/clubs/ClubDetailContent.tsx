@@ -681,6 +681,15 @@ export function ClubDetailContent({
                           {r.value}
                         </a>
                       </dd>
+                    ) : r.label === "대표번호" ? (
+                      <dd className="break-keep">
+                        <a
+                          href={`tel:${r.value.replace(/[^\d+]/g, "")}`}
+                          className="text-foreground/90 hover:text-green-400"
+                        >
+                          {r.value}
+                        </a>
+                      </dd>
                     ) : r.label === "예약" && !bookable && bookableListHref && r.value.includes(" · ") ? (
                       // "아직 나플 예약 불가 · 이태원 3곳은 바로 예약돼요" — 뒷부분을 예약 가능 목록 링크로
                       <dd className="text-foreground/90 break-keep">

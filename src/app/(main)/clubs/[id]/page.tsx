@@ -350,6 +350,7 @@ export default async function ClubDetailPage({ params, searchParams }: PageProps
     openDows: (club.open_dows as string[] | null) ?? null,
     dresscode: club.dresscode ?? null,
     instagram: club.instagram ?? null,
+    phone: (club.phone as string | null | undefined) ?? null,
     rating: club.google_rating != null ? Number(club.google_rating) : null,
     reviewCount: club.google_review_count != null ? Number(club.google_review_count) : null,
     lowestSet: pricingForAnswer?.lowestSet ?? null,
