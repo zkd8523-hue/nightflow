@@ -50,6 +50,7 @@ export const CLUB_TAG_GROUPS: ClubTagGroupDef[] = [
       { key: "techno", label: "테크노" },
       { key: "rock", label: "락" },
       { key: "mix", label: "믹스" },
+      { key: "dj_performance", label: "DJ 퍼포먼스" },
     ],
   },
   {

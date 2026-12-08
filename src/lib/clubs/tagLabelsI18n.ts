@@ -21,6 +21,7 @@ export const TAG_LABEL_I18N: Record<string, Record<Lang, string>> = {
   techno:      { ko: "테크노", en: "Techno", ja: "テクノ", zh: "Techno", "zh-tw": "Techno" },
   rock:        { ko: "락", en: "Rock", ja: "ロック", zh: "摇滚", "zh-tw": "搖滾" },
   mix:         { ko: "믹스", en: "Mixed", ja: "ミックス", zh: "混合", "zh-tw": "混合" },
+  dj_performance: { ko: "DJ 퍼포먼스", en: "DJ performance", ja: "DJパフォーマンス", zh: "DJ表演", "zh-tw": "DJ表演" },
   // smoking
   allowed:     { ko: "흡연", en: "Smoking OK", ja: "喫煙可", zh: "可吸烟", "zh-tw": "可吸菸" },
   vape_only:   { ko: "전자담배", en: "Vape only", ja: "電子タバコのみ", zh: "仅电子烟", "zh-tw": "僅電子菸" },

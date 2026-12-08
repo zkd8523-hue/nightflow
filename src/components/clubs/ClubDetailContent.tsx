@@ -22,6 +22,7 @@ import {
   Check,
   Pencil,
   Globe,
+  Phone,
 } from "lucide-react";
 import { uploadImage } from "@/lib/utils/upload";
 import { toast } from "sonner";
@@ -758,6 +759,17 @@ export function ClubDetailContent({
               <Instagram className="w-3.5 h-3.5" aria-hidden="true" />
               <span className="sr-only">{club.name} 인스타그램: </span>
               @{clubInstagram}
+            </a>
+          )}
+
+          {!answer && club.phone && (
+            <a
+              href={`tel:${club.phone.replace(/[^\d+]/g, "")}`}
+              className="flex items-center gap-1.5 text-[12px] text-muted-foreground hover:text-green-400 transition-colors mt-1"
+            >
+              <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="sr-only">{club.name} 대표번호: </span>
+              {club.phone}
             </a>
           )}
 
