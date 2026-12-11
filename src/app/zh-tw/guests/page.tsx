@@ -4,11 +4,9 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: {
-    absolute:
-      "首爾夜店 Guest List — 韓國夜店免費入場 (無需韓語)",
+    absolute: "首爾夜店 Guest List — 怎麼運作，以及更簡單的入場方式",
   },
-  description:
-    "透過 guest list 免費入場首爾頂級夜店 — 江南、弘大、梨泰院。跳過入場費。每週來自真實夜店 MD 的 guest 優惠。無中介,無需韓語。",
+  description: "首爾夜店的 guest list 需要用韓文和夜店 MD 溝通安排。本文說明運作方式、為什麼外國旅客難以使用，以及更簡單的選擇 — 申請包廂，不收訂金。",
   keywords: [
     "首爾夜店 guest list",
     "首爾夜店免費入場",
@@ -35,8 +33,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "首爾夜店 Guest List — 韓國夜店免費入場",
-    description: "跳過首爾頂級夜店的入場費。每週 guest 優惠,無需韓語。",
+    title: "首爾夜店 Guest List — 外國旅客須知",
+    description: "Guest list 需要用韓文與 MD 溝通。這裡說明怎麼運作，以及更簡單的入場方式。",
     url: "https://nightflow.kr/zh-tw/guests",
     locale: "zh_TW",
     type: "website",
@@ -53,7 +51,7 @@ export default function ZhTwGuestsPage() {
         name: "首爾夜店 Guest List",
         provider: { "@type": "Organization", name: "NightFlow", url: "https://nightflow.kr/zh-tw" },
         areaServed: { "@type": "City", name: "首爾" },
-        description: "來自真實首爾夜店 MD 的每週 guest list 優惠。江南、弘大、梨泰院夜店免費或折扣入場。繁體中文友善。",
+        description: "給外國旅客的首爾夜店 guest list 說明，以及透過 NightFlow 申請包廂。",
         serviceType: "Club Guest List",
       },
       {
@@ -70,50 +68,43 @@ export default function ZhTwGuestsPage() {
     <div className="min-h-screen bg-background text-foreground">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="max-w-2xl mx-auto px-6 py-16 space-y-12">
+        {/* 2026-12-11: 게스트 간판(주간 게스트 딜)은 외국인이 쓰기 어렵다(운영자) — 약속 문구 대신
+            게스트 리스트가 어떻게 돌아가는지 + 외국인에게 어려운 이유 + 테이블 요청 대안으로 바꿈. URL은 검색 유입 때문에 유지. */}
         <header className="space-y-4 text-center">
           <Link href="/zh-tw" className="text-[12px] text-muted-foreground hover:text-foreground">← NightFlow</Link>
           <h1 className="text-[32px] font-black tracking-tight leading-[1.15]">首爾夜店 Guest List</h1>
-          <p className="text-[14px] text-muted-foreground leading-relaxed">
-            跳過首爾頂級夜店的入場費。來自真實 MD 的每週 guest 優惠 — 免費入場、折扣入場、免費飲品券。無需韓語,無中介。
-          </p>
+          <p className="text-[14px] text-muted-foreground leading-relaxed">Guest list 有時可以免費或優惠入場，但在首爾需要用韓文和夜店 MD 溝通安排，外國旅客實際上很難使用。這裡說明它怎麼運作，以及更簡單的入場方式。</p>
         </header>
-        <section className="space-y-3 text-center">
-          <h2 className="text-[20px] font-black">什麼是首爾夜店 Guest List?</h2>
-          <p className="text-[13px] text-muted-foreground leading-relaxed">
-            韓國夜店 MD(推廣員)經營每週 guest list — 通常在特定時間前免費或折扣入場。本地人用這種方式避開 ₩20,000–30,000 入場費。難點:傳統上需要透過 Instagram 或 KakaoTalk 聯絡韓國 MD。
-          </p>
-          <p className="text-[13px] text-muted-foreground leading-relaxed">
-            NightFlow 將江南、弘大、梨泰院夜店每週的 guest 優惠匯集一處 — 繁體中文介面,一鍵複製貼上訊息發給各 MD。
-          </p>
+
+        <section className="space-y-3">
+          <h2 className="text-[20px] font-black">什麼是首爾夜店 guest list？</h2>
+          <p className="text-[13px] text-muted-foreground leading-relaxed">韓國夜店的 MD（公關）會替各自的夜店經營 guest list —— 通常在規定時間（多在午夜前後）前到場可免費或折扣入場。當地人會透過 KakaoTalk 或 Instagram 用韓文聯絡 MD，把名字加進名單。</p>
         </section>
-        <section className="space-y-4">
-          <h2 className="text-[20px] font-black">您可獲得什麼</h2>
+
+        <section className="space-y-3">
+          <h2 className="text-[20px] font-black">為什麼外國旅客難以使用</h2>
           <ul className="space-y-2 text-[13px] text-foreground/80">
-            <li>• 特定時間前免費入場(通常到午夜 12 點)</li>
-            <li>• 免費時段後入場費折扣</li>
-            <li>• 部分夜店免費飲品券</li>
-            <li>• 優先入場(跳過常規排隊)</li>
-            <li>• 每週更新 — 每週一上新</li>
+            <li>• 需要逐一和 MD 用韓文溝通，主要透過 KakaoTalk</li>
+            <li>• 名單每週變動，週末很快就滿</li>
+            <li>• 免費時段較早 —— 晚到需付全額入場費</li>
+            <li>• 上了名單也不保證入場 —— 能否入場由夜店決定（證件、服裝、人潮）</li>
+            <li>• 條件依夜店和日期而異</li>
           </ul>
         </section>
+
         <AgodaStrip lang="zh-tw" placement="foreign_guests" area={null} />
 
         <section className="space-y-3">
-          <h2 className="text-[20px] font-black">如何使用首爾 Guest List</h2>
-          <ol className="space-y-2 text-[13px] text-foreground/80 list-decimal pl-5">
-            <li>在 NightFlow 瀏覽每週 guest 優惠</li>
-            <li>挑選夜店 — 江南、弘大或梨泰院</li>
-            <li>點擊"複製訊息" — 預寫好的繁體中文/英文請求</li>
-            <li>貼上到 MD 的 Instagram DM</li>
-            <li>獲得確認 — 您的名字上 list</li>
-            <li>到夜店門口報名字(能否入場由夜店決定)</li>
-          </ol>
+          <h2 className="text-[20px] font-black">更簡單的方式：申請包廂</h2>
+          <p className="text-[13px] text-muted-foreground leading-relaxed">告訴我們日期、人數和區域。NightFlow 用韓文向夜店確認，並在當晚前以書面傳給您價格。不收訂金 —— 當晚直接向夜店付款。</p>
         </section>
-        <section className="text-center pt-4 space-y-3">
-          <Link href="/zh-tw/clubs" className="block w-full py-4 rounded-xl bg-inverse text-inverse-foreground font-black text-base hover:opacity-90 transition-colors">
-            查看本週 guest 優惠 →
-          </Link>
-          <Link href="/zh-tw/faq" className="text-[12px] text-blue-400 hover:underline">查看 FAQ →</Link>
+
+        <section className="text-center pt-2 space-y-3">
+          <Link rel="nofollow" href="/flags/new?lang=zh-tw" className="block w-full py-4 rounded-xl bg-inverse text-inverse-foreground font-black text-base hover:opacity-90 transition-colors">申請包廂 →</Link>
+          <div className="flex justify-center gap-4 text-[12px]">
+            <Link href="/zh-tw/clubs" className="text-blue-400 hover:underline">查看夜店和入場費 →</Link>
+            <Link href="/zh-tw/faq" className="text-blue-400 hover:underline">查看常見問題 →</Link>
+          </div>
         </section>
       </div>
     </div>

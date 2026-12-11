@@ -756,11 +756,11 @@ function GuideIndex() {
         "可以免費進場嗎?"
       ),
       desc: t(
-        "게스트 리스트가 어떻게 돌아가는지, 누가 대상이고 어떤 날 가능한지 설명합니다.",
-        "How the guest list actually works — who qualifies, and which nights it's possible.",
-        "ゲストリストの仕組み — 誰が対象で、どの日なら可能かを説明します。",
-        "嘉宾名单是怎么运作的 — 谁符合条件,哪些日子可行。",
-        "嘉賓名單是怎麼運作的 — 誰符合條件,哪些日子可行。"
+        "게스트 리스트가 어떻게 돌아가는지, 외국인에게 왜 어려운지 설명합니다.",
+        "How guest lists work in Seoul — and why they're hard to use as a visitor.",
+        "ソウルのゲストリストの仕組みと、旅行者に使いにくい理由。",
+        "首尔的嘉宾名单怎么运作 — 以及为什么外国游客难以使用。",
+        "首爾的嘉賓名單怎麼運作 — 以及為什麼外國旅客難以使用。"
       ),
       href: `/${lang}/guests`,
     },

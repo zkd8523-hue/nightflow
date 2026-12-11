@@ -431,11 +431,9 @@ export default function FAQPage() {
                                 수수료는 얼마인가요?
                             </AccordionTrigger>
                             <AccordionContent className="text-muted-foreground leading-relaxed">
-                                <p className="font-bold text-foreground mb-2">플랫폼 수수료:</p>
-                                <p>• <span className="text-money font-bold">베타 기간:</span> 수수료 0% (무료)</p>
-                                <p>• <span className="text-muted-foreground">정식 오픈 후:</span> 별도 공지 예정</p>
-                                <p className="mt-3">파티 자리 선점, 게스트 간판, 쿠폰 발행 모두 베타 기간 동안 추가 비용 없이 이용할 수 있습니다.</p>
-                                <p className="mt-3 text-money">손님이 낸 금액은 전액 파트너가 직접 받습니다.</p>
+                                <p>• <span className="text-money font-bold">손님:</span> 나플에 내는 수수료는 없습니다. 이용 금액은 전액 현장에서 파트너가 직접 받습니다.</p>
+                                <p>• <span className="text-foreground font-bold">파트너:</span> 나플을 통해 확정된 예약에 대해, 사전에 안내드린 중개료가 있습니다. 요율은 파트너 정산 화면에서 확인할 수 있습니다.</p>
+                                <p className="mt-3">파티 등록, 게스트 간판, 쿠폰 발행은 별도 비용 없이 이용할 수 있습니다.</p>
                             </AccordionContent>
                         </AccordionItem>
 
@@ -444,7 +442,8 @@ export default function FAQPage() {
                                 정산은 언제 되나요?
                             </AccordionTrigger>
                             <AccordionContent className="text-muted-foreground leading-relaxed">
-                                <p>NightFlow는 결제를 중개하지 않으므로 별도 정산 과정이 없습니다. 손님이 파트너에게 직접 결제합니다.</p>
+                                <p>NightFlow는 손님의 결제를 중개하지 않습니다. 손님은 현장에서 파트너에게 직접 결제합니다.</p>
+                                <p className="mt-2">나플을 통해 확정된 예약의 중개료는 방문일 기준으로 월별로 모아 파트너 정산 화면에 안내됩니다.</p>
 
                                 <p className="mt-3 font-bold text-foreground">거래 확인:</p>
                                 <p>• 파트너 대시보드에서 신청·매칭 내역을 실시간으로 확인할 수 있습니다.</p>
@@ -551,11 +550,11 @@ export default function FAQPage() {
                                 파트너가 연락을 받지 않아요
                             </AccordionTrigger>
                             <AccordionContent className="text-muted-foreground leading-relaxed">
-                                <p>낙찰 후 파트너가 응답하지 않는 경우:</p>
-                                <p className="mt-2">1. 경매 상세 페이지 하단의 <span className="text-red-400 font-bold">"파트너가 답하지 않아요"</span> 버튼을 눌러주세요.</p>
-                                <p>2. 신고 접수 시 연락 타이머가 <span className="text-money font-bold">15분 연장</span>되고, 파트너에게 긴급 알림이 전송됩니다.</p>
-                                <p>3. 연장된 시간 내에도 연락이 되지 않으면 낙찰이 자동 취소되며, <span className="text-brand-amber font-bold">귀하에게는 패널티가 부과되지 않습니다.</span></p>
-                                <p className="mt-2 text-muted-foreground">해당 파트너에게는 운영팀에서 별도 조치합니다.</p>
+                                <p>예약 요청 후 파트너가 응답하지 않는 경우:</p>
+                                <p className="mt-2">1. 고객센터(<span className="text-blue-400">maddawids@gmail.com</span>, <span className="text-blue-400">070-5236-4647</span>)로 예약 내용을 알려주세요.</p>
+                                <p>2. 운영팀이 파트너에게 확인하고, 가능한 경우 다른 파트너나 클럽을 안내해 드립니다. (상황에 따라 어려울 수 있습니다)</p>
+                                <p>3. 응답을 기다리다 취소하셔도 <span className="text-brand-amber font-bold">귀하에게는 패널티나 비용이 없습니다.</span></p>
+                                <p className="mt-2 text-muted-foreground">응답하지 않는 파트너에게는 운영팀에서 별도 조치합니다.</p>
                             </AccordionContent>
                         </AccordionItem>
 
@@ -564,12 +563,12 @@ export default function FAQPage() {
                                 현장에서 테이블/서비스가 달라요
                             </AccordionTrigger>
                             <AccordionContent className="text-muted-foreground leading-relaxed">
-                                <p>경매에 표시된 내용과 현장 서비스가 다른 경우:</p>
+                                <p>예약 확인서나 게시물에 표시된 내용과 현장 서비스가 다른 경우:</p>
                                 <p className="mt-2">1. <span className="text-foreground font-bold">현장에서 먼저 파트너에게 직접 확인</span>해주세요. 대부분의 경우 즉시 해결됩니다.</p>
                                 <p>2. 해결되지 않으면 고객센터로 연락해주세요.</p>
                                 <p className="pl-4 mt-1 text-sm">- 이메일: <span className="text-blue-400">maddawids@gmail.com</span></p>
                                 <p className="pl-4 text-sm">- 전화: <span className="text-blue-400">070-5236-4647</span></p>
-                                <p className="mt-2">3. 운영팀이 파트너와 사실 확인 후 <span className="text-money font-bold">24시간 내</span> 조치 결과를 안내드립니다.</p>
+                                <p className="mt-2">3. 운영팀이 파트너와 사실을 확인한 뒤 조치 결과를 안내드립니다.</p>
                                 <p className="mt-2 text-brand-amber font-bold">신고 내역은 해당 파트너의 신뢰도 평가에 반영됩니다.</p>
                             </AccordionContent>
                         </AccordionItem>
@@ -581,7 +580,7 @@ export default function FAQPage() {
                             <AccordionContent className="text-muted-foreground leading-relaxed">
                                 <p>NightFlow는 결제를 중개하지 않으므로, 금액 관련 분쟁은 파트너와 직접 해결이 원칙입니다.</p>
                                 <p className="mt-2 text-foreground font-bold">그러나 다음 경우 운영팀이 개입합니다:</p>
-                                <p className="pl-4 mt-1">- 경매 표시 금액과 현장 요구 금액이 다른 경우</p>
+                                <p className="pl-4 mt-1">- 예약 확인서에 적힌 금액과 현장 요구 금액이 다른 경우</p>
                                 <p className="pl-4">- 파트너가 추가 비용을 부당하게 요구하는 경우</p>
                                 <p className="pl-4">- 서비스 미제공 등 명백한 피해가 발생한 경우</p>
                                 <p className="mt-3">고객센터로 <span className="text-foreground font-bold">상황 설명 + 증빙(채팅 캡처 등)</span>을 보내주시면 확인 후 조치합니다.</p>
@@ -594,11 +593,11 @@ export default function FAQPage() {
                             </AccordionTrigger>
                             <AccordionContent className="text-muted-foreground leading-relaxed">
                                 <p>마이페이지 → <span className="text-foreground font-bold">패널티 내역</span>에서 제재 사유와 해제 시각을 확인할 수 있습니다.</p>
-                                <p className="mt-3 font-bold text-foreground">제재 단계:</p>
-                                <p>• 경고 3회가 쌓이면 이용 정지로 이어집니다.</p>
-                                <p>• 정지는 사안에 따라 <span className="text-money font-bold">3일 → 14일 → 60일 → 영구 차단</span> 순으로 무거워집니다.</p>
+                                <p className="mt-3 font-bold text-foreground">제재 기준:</p>
+                                <p>• 허위 정보, 커뮤니티 규칙 위반, 다른 회원·파트너에게 피해를 준 경우 사안에 따라 경고, 기간 정지, 영구 정지가 적용될 수 있습니다. (이용약관 제11조)</p>
+                                <p>• 예약 후 방문하지 않았다는 이유만으로 자동 제재되지는 않습니다.</p>
                                 <p className="mt-3 font-bold text-foreground">이의제기:</p>
-                                <p>제재가 부당하다고 판단되면 패널티 내역에서 이의제기를 제출할 수 있습니다. 영업일 3일 내 검토 후 결과를 알림으로 안내합니다.</p>
+                                <p>제재가 부당하다고 판단되면 패널티 내역에서 이의제기를 제출할 수 있습니다. 접수일로부터 7영업일 안에 검토 결과를 알림으로 안내합니다.</p>
                                 <p className="mt-3 text-brand-amber">⚠️ 허위 이의제기 시 추가 패널티가 부과될 수 있습니다.</p>
                             </AccordionContent>
                         </AccordionItem>

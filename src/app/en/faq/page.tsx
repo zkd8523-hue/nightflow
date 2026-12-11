@@ -87,7 +87,7 @@ const FAQS = [
   },
   {
     q: "Is there a way in without a VIP table?",
-    a: "Many clubs offer guest list (게스트) options — free or discounted entry in exchange for early arrival. NightFlow's 'Guest Sign' feature shows which Seoul clubs are running guest list deals each week. Updates every Monday at 6 PM KST.",
+    a: "Some clubs run guest lists (게스트) — free or discounted entry if you arrive before a set time. They're arranged with club MDs in Korean, mostly over KakaoTalk, so they're hard to use as a visitor, and being on a list doesn't guarantee entry. Otherwise you pay the cover at the door. If you want it simpler, request a table through NightFlow — no deposit, you pay the club on the night.",
   },
   {
     q: "Are there clubs for specific music genres in Seoul?",

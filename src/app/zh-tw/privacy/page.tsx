@@ -90,7 +90,7 @@ export default function ZhTwPrivacyPage() {
               <li><b>Google LLC (Google Login)</b> — 國家: 美國 · 項目: 登入帳號資訊 · 目的: 社群登入</li>
               <li><b>Kakao Corp.</b> — 國家: 大韓民國 · 項目: 登入帳號資訊 · 目的: 社群登入</li>
               <li><b>SOLAPI</b> — 國家: 大韓民國 · 項目: 電話號碼（僅限韓國會員） · 目的: 簡訊／KakaoTalk 通知</li>
-              <li><b>PortOne (Korea PortOne Inc.)</b> — 國家: 大韓民國 · 項目: 身分驗證所需資料（僅限韓國會員） · 目的: 身分驗證</li>
+              <li><b>PortOne (Korea PortOne Inc.)</b> — 國家: 大韓民國 · 項目: 購買點數時的付款資料（僅限合作 MD 帳號，客人訂位不使用） · 目的: 付款處理</li>
             </ul>
             <p>若您不希望資料傳輸至境外，請勿送出申請。部分傳輸為提供服務所必需，沒有這些傳輸將無法處理申請。</p>
           </section>

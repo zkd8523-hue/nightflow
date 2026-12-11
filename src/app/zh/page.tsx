@@ -288,7 +288,7 @@ export default async function ZhHomePage() {
           韩国夜店预订 — 江南·弘大·梨泰院 VIP 包间 (NightFlow 首尔)
         </h2>
         <p>
-          NightFlow 是专为外国旅客打造的韩国夜店预订平台。无需韩语，即可轻松预订首尔江南、弘大、梨泰院、狎鸥亭的顶级夜店 VIP 包间。真实价格，无中介，无隐藏费用。选好想去的夜店（或者只告诉我们您的预算和喜好），NightFlow 会直接联系夜店为您申请桌位。轻松享受韩国夜生活，无论是 K-POP 夜店、酒吧、嘻哈夜店还是高端 VIP 包间，NightFlow 全程中文对接。
+          NightFlow 是专为外国旅客打造的韩国夜店预订平台。无需韩语，即可轻松预订首尔江南、弘大、梨泰院、狎鸥亭的顶级夜店 VIP 包间。真实价格，无中介，无隐藏费用。选好想去的夜店（或者只告诉我们您的预算和喜好），NightFlow 会直接联系夜店为您申请桌位。轻松享受韩国夜生活，无论是 K-POP 夜店、酒吧、嘻哈夜店还是高端 VIP 包间，NightFlow 全程中文线上沟通（夜店现场工作人员以韩语为主）。
         </p>
 
         <h2>弘大夜店预订 — 嘻哈 &amp; 外国人友好</h2>
@@ -324,7 +324,7 @@ export default async function ZhHomePage() {
         <h2>通过 NightFlow 预订韩国夜店的优势</h2>
         <ul>
           <li>
-            无需韩语 — 我们直接用中文/英文联系江南、弘大、梨泰院的夜店。
+            无需韩语 — 我们用韩语联系江南、弘大、梨泰院的夜店，再用中文/英文在线回复您。
           </li>
           <li>
             真实价格 — 无中介加价，无隐藏费用。
@@ -378,7 +378,7 @@ export default async function ZhHomePage() {
           </li>
           <li>
             <a href="/zh/guests">
-              首尔夜店 Guest List — 韩国夜店免费入场
+              首尔夜店 Guest List — 外国游客须知
             </a>
           </li>
           <li>

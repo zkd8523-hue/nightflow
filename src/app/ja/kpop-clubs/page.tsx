@@ -65,7 +65,7 @@ export default function JaKpopClubsPage() {
         </section>
         <section className="space-y-3 text-center">
           <h2 className="text-[20px] font-black">K-POP観光客向け予約のヒント</h2>
-          <p className="text-[13px] text-muted-foreground leading-relaxed">ほとんどのK-POP観光客は弘大NB2に直行。可能ですが、週末は90分待ちもあります。テーブル予約でスムーズに入りたい場合、NightFlowで予約すれば弘大K-POPクラブに直接連絡し、日本語で席をリクエストします。</p>
+          <p className="text-[13px] text-muted-foreground leading-relaxed">ほとんどのK-POP観光客は弘大NB2に直行。可能ですが、週末は90分待ちもあります。テーブル予約でスムーズに入りたい場合、NightFlowで予約すれば弘大K-POPクラブに韓国語で直接連絡して席をリクエストし、お客様には日本語でオンラインでご連絡します。</p>
           <Link rel="nofollow" data-nf-track="book_cta" href="/flags/new?lang=ja" className="block w-full py-4 rounded-xl bg-inverse text-inverse-foreground font-black text-base hover:opacity-90 transition-colors">🍾 NightFlowで予約する</Link>
         </section>
         <AgodaStrip lang="ja" placement="foreign_kpop" area={null} />

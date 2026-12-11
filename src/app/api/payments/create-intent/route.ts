@@ -19,7 +19,14 @@ import { stripe, calculatePaymentBreakdown } from "@/lib/payments/stripe";
 
 const FOREIGN_LANGS = new Set(["en", "zh", "ja"]);
 
+// 2026-12-11 비활성화: NightFlow는 손님에게 선결제·수수료를 받지 않는다(외국인 포함, 운영자 확정).
+// 이 경로를 부르는 화면은 없지만 직접 호출로 결제가 열리지 않도록 맨 앞에서 막는다. 아래 코드는 참고용으로 남김.
+const ESCROW_DISABLED = true;
+
 export async function POST(req: NextRequest) {
+  if (ESCROW_DISABLED) {
+    return NextResponse.json({ error: "payments_disabled", hint: "NightFlow does not take prepayment or fees from guests." }, { status: 410 });
+  }
   // 1. 인증
   const supabase = await createClient();
   const {

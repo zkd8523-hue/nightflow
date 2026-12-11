@@ -389,7 +389,7 @@ export default async function JaHomePage() {
           </li>
           <li>
             <a href="/ja/guests">
-              ソウルクラブ ゲストリスト — 韓国クラブ無料入場
+              ソウルクラブ ゲストリスト — 旅行者向けの仕組み
             </a>
           </li>
           <li>

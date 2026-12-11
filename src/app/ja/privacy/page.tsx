@@ -87,7 +87,7 @@ export default function JaPrivacyPage() {
               <li><b>Google LLC (Google Login)</b> — 国: 米国 · 項目: ログインアカウント情報 · 目的: ソーシャルログイン</li>
               <li><b>Kakao Corp.</b> — 国: 大韓民国 · 項目: ログインアカウント情報 · 目的: ソーシャルログイン</li>
               <li><b>SOLAPI</b> — 国: 大韓民国 · 項目: 電話番号（韓国会員のみ） · 目的: SMS／カカオトーク通知</li>
-              <li><b>PortOne (Korea PortOne Inc.)</b> — 国: 大韓民国 · 項目: 本人確認に必要な情報（韓国会員のみ） · 目的: 本人確認</li>
+              <li><b>PortOne (Korea PortOne Inc.)</b> — 国: 大韓民国 · 項目: クレジット購入時の決済情報（提携MDアカウントのみ。お客様の予約では使用しません） · 目的: 決済処理</li>
             </ul>
             <p>海外移転を望まない場合は、リクエストを送信しないでください。一部の移転はサービス提供に必要なため、それなしではリクエストを処理できません。</p>
           </section>

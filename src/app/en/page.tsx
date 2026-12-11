@@ -459,7 +459,7 @@ export default async function EnHomePage() {
           </li>
           <li>
             <a href="/en/guests">
-              Seoul Club Guest List — Free entry to Korean clubs
+              Seoul Club Guest List — how it works for visitors
             </a>
           </li>
           <li>

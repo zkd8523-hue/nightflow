@@ -2248,12 +2248,7 @@ export function PuzzleDetailClient({
               style={{ bottom: "calc(3.5rem + env(safe-area-inset-bottom) - 0.25rem)" }}
             >
               <div className="max-w-lg mx-auto space-y-2 pointer-events-auto">
-                {/* 외국인 깃발 안내 (Migration 343 Escrow 결제 트리거) */}
-                {puzzle.leader?.country_code && puzzle.leader.country_code !== "KR" && (
-                  <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[12px] text-brand-amber leading-relaxed backdrop-blur">
-                    💳 <strong>{t(isRecruitingParty ? "외국인 파티" : "외국인 깃발", isRecruitingParty ? "International Share" : "International Flag")}</strong> — {t("매칭 시 사용자가 즉시 선결제, 방문 확정 후 정산 (NightFlow 9% 차감 후 송금)", "Prepaid instantly on match, settled after the visit is confirmed (9% NightFlow fee deducted)")}
-                  </div>
-                )}
+                {/* (2026-12-11 삭제) 외국인 깃발 "즉시 선결제·9% 차감" 안내 — 사실과 달라 제거. 손님 선결제·수수료 없음. */}
                 {/* 1:1 메시지 버튼 제거 — 파티는 "메시지 남기기" 하나로 통일한다.
                     유저가 그 메시지를 보고 채팅을 시작하면 단톡방에서 상담이 이어진다. */}
                 <div className="flex items-stretch gap-2">

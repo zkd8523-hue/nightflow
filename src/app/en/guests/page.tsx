@@ -4,11 +4,9 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: {
-    absolute:
-      "Seoul Club Guest List — Free Entry to Korean Clubs (No Korean Needed)",
+    absolute: "Seoul Club Guest List — How It Works (and the Easier Way In)",
   },
-  description:
-    "Get free entry to Seoul's top clubs in Gangnam, Hongdae, Itaewon via guest list. Skip the cover charge. Weekly guest deals from real club MDs. No broker, no Korean required.",
+  description: "How Seoul club guest lists work: free or cheaper entry before a set time, arranged with club MDs in Korean. Why they're hard to use as a visitor, and the simpler option — request a table, no deposit.",
   keywords: [
     // Guest list 영어
     "Seoul club guest list",
@@ -42,9 +40,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Seoul Club Guest List — Free Entry to Korean Clubs",
-    description:
-      "Skip the cover charge at Seoul's top clubs. Weekly guest deals, no Korean needed.",
+    title: "Seoul Club Guest List — How It Works for Visitors",
+    description: "Guest lists are arranged in Korean with club MDs. Here's how they work, and the easier way in.",
     url: "https://nightflow.kr/en/guests",
     locale: "en_US",
     type: "website",
@@ -66,8 +63,7 @@ export default function EnGuestsPage() {
           url: "https://nightflow.kr/en",
         },
         areaServed: { "@type": "City", name: "Seoul" },
-        description:
-          "Weekly guest list deals from real Seoul club MDs. Free entry or discounted cover at Gangnam, Hongdae, Itaewon clubs. English-friendly.",
+        description: "Explainer on Seoul club guest lists for visitors, and table requests through NightFlow.",
         serviceType: "Club Guest List",
       },
       {
@@ -87,70 +83,43 @@ export default function EnGuestsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="max-w-2xl mx-auto px-6 py-16 space-y-12">
+        {/* 2026-12-11: 게스트 간판(주간 게스트 딜)은 외국인이 쓰기 어렵다(운영자) — 약속 문구 대신
+            게스트 리스트가 어떻게 돌아가는지 + 외국인에게 어려운 이유 + 테이블 요청 대안으로 바꿈. URL은 검색 유입 때문에 유지. */}
         <header className="space-y-4 text-center">
-          <Link href="/en" className="text-[12px] text-muted-foreground hover:text-foreground">
-            ← NightFlow
-          </Link>
-          <h1 className="text-[32px] font-black tracking-tight leading-[1.15]">
-            Seoul Club Guest List
-          </h1>
-          <p className="text-[14px] text-muted-foreground leading-relaxed">
-            Skip the cover charge at Seoul&apos;s top clubs. Weekly guest deals
-            from real club MDs — free entry, discounted covers, free drink
-            tickets. No Korean needed, no broker.
-          </p>
+          <Link href="/en" className="text-[12px] text-muted-foreground hover:text-foreground">← NightFlow</Link>
+          <h1 className="text-[32px] font-black tracking-tight leading-[1.15]">Seoul Club Guest List</h1>
+          <p className="text-[14px] text-muted-foreground leading-relaxed">Guest lists can get you free or cheaper entry — but in Seoul they&apos;re arranged with club MDs in Korean, which makes them hard to use as a visitor. Here&apos;s how they work, and the easier way in.</p>
         </header>
 
-        <section className="space-y-3 text-center">
-          <h2 className="text-[20px] font-black">What is a Seoul Club Guest List?</h2>
-          <p className="text-[13px] text-muted-foreground leading-relaxed">
-            Korean club MDs (promoters) run weekly guest lists — usually free
-            entry or discounted cover until a specific time. Locals use these
-            to avoid the ₩20,000–30,000 cover charge. The catch: you traditionally
-            need a Korean MD contact via Instagram or KakaoTalk.
-          </p>
-          <p className="text-[13px] text-muted-foreground leading-relaxed">
-            NightFlow shows you the weekly guest deals across Gangnam, Hongdae,
-            Itaewon clubs in one place — in English, with one-tap copy-paste
-            messages to each MD.
-          </p>
+        <section className="space-y-3">
+          <h2 className="text-[20px] font-black">What is a Seoul club guest list?</h2>
+          <p className="text-[13px] text-muted-foreground leading-relaxed">Korean club MDs (promoters) run guest lists for their clubs — usually free or discounted entry if you arrive before a set time, often around midnight. Locals message an MD on KakaoTalk or Instagram, in Korean, and get their name added.</p>
         </section>
 
-        <section className="space-y-4">
-          <h2 className="text-[20px] font-black">What You Get</h2>
+        <section className="space-y-3">
+          <h2 className="text-[20px] font-black">Why it&apos;s hard for visitors</h2>
           <ul className="space-y-2 text-[13px] text-foreground/80">
-            <li>• Free entry before specific time (usually until 12 AM)</li>
-            <li>• Discounted cover charge after the free window</li>
-            <li>• Free drink ticket at some clubs</li>
-            <li>• Priority entry (skip the regular line)</li>
-            <li>• Weekly updates — fresh deals every Monday</li>
+            <li>• It&apos;s arranged in Korean, MD by MD — mostly over KakaoTalk</li>
+            <li>• Lists change every week and fill up fast, especially on weekends</li>
+            <li>• The free window is early — arrive late and you pay the full cover</li>
+            <li>• Being on a list doesn&apos;t guarantee entry — the door is the club&apos;s call (ID, dress code, how busy it is)</li>
+            <li>• Terms differ by club and by night</li>
           </ul>
         </section>
 
         <AgodaStrip lang="en" placement="foreign_guests" area={null} />
 
         <section className="space-y-3">
-          <h2 className="text-[20px] font-black">How to Use Seoul Guest List</h2>
-          <ol className="space-y-2 text-[13px] text-foreground/80 list-decimal pl-5">
-            <li>Browse weekly guest deals on NightFlow</li>
-            <li>Pick a club — Gangnam, Hongdae, or Itaewon</li>
-            <li>Tap &quot;Copy Message&quot; — pre-written English request</li>
-            <li>Paste into the MD&apos;s Instagram DM</li>
-            <li>Get confirmation — your name on the list</li>
-            <li>Give your name at the door (the club decides entry)</li>
-          </ol>
+          <h2 className="text-[20px] font-black">The easier way: request a table</h2>
+          <p className="text-[13px] text-muted-foreground leading-relaxed">Tell us your date, group size and area. We ask the club in Korean and send you the price in writing before the night. No deposit — you pay the club directly.</p>
         </section>
 
-        <section className="text-center pt-4 space-y-3">
-          <Link
-            href="/en/clubs"
-            className="block w-full py-4 rounded-xl bg-inverse text-inverse-foreground font-black text-base hover:opacity-90 transition-colors"
-          >
-            See this week&apos;s guest deals →
-          </Link>
-          <Link href="/en/faq" className="text-[12px] text-blue-400 hover:underline">
-            See FAQ for more →
-          </Link>
+        <section className="text-center pt-2 space-y-3">
+          <Link rel="nofollow" href="/flags/new?lang=en" className="block w-full py-4 rounded-xl bg-inverse text-inverse-foreground font-black text-base hover:opacity-90 transition-colors">Request a table →</Link>
+          <div className="flex justify-center gap-4 text-[12px]">
+            <Link href="/en/clubs" className="text-blue-400 hover:underline">See clubs and entry fees →</Link>
+            <Link href="/en/faq" className="text-blue-400 hover:underline">See FAQ for more →</Link>
+          </div>
         </section>
       </div>
     </div>

@@ -111,7 +111,7 @@ const T = {
     reviews: "件",
     seeAll: (a: string) => `${a}のテーブル料金をすべて比較`,
     summary: (n: string, a: string, price: string, when: string | null) =>
-      `${n}は${a}のクラブです。テーブルは1卓${price}から、クラブの実際のメニューで組みます。${when ? `${when}。` : ""}NightFlowなら日本語で予約できます — 日程と人数を送ると、当日前に最終金額を文面でお知らせし、お支払いは当日クラブで。`,
+      `${n}は${a}のクラブです。テーブルは1卓${price}から、クラブの実際のメニューで組みます。${when ? `${when}。` : ""}NightFlowならオンラインで日本語で予約できます — 日程と人数を送ると、当日前に最終金額を文面でお知らせし、お支払いは当日クラブで。`,
     hoursLine: (h: string) => `営業時間：${h}`,
     daysLine: (d: string) => `営業日：${d}`,
     dows: ["日", "月", "火", "水", "木", "金", "土"],
@@ -142,7 +142,7 @@ const T = {
     reviews: "条评价",
     seeAll: (a: string) => `比较${a}全部卡座价格`,
     summary: (n: string, a: string, price: string, when: string | null) =>
-      `${n}是${a}的夜店。卡座每桌${price}起，按夜店实际酒单组合。${when ? `${when}。` : ""}通过NightFlow可以用中文预订：发来日期和人数，到店前以书面确认最终价格，当晚在夜店付款。`,
+      `${n}是${a}的夜店。卡座每桌${price}起，按夜店实际酒单组合。${when ? `${when}。` : ""}通过NightFlow可以在线上用中文预订：发来日期和人数，到店前以书面确认最终价格，当晚在夜店付款。`,
     hoursLine: (h: string) => `营业时间：${h}`,
     daysLine: (d: string) => `营业日：${d}`,
     dows: ["周日", "周一", "周二", "周三", "周四", "周五", "周六"],
@@ -174,7 +174,7 @@ const T = {
     reviews: "則評論",
     seeAll: (a: string) => `比較${a}全部包廂價格`,
     summary: (n: string, a: string, price: string, when: string | null) =>
-      `${n}是${a}的夜店。包廂每桌${price}起，依夜店實際酒單組合。${when ? `${when}。` : ""}透過NightFlow可以用中文訂位：傳來日期和人數，到店前以書面確認最終價格，當晚在夜店付款。`,
+      `${n}是${a}的夜店。包廂每桌${price}起，依夜店實際酒單組合。${when ? `${when}。` : ""}透過NightFlow可以在線上用中文訂位：傳來日期和人數，到店前以書面確認最終價格，當晚在夜店付款。`,
     hoursLine: (h: string) => `營業時間：${h}`,
     daysLine: (d: string) => `營業日：${d}`,
     dows: ["週日", "週一", "週二", "週三", "週四", "週五", "週六"],
