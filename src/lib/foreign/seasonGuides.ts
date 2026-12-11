@@ -813,6 +813,7 @@ export const GROUP_TABLE: SeasonGuideConfig = {
       more: [
         { label: "Christmas 2026 in Seoul →", href: "/en/christmas-seoul" },
         { label: "New Year's Eve 2026 in Seoul →", href: "/en/new-years-eve-seoul" },
+        { label: "Work trip? Team & client nights →", href: "/en/business-trip-seoul" },
         { label: "All Seoul club table prices →", href: "/en/vip-tables" },
         { label: "Dress code & entry rules →", href: "/en/club-entry-rules" },
       ],
