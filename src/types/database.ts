@@ -118,7 +118,7 @@ export interface User {
   /** 공개 프로필: 주로 가는 지역 (최대 3개, AREA_OPTIONS와 동일). Migration 280 */
   preferred_areas: string[] | null;
 
-  // MD 크레딧 잔액 (대화 첫 답장 15 / 수락 등 기능 이용 시 차감)
+  // MD 크레딧 잔액 — 크레딧 폐지(Migration 712) 후 차감·충전 없음. 잔여분 환불 확인용으로만 남김
   md_credits: number | null;
 
   // MD 전용
@@ -138,7 +138,7 @@ export interface User {
   coupon_guide_seen?: boolean;
   /** 조각 가이드 "한 달간 보지 않기" 만료 시각. NULL이면 제한 없음. Migration 525 */
   share_guide_snoozed_until: string | null;
-  /** 파트너 크레딧 가이드(OfferCreditGuideSheet) 노출 완료 여부 (깃발 상세 첫 진입 1회). Migration 523 */
+  /** 파트너 크레딧 가이드 노출 여부 (Migration 523). 시트는 크레딧 폐지로 삭제됨(Migration 712) — 컬럼만 남음 */
   offer_credit_guide_seen: boolean;
   /** 유저 조각 결제 안내(ShareJoinGuideSheet) 노출 완료 여부 (조각 상세 첫 진입 1회). Migration 523 */
   share_join_guide_seen: boolean;

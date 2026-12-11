@@ -20,7 +20,6 @@ import { OfferPresetSheet } from "@/components/puzzles/OfferPresetSheet";
 import { EXTRAS_OPTIONS, LIQUOR_KEYWORDS } from "@/lib/constants/liquor";
 import { isLiquor, isSellingPoint } from "@/lib/utils/offerTags";
 import { detectContactInfo, describeContactDetection } from "@/lib/utils/contact-detector";
-import { useOfferChatFlag } from "@/hooks/useOfferChatFlag";
 
 interface OfferSheetProps {
   puzzle: Puzzle;
@@ -35,8 +34,6 @@ export function OfferSheet({ puzzle, open, onClose, onSubmitted, editingOffer }:
   const supabase = createClient();
 
   const [loading, setLoading] = useState(false);
-  const [credits, setCredits] = useState<number | null>(null);
-  const offerChatOn = useOfferChatFlag();
   const [myClubs, setMyClubs] = useState<Pick<Club, "id" | "name" | "area">[]>([]);
 
   const [selectedClubId, setSelectedClubId] = useState<string>("");
@@ -98,8 +95,6 @@ export function OfferSheet({ puzzle, open, onClose, onSubmitted, editingOffer }:
   const minPrice = Math.round(currentBudget * 0.8);
   const maxPrice = Math.round(currentBudget * 1.2);
   const [proposedPrice, setProposedPrice] = useState<number>(currentBudget);
-  // Migration 587: 조각(파티)은 전액 무료(0), 깃발 15. (DB puzzle_match_credit_cost와 일치)
-  const matchCost = puzzle.is_recruiting_party ? 0 : 15;
   // 오퍼 템플릿 종류 — 깃발/조각 템플릿을 분리 저장·조회 (Migration 464)
   const offerKind: "flag" | "share" = puzzle.is_recruiting_party ? "share" : "flag";
 
@@ -129,7 +124,7 @@ export function OfferSheet({ puzzle, open, onClose, onSubmitted, editingOffer }:
 
     const { data: userData } = await supabase
       .from("users")
-      .select("md_credits, md_active_offers_count, role")
+      .select("md_active_offers_count, role")
       .eq("id", user.id)
       .single();
 
@@ -154,7 +149,6 @@ export function OfferSheet({ puzzle, open, onClose, onSubmitted, editingOffer }:
       clubs = data as ClubOption[] | null;
     }
 
-    setCredits(userData?.md_credits ?? null);
     setMyClubs(clubs ?? []);
     if (clubs && clubs.length === 1) {
       setSelectedClubId(clubs[0].id);
@@ -578,51 +572,19 @@ export function OfferSheet({ puzzle, open, onClose, onSubmitted, editingOffer }:
             )}
           </div>
 
-          {/* 안내 — 조각(파티)은 Migration 587부터 상담까지 전액 무료 */}
+          {/* 안내 — 크레딧 폐지(2026-12-11, Migration 712): 오퍼·상담·매치 모두 무료 */}
           <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl px-4 py-3">
             <p className="text-[12px] text-brand-amber dark:text-brand-amber/80 leading-relaxed">
               {puzzle.is_recruiting_party ? (
-                <>
-                  ✓ 유저가 채팅을 시작하면 <strong className="text-brand-amber">파티원 전원이 있는 단톡방</strong>에서 상담해요.<br />
-                  ✓ <strong className="text-brand-amber">전액 무료</strong>입니다.
-                </>
-              ) : (
-                <>
-                  ✓ 오퍼 전송은 무료입니다.<br />
-                  {offerChatOn ? (
-                    <>
-                      ✓ 매칭되면 <strong className="text-brand-amber">{matchCost} 크레딧</strong> 1회 (대화 첫 답장 또는 수락 시)<br />
-                    </>
-                  ) : (
-                    <>
-                      ✓ 방장이 수락하면 <strong className="text-brand-amber">30 크레딧</strong>이 차감됩니다.<br />
-                    </>
-                  )}
-                  ✓ 거절/미선택 시 크레딧은 차감되지 않아요.
-                </>
-              )}
+                <>✓ 유저가 채팅을 시작하면 <strong className="text-brand-amber">파티원 전원이 있는 단톡방</strong>에서 상담해요.<br /></>
+              ) : null}
+              ✓ 오퍼 전송과 상담은 <strong className="text-brand-amber">무료</strong>입니다.
             </p>
           </div>
 
-          {!puzzle.is_recruiting_party && credits !== null && credits < (offerChatOn ? matchCost : 30) && (
-            <Link
-              href="/md/credits"
-              className="flex items-center justify-between gap-2 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3 hover:bg-red-500/15 transition-colors"
-            >
-              <p className="text-[12px] text-red-400 leading-relaxed">
-                {offerChatOn
-                  ? `대화 답장하려면 크레딧이 필요해요 (${credits}/${matchCost}). 오퍼는 지금도 무료로 보낼 수 있어요.`
-                  : `크레딧이 부족합니다 (${credits}/30). 충전 후 오퍼할 수 있어요.`}
-              </p>
-              <span className="flex items-center gap-0.5 shrink-0 text-[12px] font-black text-brand-amber">
-                충전 <ArrowRight className="w-3.5 h-3.5" />
-              </span>
-            </Link>
-          )}
-
           <Button
             onClick={handleSubmit}
-            disabled={loading || myClubs.length === 0 || currentBudget <= 0 || (!puzzle.is_recruiting_party && (proposedPrice < minPrice || proposedPrice > maxPrice)) || (puzzle.is_recruiting_party ? !comment.trim() : selectedIncludes.length === 0) || (!editingOffer && !offerChatOn && credits !== null && credits < 30)}
+            disabled={loading || myClubs.length === 0 || currentBudget <= 0 || (!puzzle.is_recruiting_party && (proposedPrice < minPrice || proposedPrice > maxPrice)) || (puzzle.is_recruiting_party ? !comment.trim() : selectedIncludes.length === 0)}
             className="w-full h-13 bg-inverse hover:opacity-90 text-inverse-foreground font-black text-[15px] rounded-2xl transition-all active:scale-[0.98]"
           >
             {loading

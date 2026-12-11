@@ -39,7 +39,6 @@ import { getDDayLabel, formatGenderComposition } from "@/lib/utils/format";
 import { createClient } from "@/lib/supabase/client";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { markGuideSeen } from "@/lib/utils/guideFlag";
-import { CreditHistory } from "@/components/md/CreditHistory";
 import { DateGroup } from "@/components/ui/DateGroup";
 import dayjs from "dayjs";
 import "dayjs/locale/ko";
@@ -194,7 +193,6 @@ export function MDDashboard({
     const [loading, setLoading] = useState(false);
     const [clubSheetOpen, setClubSheetOpen] = useState(false);
     const [clubFavCounts, setClubFavCounts] = useState<Record<string, number>>({});
-    const [mdCredits, setMdCredits] = useState<number | null>(user.md_credits ?? null);
     const [showAreaOnboarding, setShowAreaOnboarding] = useState(false);
     // 헤더 인사 문구 — 서버 렌더와 동일하게 시작 후, 마운트 시 클라이언트에서만 랜덤 교체
     const [headerGreeting, setHeaderGreeting] = useState(HEADER_GREETINGS[0]);
@@ -1227,31 +1225,6 @@ export function MDDashboard({
 
                     </div>
                 </Tabs>
-            </div>
-
-            {/* Secondary Content: Stats */}
-            <div className="px-6 py-6 space-y-4 text-foreground">
-                {/* 크레딧 — 보유/충전 동선만 노출 (성과 통계는 제거) */}
-                <Link
-                    href="/md/credits"
-                    className="flex items-center justify-between rounded-2xl border border-amber-500/20 bg-amber-500/[0.07] px-4 py-3.5 group hover:bg-amber-500/[0.12] transition-colors"
-                >
-                    <div className="flex items-center gap-3">
-                        <div className="flex items-center justify-center w-9 h-9 rounded-full bg-amber-500/15">
-                            <Coins className="w-4 h-4 text-brand-amber" />
-                        </div>
-                        <div className="space-y-0.5">
-                            <span className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">보유 크레딧</span>
-                            <p className={`text-[22px] font-black leading-none ${mdCredits !== null && mdCredits < 30 ? "text-red-400" : "text-brand-amber"}`}>
-                                {mdCredits ?? "—"}<span className="text-[12px] text-muted-foreground ml-0.5">크레딧</span>
-                            </p>
-                        </div>
-                    </div>
-                    <span className="flex items-center gap-1 rounded-full bg-white px-4 py-2 text-[13px] font-black text-black group-hover:bg-white/90 transition-colors">
-                        <Plus className="w-4 h-4" />충전
-                    </span>
-                </Link>
-                <CreditHistory userId={user.id} />
             </div>
 
             {/* Club Selector Sheet (복수 클럽용) */}

@@ -154,16 +154,6 @@ export default function PrivacyPage() {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr className="border-b border-border">
-                                        <td className="px-4 py-3 text-money font-bold">(주)코리아포트원<br /><span className="text-muted-foreground font-normal text-xs">(PortOne)</span></td>
-                                        <td className="px-4 py-3">결제 처리 및 결제 도용 방지</td>
-                                        <td className="px-4 py-3">회원 탈퇴 또는 위탁계약 종료 시까지 (관계 법령에 따른 보관 기간은 예외)</td>
-                                    </tr>
-                                    <tr className="border-b border-border">
-                                        <td className="px-4 py-3 text-money font-bold">카카오페이(주)</td>
-                                        <td className="px-4 py-3">신용카드·간편결제 등 결제 대행</td>
-                                        <td className="px-4 py-3">관계 법령에 따른 보관 기간</td>
-                                    </tr>
                                     <tr>
                                         <td className="px-4 py-3 text-money font-bold">Resend</td>
                                         <td className="px-4 py-3">외국인 손님 예약 안내 이메일 발송</td>
@@ -437,7 +427,7 @@ export default function PrivacyPage() {
                         <div className="pt-4 space-y-1 text-muted-foreground text-sm">
                             <p className="text-foreground font-bold">변경 이력</p>
                             <p>- <span className="text-foreground">2026년 8월 30일:</span> 회원가입 시 휴대전화번호 수집 항목을 삭제했습니다 (변경 전: 필수 수집 → 변경 후: 미수집. 일반 회원의 기존 전화번호는 파기했으며, MD 회원은 연락 채널 목적상 계속 수집합니다).</p>
-                            <p>- <span className="text-foreground">2026년 12월 11일:</span> 외국인 손님 테이블 예약 요청 수집 항목·이용 목적, 제휴 클럽·MD 제3자 제공, 이메일 발송 위탁(Resend), 개인정보의 국외 이전(제3-2조)을 추가했습니다.</p>
+                            <p>- <span className="text-foreground">2026년 12월 11일:</span> 외국인 손님 테이블 예약 요청 수집 항목·이용 목적, 제휴 클럽·MD 제3자 제공, 이메일 발송 위탁(Resend), 개인정보의 국외 이전(제3-2조)을 추가했습니다. 파트너 크레딧 판매 종료에 따라 결제 처리 위탁(PortOne, 카카오페이)을 삭제했습니다.</p>
                         </div>
 
                         <div className="pt-6 bg-green-500/10 border border-green-500/20 rounded-xl p-4">

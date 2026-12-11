@@ -251,7 +251,7 @@ export function HomePuzzleCarousel({
         })}
         {isMd ? (
           shareMode && shareVariant !== "clubdirect" ? (
-            /* MD 조각: 매출 유도 CTA (등록은 무료, 유저 입장 시 크레딧 과금) */
+            /* MD 조각: 매출 유도 CTA (등록·입장 모두 무료) */
             <div className="flex-shrink-0 w-[80%] max-w-[360px] snap-start snap-always flex items-center justify-center">
               <div className="text-center w-full mt-8">
                 <p className="text-[14.5px] text-foreground/90 font-semibold mb-0.5">

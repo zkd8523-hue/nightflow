@@ -89,7 +89,7 @@ export function AcceptedPuzzleVisitCard({ offer, onUpdate }: Props) {
     };
 
     const handleNoshow = async () => {
-        if (!confirm("'연락 못받았어요'로 표시하시겠습니까?\n\n관리자가 방장의 패널티를 검토해요.\n크레딧은 즉시 환불됩니다.")) return;
+        if (!confirm("'연락 못받았어요'로 표시하시겠습니까?\n\n관리자가 방장의 패널티를 검토해요.")) return;
 
         setLoading(true);
         setError(null);

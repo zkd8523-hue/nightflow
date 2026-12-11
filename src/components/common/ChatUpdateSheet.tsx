@@ -55,12 +55,8 @@ export function ChatUpdateSheet() {
             <>
               <ul className="space-y-1 text-muted-foreground">
                 <li>· 이제 오퍼에 관심있는 방장이 <strong className="text-foreground">채팅을 신청</strong>해요</li>
-                <li>· 첫 답장에 <strong className="text-brand-amber">15크레딧</strong> (매치당 1회)</li>
-                <li>· 수락은 무료</li>
+                <li>· 답장·수락 모두 <strong className="text-brand-amber">무료</strong></li>
               </ul>
-              <p className="font-bold text-brand-amber">
-                💰 매치당 비용이 50% 줄었어요 (30 → 15)
-              </p>
             </>
           ) : (
             <>

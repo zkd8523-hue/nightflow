@@ -49,7 +49,6 @@ import { getShareOrigin } from "@/lib/utils/shareOrigin";
 // 모달 시트는 열릴 때만 로드 — 초기 JS 번들·하이드레이션에서 제외 (동작 동일).
 const PuzzleJoinSheet = dynamic(() => import("./PuzzleJoinSheet").then((m) => ({ default: m.PuzzleJoinSheet })), { ssr: false });
 // 첫 진입 1회 안내(Migration 523) — 각 시트가 계정 플래그를 보고 스스로 열지 말지 정한다.
-const OfferCreditGuideSheet = dynamic(() => import("@/components/md/OfferCreditGuideSheet").then((m) => ({ default: m.OfferCreditGuideSheet })), { ssr: false });
 const ShareJoinGuideSheet = dynamic(() => import("./ShareJoinGuideSheet").then((m) => ({ default: m.ShareJoinGuideSheet })), { ssr: false });
 const OfferSheet = dynamic(() => import("./OfferSheet").then((m) => ({ default: m.OfferSheet })), { ssr: false });
 const OfferAcceptSheet = dynamic(() => import("./OfferAcceptSheet").then((m) => ({ default: m.OfferAcceptSheet })), { ssr: false });
@@ -891,11 +890,7 @@ export function PuzzleDetailClient({
 
   return (
     <div className="min-h-screen bg-background">
-      {/* 첫 진입 안내 — 깃발은 파트너에게 크레딧 구조를, 파티는 "전액 무료"를.
-          방장 본인에게는 띄우지 않는다(자기 글에서 볼 안내가 아니다). */}
-      {(isMd || isAdmin) && !isLeader && !(isRecruitingParty && puzzle.host_is_md) && (
-        <OfferCreditGuideSheet isParty={isRecruitingParty} />
-      )}
+      {/* 파트너 크레딧 안내 시트는 크레딧 폐지로 삭제(2026-12-11, Migration 712) */}
       {isRecruitingParty && !isMd && !isAdmin && !isLeader && (
         <ShareJoinGuideSheet variant={puzzle.host_is_md ? "direct" : "party"} />
       )}

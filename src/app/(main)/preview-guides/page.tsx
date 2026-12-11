@@ -12,7 +12,6 @@ import { MessageCircle } from "lucide-react";
 import { ShareJoinGuideSheet } from "@/components/puzzles/ShareJoinGuideSheet";
 import { PartyOnboardingSheet } from "@/components/home/PartyOnboardingSheet";
 import { FlagOnboardingSheet } from "@/components/home/FlagOnboardingSheet";
-import { OfferCreditGuideSheet } from "@/components/md/OfferCreditGuideSheet";
 import {
   PUZZLE_ONBOARDING_STEPS,
   PUZZLE_ONBOARDING_STEPS_MD,
@@ -24,9 +23,7 @@ type SheetKey =
   | "join-party"
   | "join-direct"
   | "party-onboarding"
-  | "flag-onboarding"
-  | "credit-party"
-  | "credit-flag";
+  | "flag-onboarding";
 
 /* ────────────────────────────────────────────────────────────────────────── */
 /* 공통 블록                                                                   */
@@ -232,31 +229,6 @@ export default function PreviewGuidesPage() {
           <SectionTitle note="오퍼를 보내는 쪽이 보는 문구입니다.">2. 파트너</SectionTitle>
 
           <Card
-            title="파트너 안내 — 파티"
-            where="파티 상세 화면"
-            when="첫 진입 1회 (계정당, offer_credit_guide_seen)"
-            who="파트너·관리자 (남의 직통 파티에선 안 뜸)"
-            onOpen={() => setOpenSheet("credit-party")}
-          >
-            <p className="text-[11.5px] text-muted-foreground font-semibold leading-relaxed break-keep">
-              파티는 깃발과 상담 구조가 다릅니다. 1:1이 아니라 파티원 전원이 보는 단톡방이고, 파티당
-              파트너는 한 명뿐입니다. 크레딧은 파티 것(10)만 보여줍니다.
-            </p>
-          </Card>
-
-          <Card
-            title="파트너 안내 — 깃발"
-            where="깃발 상세 화면"
-            when="첫 진입 1회 (계정당, 위와 같은 플래그)"
-            who="파트너·관리자"
-            onOpen={() => setOpenSheet("credit-flag")}
-          >
-            <p className="text-[11.5px] text-brand-amber font-bold leading-relaxed break-keep">
-              ⚠ 플래그가 하나라 파티·깃발 중 먼저 본 쪽만 뜹니다. 나누려면 컬럼 추가가 필요합니다.
-            </p>
-          </Card>
-
-          <Card
             title="홈 인라인 가이드 — 파트너용"
             where="홈 깃발 섹션 팁 박스 오른쪽 「이용방법」 (유저용과 같은 버튼)"
             when="누를 때만 (토글)"
@@ -275,16 +247,16 @@ export default function PreviewGuidesPage() {
           </Card>
 
           <Card
-            title="오퍼 시트 안 크레딧 안내"
+            title="오퍼 시트 안 안내"
             where="오퍼 작성 시트 하단"
             when="시트를 열 때마다"
             who="파트너·관리자"
           >
             <div className="rounded-xl bg-card/50 border border-border px-3 py-2.5 text-[12px] text-muted-foreground leading-relaxed">
-              ✓ 뽑히면{" "}
+              ✓ 유저가 채팅을 시작하면{" "}
               <strong className="text-brand-amber">파티원 전원이 있는 단톡방</strong>에서 상담해요.
               <br />
-              ✓ 오퍼 전송은 무료입니다.
+              ✓ 오퍼 전송과 상담은 무료입니다.
               <p className="text-[10.5px] text-brand-amber font-bold mt-1.5">
                 첫 줄은 파티일 때만 나옵니다
               </p>
@@ -464,10 +436,6 @@ export default function PreviewGuidesPage() {
       {openSheet === "flag-onboarding" && (
         <FlagOnboardingSheet autoShow={false} manualOpen onManualClose={close} />
       )}
-      {openSheet === "credit-party" && (
-        <OfferCreditGuideSheet isParty manualOpen onManualClose={close} />
-      )}
-      {openSheet === "credit-flag" && <OfferCreditGuideSheet manualOpen onManualClose={close} />}
     </div>
   );
 }

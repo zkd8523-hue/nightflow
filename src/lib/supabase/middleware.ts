@@ -18,7 +18,6 @@ const MD_DASHBOARD_PREFIXES = [
   "/md/auctions",
   "/md/clubs",
   "/md/coupons",
-  "/md/credits",
   "/md/dashboard",
   "/md/floor-plan",
   "/md/hotdeal",

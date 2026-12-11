@@ -6,12 +6,12 @@ import { BUSINESS_INFO } from "@/lib/business-info";
 
 // 2026-12-11 현재 운영(Model B) 기준 재작성.
 // 외국인 선결제·깃발 매칭 선결제·결제대행사(PG) 조항 삭제 → 손님은 클럽에 현장 직접 결제, 회사는 결제를 받지 않음.
-// 회사가 직접 돈을 받는 유일한 상품인 MD 크레딧(1개=100원, 계좌이체 충전)의 청약철회·환불 조항 추가.
+// MD 크레딧은 2026-12-11 판매 종료(Migration 712) — 이미 충전한 미사용 크레딧 전액 환불 조항만 남긴다.
 
 export const metadata: Metadata = {
   title: "취소·환불 정책",
   description:
-    "나이트플로우(NightFlow) 취소·환불 정책. 손님은 선결제·예약금 없이 클럽에 현장에서 직접 결제하며 언제든 무료로 취소할 수 있습니다. MD 크레딧 청약철회·환불 기준 안내.",
+    "나이트플로우(NightFlow) 취소·환불 정책. 손님은 선결제·예약금 없이 클럽에 현장에서 직접 결제하며 언제든 무료로 취소할 수 있습니다. 판매 종료된 MD 크레딧의 잔여분 환불 안내.",
   alternates: {
     canonical: "https://nightflow.kr/refund-policy",
     languages: {
@@ -54,7 +54,7 @@ export default function RefundPolicyPage() {
             <h2 className="text-lg font-black text-foreground">제 1조 (적용 범위)</h2>
             <p>
               본 정책은 {BUSINESS_INFO.companyName}(NightFlow, 나이트플로우, 이하 &quot;회사&quot;)가 운영하는
-              플랫폼에서 이루어지는 예약 요청의 취소와, 회사가 MD 회원에게 판매하는 크레딧의 청약철회·환불에 적용됩니다.
+              플랫폼에서 이루어지는 예약 요청의 취소와, 판매가 종료된 MD 크레딧 잔여분의 환불에 적용됩니다.
             </p>
             <p>
               회사는 통신판매중개자로서 손님과 클럽(MD) 사이 거래의 당사자가 아닙니다. 클럽 테이블 예약에 관한
@@ -103,20 +103,18 @@ export default function RefundPolicyPage() {
 
           {/* 제3조: MD 크레딧 */}
           <section className="space-y-3">
-            <h2 className="text-lg font-black text-foreground">제 3조 (MD 크레딧의 청약철회 및 환불)</h2>
+            <h2 className="text-lg font-black text-foreground">제 3조 (MD 크레딧 잔여분 환불)</h2>
             <p>
-              크레딧은 MD 회원이 플랫폼 내 유료 기능에 사용하는 이용권으로, 1개당 100원(부가세 포함)입니다.
+              회사는 2026년 12월 11일부터 크레딧을 판매하지 않으며, 크레딧으로 이용하던 기능은 모두 무료로 제공합니다.
             </p>
             <ol className="space-y-2 list-decimal pl-5">
               <li>
-                충전한 크레딧 중 사용하지 않은 크레딧은 <span className="text-foreground font-bold">충전일로부터 7일 이내</span>에
-                청약철회하여 전액 환불받을 수 있습니다. (「전자상거래 등에서의 소비자보호에 관한 법률」 제17조)
+                MD 회원이 그 전에 충전하고 사용하지 않은 크레딧은 충전 시점과 관계없이{" "}
+                <span className="text-foreground font-bold">요청 시 전액 환불</span>합니다.
               </li>
-              <li>충전일로부터 7일이 지난 뒤의 미사용 크레딧 환불은 요청 시 관계 법령에 따라 처리합니다.</li>
-              <li>이미 사용한 크레딧은 관계 법령이 환불을 요구하는 경우를 제외하고 환불되지 않습니다.</li>
               <li>
-                환불 신청은 고객센터({BUSINESS_INFO.email}, {BUSINESS_INFO.tel})로 하며, 회사는 청약철회를 확인한 날부터
-                3영업일 이내에 충전에 사용한 결제수단 또는 신청자 본인 명의 계좌로 환급합니다. (같은 법 제18조)
+                환불 신청은 고객센터({BUSINESS_INFO.email}, {BUSINESS_INFO.tel})로 하며, 회사는 환불 신청을 받은 날부터
+                3영업일 이내에 신청자 본인 명의 계좌로 환급합니다. (「전자상거래 등에서의 소비자보호에 관한 법률」 제18조)
               </li>
             </ol>
           </section>

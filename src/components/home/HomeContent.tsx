@@ -38,7 +38,6 @@ import { FlagOnboardingSheet } from "@/components/home/FlagOnboardingSheet";
 // 노출 중단 — 아래 renderHomeSheets 주석 참고 (되살릴 땐 이 import부터)
 // import { WeeklyPromoSheet } from "@/components/home/WeeklyPromoSheet";
 import { PartyOnboardingSheet } from "@/components/home/PartyOnboardingSheet";
-import { OfferCreditGuideSheet } from "@/components/md/OfferCreditGuideSheet";
 import { ShareOnboardingSheet } from "@/components/md/ShareOnboardingSheet";
 
 const FLAG_CTA_SHOWN_KEY = "nightflow_flag_onboarding_v1";
@@ -1168,19 +1167,11 @@ export function HomeContent({
                   다시 열 길이 없던 파트너 안내를 여기에 붙인다. manualOpen 이라 계정 플래그는
                   소모하지 않는다. */}
               {flagGuideOpen && (
-                // 파트너 + 파티 탭은 "오퍼를 보내는 법"이 아니라 "내 자리를 잡고 파티를
-                // 여는 법"이 필요하다 — 자리 잡기 → 세팅 → 홈 노출까지 보여주는
-                // ShareOnboardingSheet를 쓴다. 깃발 탭은 오퍼 쪽이 맞아 그대로 둔다.
-                isMdOrAdminUser ? (
-                  (currentTab === "share" || currentTab === "clubdirect") ? (
-                    <ShareOnboardingSheet manualOpen onManualClose={() => setFlagGuideOpen(false)} />
-                  ) : (
-                    <OfferCreditGuideSheet
-                      isParty={false}
-                      manualOpen
-                      onManualClose={() => setFlagGuideOpen(false)}
-                    />
-                  )
+                // 파트너 + 파티 탭은 "내 자리를 잡고 파티를 여는 법"(ShareOnboardingSheet).
+                // 파트너 + 깃발 탭에 쓰던 크레딧 안내 시트는 크레딧 폐지로 삭제(2026-12-11, Migration 712) —
+                // 그 자리는 유저용 깃발 안내(FlagOnboardingSheet)로 떨어진다.
+                isMdOrAdminUser && (currentTab === "share" || currentTab === "clubdirect") ? (
+                  <ShareOnboardingSheet manualOpen onManualClose={() => setFlagGuideOpen(false)} />
                 ) : (currentTab === "share" || currentTab === "clubdirect") ? (
                   <PartyOnboardingSheet manualOpen onManualClose={() => setFlagGuideOpen(false)} />
                 ) : (

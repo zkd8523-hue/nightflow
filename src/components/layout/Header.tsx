@@ -6,7 +6,6 @@ import Image from "next/image";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useAuthStore } from "@/stores/useAuthStore";
 import { useNotifications } from "@/hooks/useNotifications";
-import { CreditChargedDialog } from "@/components/md/CreditChargedDialog";
 import { useSupportUnread } from "@/hooks/useSupportUnread";
 import { useDjClaimStatus } from "@/hooks/useDjClaimStatus";
 import { Button } from "@/components/ui/button";
@@ -289,7 +288,6 @@ export function Header({
       className="border-b border-border bg-background sticky top-0 z-50"
       style={{ paddingTop: 'env(safe-area-inset-top)' }}
     >
-      <CreditChargedDialog />
       {/* 홈만 데스크톱에서 좌우 확장 (page.tsx의 lg:max-w-4xl과 정렬을 맞춤).
           다른 페이지는 아직 max-w-lg 본문이라 헤더만 넓히면 정렬이 어긋난다. */}
       <div className={`container mx-auto max-w-lg ${pathname === "/" ? "lg:max-w-4xl" : ""} px-4 h-[52px] flex items-center justify-between`}>

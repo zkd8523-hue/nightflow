@@ -87,7 +87,6 @@ export default function ZhPrivacyPage() {
               <li><b>Google LLC (Google Login)</b> — 国家: 美国 · 项目: 登录账户信息 · 目的: 社交登录</li>
               <li><b>Kakao Corp.</b> — 国家: 大韩民国 · 项目: 登录账户信息 · 目的: 社交登录</li>
               <li><b>SOLAPI</b> — 国家: 大韩民国 · 项目: 电话号码（仅限韩国会员） · 目的: 短信／KakaoTalk 通知</li>
-              <li><b>PortOne (Korea PortOne Inc.)</b> — 国家: 大韩民国 · 项目: 购买点数时的支付信息（仅限合作 MD 账户，客人预订不使用） · 目的: 支付处理</li>
             </ul>
             <p>如您不希望数据转移至境外，请不要提交申请。部分转移是提供服务所必需的，没有这些转移将无法处理申请。</p>
           </section>

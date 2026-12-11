@@ -86,7 +86,6 @@ export default function EnPrivacyPage() {
               <li><b>Google LLC (Google Login)</b> — Country: USA · Items: Login account information · Purpose: Social login</li>
               <li><b>Kakao Corp.</b> — Country: Republic of Korea · Items: Login account information · Purpose: Social login</li>
               <li><b>SOLAPI</b> — Country: Republic of Korea · Items: Phone number (Korean members only) · Purpose: Text / KakaoTalk notifications</li>
-              <li><b>PortOne (Korea PortOne Inc.)</b> — Country: Republic of Korea · Items: Payment details for credit purchases (partner MD accounts only — not used for guest bookings) · Purpose: Payment processing</li>
             </ul>
             <p>If you do not want your data transferred overseas, please do not submit a request. Some of these transfers are necessary to provide the service, so the request cannot be processed without them.</p>
           </section>

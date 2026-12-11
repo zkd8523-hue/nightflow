@@ -58,7 +58,7 @@ interface Props {
   /** 'expired' | 'cancelled' 이면 읽기전용 */
   puzzleStatus: string;
   offerStatus: string;
-  /** MD가 방장 연락처를 이미 열람(과금)했는지 (Migration 449) */
+  /** 크레딧 폐지(Migration 712) 후 쓰지 않음 — 호출부 호환용으로만 남김 */
   mdContactUnlocked?: boolean;
   puzzleId: string;
   puzzleInfo: PuzzleInfo;
@@ -106,7 +106,6 @@ export function MessageRoom({
   counterpart,
   puzzleStatus,
   offerStatus,
-  mdContactUnlocked = false,
   puzzleId,
   puzzleInfo,
   offerSummary,
@@ -215,26 +214,8 @@ export function MessageRoom({
   // MD 전용: 방장이 먼저 말 걸었는지 / 내가 답장했는지
   const leaderHasMessaged = messages.some((m) => m.sender_id === counterpart.id);
   const iHaveSent = messages.some((m) => m.sender_id === me.id);
-  const mdHasReplied = iHaveSent;
-  // 방장 연락처 열람 과금 (Migration 449): MD가 답장/수락/열람 전이면 방장 연락처 카드 잠금
-  const [contactUnlockedLocal, setContactUnlockedLocal] = useState(mdContactUnlocked);
-  const [unlockingContact, setUnlockingContact] = useState(false);
-  const contactPaid = accepted || mdHasReplied || contactUnlockedLocal;
-  async function handleUnlockContact() {
-    if (unlockingContact) return;
-    setUnlockingContact(true);
-    const { data, error } = await createClient().rpc("unlock_leader_contact", { p_offer_id: offerId });
-    setUnlockingContact(false);
-    const res = data as { success?: boolean; error?: string } | null;
-    if (error || !res?.success) {
-      toast.error(res?.error ?? "열람에 실패했어요");
-      return;
-    }
-    setContactUnlockedLocal(true);
-  }
-  // 수락 전(pending)에만 "방장 먼저" 차단 + 15크레딧 경고. 수락 후엔 우선순위·과금 없음.
+  // 수락 전(pending)에만 "방장 먼저" 차단. 과금 없음(크레딧 폐지, Migration 712).
   const mdBlocked = isMd && !leaderHasMessaged && !accepted;
-  const mdFirstReply = isMd && !mdHasReplied && leaderHasMessaged && !accepted;
   // 상대(파트너/방장)가 1회 이상 답장했는지. 방장 화면에서 이게 true여야 수락 버튼 노출
   // (파트너 응답 전 블라인드 수락 방지 + 마찰 완화). leaderHasMessaged와 동일 값(상대 발신 여부).
   const counterpartReplied = leaderHasMessaged;
@@ -392,13 +373,6 @@ export function MessageRoom({
       toast.error("방장이 먼저 대화를 시작해야 답장할 수 있어요");
       return false;
     }
-    // MD 첫 답장 → 15크레딧 경고
-    if (mdFirstReply) {
-      const ok = window.confirm(
-        "답장을 보내면 15크레딧이 차감됩니다.\n(이 대화에서 처음 한 번만 차감, 이후 무제한 무료)"
-      );
-      if (!ok) return false;
-    }
 
     // 방장 첫 메시지 → 한 깃발 총 5팀 캡 (기본 3팀 앵커, 종료 포함·swap 없음)
     // 진입 게이트에서 자동 인사로 보낼 땐 skipLeaderGate=true (게이트가 이미 확인/차단 처리).
@@ -465,7 +439,7 @@ export function MessageRoom({
     }
     setSending(false);
     return true;
-  }, [input, media, sending, readOnly, mdBlocked, mdFirstReply, myRole, iHaveSent, puzzleId, offerId, me, addLocalMessage, editingId, updateLocalMessage, puzzleInfo.isRecruitingParty]);
+  }, [input, media, sending, readOnly, mdBlocked, myRole, iHaveSent, puzzleId, offerId, me, addLocalMessage, editingId, updateLocalMessage, puzzleInfo.isRecruitingParty]);
 
   // 진입 게이트 오픈: 방장이 아직 대화 안 건 채팅방에 들어오면 자동 표시(1회).
   useEffect(() => {
@@ -637,22 +611,8 @@ export function MessageRoom({
                       }
                     >
                       {isContactCard ? (
-                        // MD가 아직 과금 전이면 방장 연락처 카드 잠금(열람 시 과금)
-                        !mine && isMd && !contactPaid ? (
-                          <button
-                            onClick={handleUnlockContact}
-                            disabled={unlockingContact}
-                            className="flex flex-col items-start gap-0.5 rounded-2xl rounded-bl-md bg-card border border-amber-500/40 px-4 py-3 text-left active:bg-muted disabled:opacity-60"
-                          >
-                            <span className="text-[13px] font-bold text-brand-amber">🔒 유저가 연락처를 남겼어요</span>
-                            <span className="text-[12px] text-muted-foreground">열람 시 15크레딧이 차감돼요</span>
-                            <span className="mt-1 text-[13px] font-black text-foreground">
-                              {unlockingContact ? "여는 중…" : "열람하기 →"}
-                            </span>
-                          </button>
-                        ) : (
-                          <ContactCardMessage content={m.content} />
-                        )
+                        // 크레딧 폐지로 연락처 카드 잠금(열람 과금) 없음 — 바로 보여준다(2026-12-11)
+                        <ContactCardMessage content={m.content} />
                       ) : m.content ? (
                         <>
                           <ChatContentText
@@ -751,11 +711,6 @@ export function MessageRoom({
                 </button>
               ))}
             </div>
-          )}
-          {mdFirstReply && (
-            <p className="px-4 pt-2 text-[12px] text-brand-amber font-bold text-center">
-              ⚡ 답장하면 15크레딧이 차감돼요 (이 대화 1회만)
-            </p>
           )}
           {media.length > 0 && (
             <div className="flex gap-2 px-4 pt-3">
