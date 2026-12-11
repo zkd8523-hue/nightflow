@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CrawlerLangLinks } from "@/components/layout/CrawlerLangLinks";
+import { ForeignContactChrome } from "@/components/foreign/ContactLauncher";
 
 // /en 하위 전체에 영어 SEO 기본값 + html lang 영어 안내.
 // 외국인 검색·공유에서 한글 기본값(나플 등)이 노출되지 않도록 차단.
@@ -48,6 +49,7 @@ export default function EnLayout({
   return (
     <div lang="en" className="overscroll-none">
       <CrawlerLangLinks />
+      <ForeignContactChrome lang="en" />
       {children}
     </div>
   );

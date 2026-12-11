@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "韩国夜店预订指南 — 在江南、弘大、梨泰院做 VIP",
   },
   description:
-    "无需韩语预订首尔顶级夜店。江南、弘大、梨泰院、狎鸥亭最佳 VIP 包间。公平价格，跳过排队和中介。中国游客韩国夜生活指南。",
+    "无需韩语预订首尔顶级夜店。江南、弘大、梨泰院、狎鸥亭最佳 VIP 包间。公平价格，无中介。中国游客韩国夜生活指南。",
   keywords: [
     "韩国夜店预订指南",
     "韩国夜生活指南",
@@ -60,7 +60,7 @@ export default async function ZhGuidePage() {
     "@type": "Article",
     headline: "韩国夜店预订指南 — 在江南、弘大、梨泰院做 VIP",
     description:
-      "无需韩语预订首尔最热夜店。江南、弘大、梨泰院、狎鸥亭最佳 VIP 包间。公平价格，跳过排队和中介。",
+      "无需韩语预订首尔最热夜店。江南、弘大、梨泰院、狎鸥亭最佳 VIP 包间。公平价格，无中介。",
     image: ["https://nightflow.kr/og-image-v2.png"],
     datePublished: "2026-01-01T00:00:00+09:00",
     dateModified: new Date().toISOString().split("T")[0] + "T00:00:00+09:00",
@@ -94,7 +94,7 @@ export default async function ZhGuidePage() {
         </p>
         <h2>通过 NightFlow 预订韩国夜店的流程</h2>
         <p>
-          选好想去的夜店（或者只告诉我们您的预算和喜好）— 加上日期、人数、预算。NightFlow 会直接联系夜店，为您锁定预算内最好的桌位，通常一天内就有回复。到场后直接付款给夜店。零预订费，无中介加价，无押金。
+          选好想去的夜店（或者只告诉我们您的预算和喜好）— 加上日期、人数、预算。NightFlow 会直接联系夜店，为您申请预算内最好的桌位，通常一天内就有回复。到场后直接付款给夜店。零预订费，无中介加价，无押金。
         </p>
         <h2>为什么在这里预订韩国夜店而不是 walk-in</h2>
         <p>
@@ -143,7 +143,7 @@ export default async function ZhGuidePage() {
           <div className="space-y-4">
             {[
               { n: "1", title: "选择您的夜店", body: "选好想去的夜店（或者只告诉我们您的喜好）— 日期、预算、人数。" },
-              { n: "2", title: "我们直接为您预订", body: "NightFlow 直接联系夜店，为您锁定预算内最好的桌位 — 真实价格，无中介加价。" },
+              { n: "2", title: "我们直接为您预订", body: "NightFlow 直接联系夜店，为您申请预算内最好的桌位 — 真实价格，无中介加价。" },
               { n: "3", title: "像 VIP 一样入场", body: "最佳包间已预订，无排队，无中介。在 Instagram 联系夜店，到门口出示护照 (19+)。" },
             ].map((s) => (
               <div key={s.n} className="flex gap-4 p-5 rounded-2xl bg-card border border-border">

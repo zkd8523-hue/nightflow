@@ -114,7 +114,7 @@ export default function ZhKpopClubsPage() {
         <section className="space-y-3 text-center">
           <h2 className="text-[20px] font-black">K-POP 游客预订建议</h2>
           <p className="text-[13px] text-muted-foreground leading-relaxed">
-            大多数 K-POP 游客直接前往弘大 NB2。可行 — 但周末排队可能 90 分钟。如果您想保证入场和预订包间，通过 NightFlow 预订，我们会直接联系弘大 K-POP 夜店，用中文为您确认座位。
+            大多数 K-POP 游客直接前往弘大 NB2。可行 — 但周末排队可能 90 分钟。如果您想预订包间、更顺利地入场，通过 NightFlow 预订，我们会直接联系弘大 K-POP 夜店，用中文为您确认座位。
           </p>
           <Link rel="nofollow" data-nf-track="book_cta" href="/flags/new?lang=zh" className="block w-full py-4 rounded-xl bg-inverse text-inverse-foreground font-black text-base hover:opacity-90 transition-colors">
             🍾 通过 NightFlow 预订

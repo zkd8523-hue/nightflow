@@ -5,8 +5,10 @@ import { Search, X, ChevronDown } from "lucide-react";
 import { FAQ_CATEGORIES, FAQ_ITEMS, type FaqCategory } from "./faqData";
 import { FAQ_I18N } from "./faqData.i18n";
 import { type Lang, makeT } from "@/lib/i18n";
+import { ContactCard } from "@/components/foreign/ContactButtons";
 
-export function FaqTab() {
+// contactLang: 홈(EnHomeClient)이 넘기는 실제 언어(zh-tw 포함). 맨 아래 문의 카드에 쓴다.
+export function FaqTab({ contactLang }: { contactLang?: Lang } = {}) {
   const [query, setQuery] = useState("");
   const [activeCat, setActiveCat] = useState<FaqCategory | "all">("all");
   const [openId, setOpenId] = useState<string | null>(null);
@@ -150,6 +152,9 @@ export function FaqTab() {
             {tr("Prices and venue policies vary — treat figures as ranges.")}
           </p>
         )}
+
+        {/* 맨 아래 문의 — 홈과 같은 카드(운영자 2026-12-11: Q&A에서 답을 못 찾은 손님의 다음 행동) */}
+        <ContactCard lang={contactLang ?? lang} source="qa_tab" className="mt-2 mb-6" />
       </div>
     </div>
   );

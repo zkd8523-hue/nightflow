@@ -106,7 +106,7 @@ export default function ZhTwGuestsPage() {
             <li>點擊"複製訊息" — 預寫好的繁體中文/英文請求</li>
             <li>貼上到 MD 的 Instagram DM</li>
             <li>獲得確認 — 您的名字上 list</li>
-            <li>到夜店,直接入場</li>
+            <li>到夜店門口報名字(能否入場由夜店決定)</li>
           </ol>
         </section>
         <section className="text-center pt-4 space-y-3">

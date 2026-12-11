@@ -71,9 +71,9 @@ const AREA_CONFIG: Record<
     title:
       "弘大夜店预订 2026 — 嘻哈、K-POP & 外国人友好 (首尔)",
     description:
-      "首尔弘大最佳嘻哈和 K-POP 夜店预订，靠近弘益大学。外国人友好，英文 OK，真实价格，无中介。提交请求后，NightFlow 直接联系夜店为您锁定座位。",
+      "首尔弘大最佳嘻哈和 K-POP 夜店预订，靠近弘益大学。外国人友好，英文 OK，真实价格，无中介。提交请求后，NightFlow 直接联系夜店为您申请座位。",
     intro:
-      "弘大是首尔的嘻哈和 K-POP 夜生活区，云集靠近弘益大学的外国人友好夜店。这是旅客最容易入门的地区 — 大多数夜店接受 walk-in，但通过 NightFlow 预订 VIP 包间和 guest list 可获得更好的座位并跳过排队。",
+      "弘大是首尔的嘻哈和 K-POP 夜生活区，云集靠近弘益大学的外国人友好夜店。这是旅客最容易入门的地区 — 大多数夜店接受 walk-in，但通过 NightFlow 预订 VIP 包间和 guest list 可获得更好的座位，通常不用排一般的队。",
     vibe:
       "弘大夜店主打嘻哈、K-POP 和 EDM。人群偏年轻 (20 出头)，国际化程度高，入场费通常 ₩10,000–30,000 (女性多数场所免费)。酒吧饮品 ₩10,000–15,000。比江南便宜很多。",
     topClubsNote:
@@ -386,14 +386,14 @@ export default async function ZhClubsAreaPage({
 
         <h2>如何通过 NightFlow 预订 {config.zh} 夜店</h2>
         <p>
-          选好想去的{config.zh}夜店(或者只告诉我们预算和喜好)，填写日期、人数和预算。NightFlow 会直接联系{config.zh}夜店，为您锁定预算内最好的座位 — 真实价格，无中介加价。无需韩语，无中介费，无押金。到场后直接付款给夜店。
+          选好想去的{config.zh}夜店(或者只告诉我们预算和喜好)，填写日期、人数和预算。NightFlow 会直接联系{config.zh}夜店，为您申请预算内最好的座位 — 真实价格，无中介加价。无需韩语，无中介费，无押金。到场后直接付款给夜店。
         </p>
 
         <h2>为什么通过 NightFlow 预订 {config.zh} 夜店</h2>
         <ul>
           <li>英语/中文友好 — NightFlow 直接为您联系{config.zh}夜店。</li>
           <li>真实价格 — 价格透明公开，无中介加价。</li>
-          <li>{config.zh}夜店 VIP 包间 — 瓶装服务、黄金座位、跳过排队。</li>
+          <li>{config.zh}夜店 VIP 包间 — 瓶装服务、黄金座位，通常不用排一般的队。</li>
           <li>零平台费 — 直接付款给 {config.zh} 夜店。</li>
           <li>提交请求免费，无需押金。计划变更可随时取消。</li>
         </ul>

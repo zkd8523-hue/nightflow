@@ -62,6 +62,12 @@ export default function PrivacyPage() {
                             <p className="pl-4">- 접속 IP 주소, 브라우저 종류 및 버전, 운영체제</p>
                             <p className="pl-4">- 서비스 이용 기록, 접속 로그, 쿠키</p>
                             <p className="pl-4">- 기기 정보 (모바일 기종, 고유 식별자)</p>
+
+                            <p className="text-foreground font-bold mt-4">⑤ 외국인 손님 테이블 예약 요청 시</p>
+                            <p className="pl-4">- 필수: 여권상 이름, 메신저 연락처(WhatsApp·LINE·WeChat·Instagram 등), 이메일, 희망 언어</p>
+                            <p className="pl-4">- 예약 내용: 날짜, 지역, 인원, 예산, 희망 클럽·주류, 요청 메모</p>
+                            <p className="pl-4">- 로그인한 경우: 카카오·구글 계정 정보 (계정 ID, 닉네임, 이메일 등)</p>
+                            <p className="pl-4 text-sm text-muted-foreground">※ 회사는 손님에게 선결제를 받지 않으며 카드 등 결제 정보를 수집하지 않습니다.</p>
                         </div>
                     </section>
 
@@ -74,6 +80,7 @@ export default function PrivacyPage() {
                             <p className="pl-4">3. <span className="text-foreground font-bold">마케팅 및 광고:</span> 신규 경매 알림, 이벤트 안내 (선택 동의 시)</p>
                             <p className="pl-4">4. <span className="text-foreground font-bold">서비스 개선:</span> 통계 분석, 서비스 품질 향상, 맞춤형 서비스 제공</p>
                             <p className="pl-4">5. <span className="text-foreground font-bold">MD 관리:</span> 낙찰 현황 집계, 거래 기록 관리</p>
+                            <p className="pl-4">6. <span className="text-foreground font-bold">외국인 손님 예약 요청:</span> 클럽과의 예약 조율 및 손님 연락, 예약 내용·리마인더 발송, 부정·허위 요청 방지, 법령상 의무 이행 및 분쟁 처리</p>
                         </div>
                     </section>
 
@@ -98,6 +105,12 @@ export default function PrivacyPage() {
                                         <td className="px-4 py-3">전화번호 (MD 회원에 한함)</td>
                                         <td className="px-4 py-3">MD 대상 알림톡 발송</td>
                                         <td className="px-4 py-3">발송 후 즉시 삭제</td>
+                                    </tr>
+                                    <tr className="border-b border-border">
+                                        <td className="px-4 py-3 text-money font-bold">예약을 담당하는 제휴 클럽·MD</td>
+                                        <td className="px-4 py-3">이름, 인원, 날짜, 예약 내용 (연락처는 예약 조율·확인에 필요한 경우에 한함)</td>
+                                        <td className="px-4 py-3">외국인 손님 예약 요청의 자리 확인·테이블 준비·입장 시 본인 확인</td>
+                                        <td className="px-4 py-3">예약 완료 시까지 (클럽이 법령상 보관해야 하는 경우 제외)</td>
                                     </tr>
                                     <tr className="border-b border-border">
                                         <td className="px-4 py-3 text-money font-bold">해당 클럽 MD</td>
@@ -146,10 +159,15 @@ export default function PrivacyPage() {
                                         <td className="px-4 py-3">결제 처리 및 결제 도용 방지</td>
                                         <td className="px-4 py-3">회원 탈퇴 또는 위탁계약 종료 시까지 (관계 법령에 따른 보관 기간은 예외)</td>
                                     </tr>
-                                    <tr>
+                                    <tr className="border-b border-border">
                                         <td className="px-4 py-3 text-money font-bold">카카오페이(주)</td>
                                         <td className="px-4 py-3">신용카드·간편결제 등 결제 대행</td>
                                         <td className="px-4 py-3">관계 법령에 따른 보관 기간</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="px-4 py-3 text-money font-bold">Resend</td>
+                                        <td className="px-4 py-3">외국인 손님 예약 안내 이메일 발송</td>
+                                        <td className="px-4 py-3">위탁계약 종료 시까지 (관계 법령에 따른 보관 기간은 예외)</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -157,6 +175,61 @@ export default function PrivacyPage() {
 
                         <p className="mt-4 text-sm text-muted-foreground">
                             ※ 회사는 위탁계약 체결 시 개인정보보호법 제26조에 따라 위탁업무 수행 목적 외 개인정보 처리 금지, 기술적·관리적 보호조치 등을 계약서에 명시하고 수탁자가 개인정보를 안전하게 처리하는지 감독합니다.
+                        </p>
+                    </section>
+
+                    {/* 3-2. 개인정보의 국외 이전 (2026-12-11 추가) */}
+                    <section className="space-y-3">
+                        <h2 className="text-lg font-black text-foreground">3-2. 개인정보의 국외 이전</h2>
+                        <p>회사는 「개인정보 보호법」 제28조의8에 따라 서비스 제공을 위해 다음과 같이 개인정보를 국외로 이전(처리위탁·보관)합니다. 이전 시기와 방법은 서비스 이용 또는 예약 요청 시 네트워크를 통한 전송이며, 보유·이용 기간은 위탁계약 종료 시 또는 제4조의 보유 기간까지입니다.</p>
+
+                        <div className="overflow-x-auto mt-4">
+                            <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
+                                <thead className="bg-card">
+                                    <tr>
+                                        <th className="px-4 py-3 text-left text-foreground font-bold border-b border-border">이전받는 자</th>
+                                        <th className="px-4 py-3 text-left text-foreground font-bold border-b border-border">이전 국가</th>
+                                        <th className="px-4 py-3 text-left text-foreground font-bold border-b border-border">이전 항목</th>
+                                        <th className="px-4 py-3 text-left text-foreground font-bold border-b border-border">이전 목적</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr className="border-b border-border">
+                                        <td className="px-4 py-3 text-money font-bold">Supabase Inc.</td>
+                                        <td className="px-4 py-3">미국</td>
+                                        <td className="px-4 py-3">서비스 전체 데이터 (예약 요청 내용 포함)</td>
+                                        <td className="px-4 py-3">데이터베이스·서버 호스팅</td>
+                                    </tr>
+                                    <tr className="border-b border-border">
+                                        <td className="px-4 py-3 text-money font-bold">Vercel Inc.</td>
+                                        <td className="px-4 py-3">미국</td>
+                                        <td className="px-4 py-3">접속 로그, IP, 요청 헤더</td>
+                                        <td className="px-4 py-3">웹사이트 호스팅</td>
+                                    </tr>
+                                    <tr className="border-b border-border">
+                                        <td className="px-4 py-3 text-money font-bold">Google LLC (Google Analytics)</td>
+                                        <td className="px-4 py-3">미국</td>
+                                        <td className="px-4 py-3">이용 이벤트, 쿠키 식별자, 기기·브라우저 정보 (이름·연락처 제외)</td>
+                                        <td className="px-4 py-3">이용 통계 분석</td>
+                                    </tr>
+                                    <tr className="border-b border-border">
+                                        <td className="px-4 py-3 text-money font-bold">Resend</td>
+                                        <td className="px-4 py-3">미국</td>
+                                        <td className="px-4 py-3">이메일 주소, 이름, 예약 내용</td>
+                                        <td className="px-4 py-3">예약 안내 이메일 발송</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="px-4 py-3 text-money font-bold">Google LLC (구글 로그인)</td>
+                                        <td className="px-4 py-3">미국</td>
+                                        <td className="px-4 py-3">로그인 계정 정보</td>
+                                        <td className="px-4 py-3">소셜 로그인</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <p className="mt-4 text-sm text-muted-foreground">
+                            ※ 국외 이전을 원하지 않으시면 개인정보보호책임자(maddawids@gmail.com)에게 거부 의사를 알려주시거나 예약 요청을 하지 않으실 수 있습니다. 다만 위 이전은 서비스 제공에 필요하므로, 거부하시면 서비스 이용이나 예약 요청 처리가 어려울 수 있습니다.
                         </p>
                     </section>
 
@@ -349,7 +422,7 @@ export default function PrivacyPage() {
 
                             <p className="text-foreground font-bold mt-4">Privacy Officer Contact</p>
                             <p className="pl-4">- Email: <span className="text-money">maddawids@gmail.com</span></p>
-                            <p className="pl-4">- Phone: +82-70-7954-7464 (weekdays 10:00–18:00 KST)</p>
+                            <p className="pl-4">- Phone: +82-70-5236-4647 (weekdays 10:00–18:00 KST)</p>
                             <p className="pl-4">- Address: 4F, 21 Ssangmicheon-ro 129beon-gil, Yeonje-gu, Busan, Republic of Korea</p>
                         </div>
                     </section>
@@ -357,13 +430,14 @@ export default function PrivacyPage() {
                     {/* 시행일 */}
                     <section className="space-y-3 pt-8 border-t border-border">
                         <div className="text-muted-foreground text-sm space-y-1">
-                            <p><span className="text-foreground font-bold">공고일자:</span> 2026년 3월 1일</p>
-                            <p><span className="text-foreground font-bold">시행일자:</span> 2026년 3월 1일</p>
+                            <p><span className="text-foreground font-bold">최초 시행일자:</span> 2026년 3월 1일</p>
+                            <p><span className="text-foreground font-bold">현행 시행일자:</span> 2026년 12월 11일</p>
                         </div>
 
                         <div className="pt-4 space-y-1 text-muted-foreground text-sm">
                             <p className="text-foreground font-bold">변경 이력</p>
                             <p>- <span className="text-foreground">2026년 8월 30일:</span> 회원가입 시 휴대전화번호 수집 항목을 삭제했습니다 (변경 전: 필수 수집 → 변경 후: 미수집. 일반 회원의 기존 전화번호는 파기했으며, MD 회원은 연락 채널 목적상 계속 수집합니다).</p>
+                            <p>- <span className="text-foreground">2026년 12월 11일:</span> 외국인 손님 테이블 예약 요청 수집 항목·이용 목적, 제휴 클럽·MD 제3자 제공, 이메일 발송 위탁(Resend), 개인정보의 국외 이전(제3-2조)을 추가했습니다.</p>
                         </div>
 
                         <div className="pt-6 bg-green-500/10 border border-green-500/20 rounded-xl p-4">

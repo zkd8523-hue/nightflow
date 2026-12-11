@@ -104,7 +104,7 @@ export default function ZhGuestsPage() {
             <li>点击"复制消息" — 预写好的中文/英文请求</li>
             <li>粘贴到 MD 的 Instagram DM</li>
             <li>获得确认 — 您的名字上 list</li>
-            <li>到夜店，直接入场</li>
+            <li>到夜店门口报名字（是否入场由夜店决定）</li>
           </ol>
         </section>
         <section className="text-center pt-4 space-y-3">

@@ -297,12 +297,12 @@ export default async function ZhTwHomePage() {
           韓國夜店預訂 — 江南·弘大·梨泰院 VIP 包廂 (NightFlow 首爾)
         </h2>
         <p>
-          NightFlow 是專為台灣·香港旅客打造的韓國夜店預訂平台。無需韓語,即可輕鬆預訂首爾江南、弘大、梨泰院、狎鷗亭的頂級夜店 VIP 包廂。真實價格,無中介,無隱藏費用。選好想去的夜店(或者只告訴我們您的預算和喜好),NightFlow 會直接聯絡夜店為您鎖定桌位。輕鬆享受韓國夜生活,無論是 K-POP 夜店、酒吧、嘻哈夜店還是高端 VIP 包廂,NightFlow 全程中文對接。
+          NightFlow 是專為台灣·香港旅客打造的韓國夜店預訂平台。無需韓語,即可輕鬆預訂首爾江南、弘大、梨泰院、狎鷗亭的頂級夜店 VIP 包廂。真實價格,無中介,無隱藏費用。選好想去的夜店(或者只告訴我們您的預算和喜好),NightFlow 會直接聯絡夜店為您申請桌位。輕鬆享受韓國夜生活,無論是 K-POP 夜店、酒吧、嘻哈夜店還是高端 VIP 包廂,NightFlow 全程中文對接。
         </p>
 
         <h2>弘大夜店預訂 — 嘻哈 &amp; 外國人友善</h2>
         <p>
-          弘大是首爾的嘻哈夜店區,靠近弘益大學,對台灣·香港旅客友善。代表性夜店包括 Club Dokkaebi (高端嘻哈)、Sabotage、Attention、Club Purple、NB2 (K-POP 嘻哈)、Awesome Red。弘大夜店是旅客最容易入門的選擇 — 大多數夜店接受 walk-in,但透過 NightFlow 預訂 VIP 包廂可獲得更好的座位並跳過排隊。
+          弘大是首爾的嘻哈夜店區,靠近弘益大學,對台灣·香港旅客友善。代表性夜店包括 Club Dokkaebi (高端嘻哈)、Sabotage、Attention、Club Purple、NB2 (K-POP 嘻哈)、Awesome Red。弘大夜店是旅客最容易入門的選擇 — 大多數夜店接受 walk-in,但透過 NightFlow 預訂 VIP 包廂可獲得更好的座位,通常不用排一般的隊。
         </p>
 
         <h2>江南夜店預訂 — 大型 EDM &amp; VIP 包廂</h2>
@@ -322,7 +322,7 @@ export default async function ZhTwHomePage() {
 
         <h2>NightFlow 韓國夜店預訂流程</h2>
         <p>
-          選好想去的夜店 — 江南 Club ACE、弘大 Club Dokkaebi、梨泰院 Soap Seoul、狎鷗亭 Core Lounge 等 — 填寫日期、人數、預算即可。不確定去哪家?告訴我們您的喜好,我們來推薦。NightFlow 會直接聯絡夜店,為您鎖定最適合預算的桌位。無需韓語,無需 MD 聯絡人,無中介費。
+          選好想去的夜店 — 江南 Club ACE、弘大 Club Dokkaebi、梨泰院 Soap Seoul、狎鷗亭 Core Lounge 等 — 填寫日期、人數、預算即可。不確定去哪家?告訴我們您的喜好,我們來推薦。NightFlow 會直接聯絡夜店,為您申請最適合預算的桌位。無需韓語,無需 MD 聯絡人,無中介費。
         </p>
 
         <h2>首爾夜生活即時動態</h2>
@@ -334,7 +334,7 @@ export default async function ZhTwHomePage() {
         <ul>
           <li>無需韓語 — 我們直接用中文聯絡江南、弘大、梨泰院的夜店。</li>
           <li>真實價格 — 無中介加價,無隱藏費用。</li>
-          <li>鎖定預算內最好的桌位 — 瓶裝服務、黃金位置、跳過排隊。</li>
+          <li>申請預算內最好的桌位 — 瓶裝服務、黃金位置,通常不用排一般的隊。</li>
           <li>零平台費 — 直接付款給夜店,NightFlow 不收取任何費用。</li>
           <li>提交請求免費,無手續費,無需押金。</li>
         </ul>

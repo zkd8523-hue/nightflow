@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ScrollText, AlertCircle, CheckCircle2, Clock, XCircle } from "lucide-react";
+import { ScrollText, AlertCircle, CheckCircle2, Clock } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/business-info";
 
+// 외국인 취소·환불 정책(en, 2026-12-11 전면 개정) — 현재 운영(Model B) 기준.
+// 선결제·예약금이 없어 NightFlow를 통한 환불 대상 자체가 없다. 이전 판(48/24시간 단계 환불·WeChat Pay 등)은 운영과 달라 폐기.
+// 현장 결제는 손님–클럽 간 거래라 클럽 정책·소비자법을 따른다. 클럽 취소 시 대안은 "가능하면 도움"까지만(보장 X).
+
 export const metadata: Metadata = {
-  title: { absolute: "Refund & Cancellation Policy — NightFlow Seoul" },
+  title: { absolute: "Cancellation & Refund Policy — NightFlow Seoul" },
   description:
-    "NightFlow refund and cancellation policy for foreign users. 48h before event: 100% refund. 24-48h: 50%. Less than 24h or no-show: 0%.",
+    "NightFlow cancellation and refund policy for international guests. No prepayment or deposit — cancel any time at no charge. You pay the club directly on the night.",
   alternates: {
     canonical: "https://nightflow.kr/en/refund-policy",
     languages: {
@@ -26,116 +30,62 @@ export default function EnRefundPolicyPage() {
           <Link href="/en" className="text-[14px] text-muted-foreground hover:text-foreground">← Back</Link>
           <h1 className="text-2xl font-black text-foreground tracking-tight flex items-center gap-2">
             <ScrollText className="w-6 h-6 text-brand-amber" />
-            Refund & Cancellation Policy
+            Cancellation & Refund Policy
           </h1>
         </div>
 
-        <div className="bg-card border border-border rounded-3xl p-8 space-y-8 text-foreground/80 text-[15px] leading-relaxed font-medium">
+        <div className="space-y-3">
+          <div className="bg-green-500/10 border border-green-500/30 rounded-2xl p-4 flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-money mt-0.5 flex-shrink-0" />
+            <div>
+              <p className="font-bold text-money">No prepayment through NightFlow</p>
+              <p className="text-[13px] text-muted-foreground mt-1">NightFlow does not take prepayment or a deposit and does not collect your card details. So there is nothing to refund through NightFlow.</p>
+            </div>
+          </div>
+          <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-start gap-3">
+            <Clock className="w-5 h-5 text-brand-amber mt-0.5 flex-shrink-0" />
+            <div>
+              <p className="font-bold text-brand-amber">Cancel or change any time — free</p>
+              <p className="text-[13px] text-muted-foreground mt-1">NightFlow charges nothing for changes or cancellations.</p>
+            </div>
+          </div>
+        </div>
 
+        <div className="bg-card border border-border rounded-3xl p-8 space-y-8 text-foreground/80 text-[15px] leading-relaxed font-medium">
           <section className="space-y-3">
             <h2 className="text-lg font-black text-foreground">1. Scope</h2>
-            <p>
-              This policy applies to all pre-paid transactions made by foreign users through
-              the NightFlow platform. Korean domestic users transact directly with club managers
-              under a separate model and are not subject to this refund policy.
-            </p>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="text-lg font-black text-foreground">2. Refund Schedule</h2>
-            <p>
-              Refunds for foreign user reservations are calculated based on the time remaining
-              until the <span className="text-foreground font-bold">scheduled event time</span>.
-            </p>
-
-            <div className="space-y-3 mt-4">
-              <div className="bg-green-500/10 border border-green-500/30 rounded-2xl p-4 flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-money mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="font-bold text-money">More than 48 hours before event</p>
-                  <p className="text-[13px] text-muted-foreground mt-1">
-                    <span className="text-foreground font-bold">100% refund</span>
-                    {" "}(payment processing fees absorbed by NightFlow)
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-start gap-3">
-                <Clock className="w-5 h-5 text-brand-amber mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="font-bold text-brand-amber">24 to 48 hours before event</p>
-                  <p className="text-[13px] text-muted-foreground mt-1">
-                    <span className="text-foreground font-bold">50% refund</span>
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-red-500/10 border border-red-500/30 rounded-2xl p-4 flex items-start gap-3">
-                <XCircle className="w-5 h-5 text-red-400 mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="font-bold text-red-300">Less than 24 hours or no-show</p>
-                  <p className="text-[13px] text-muted-foreground mt-1">
-                    <span className="text-foreground font-bold">No refund (0%)</span>
-                  </p>
-                </div>
-              </div>
-            </div>
+            <p>This policy applies to table requests made by international guests through NightFlow’s English, Japanese and Chinese pages.</p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg font-black text-foreground">3. Refund Process</h2>
-            <ol className="space-y-2 list-decimal pl-5">
-              <li>Request cancellation through your account or customer support</li>
-              <li>Refund rate is calculated automatically based on time until event</li>
-              <li>NightFlow processes approved refunds within <span className="text-foreground font-bold">3 business days</span> (compliant with Korean Act on Consumer Protection in Electronic Commerce, Article 18)</li>
-              <li>Approved refunds are returned to the original payment method</li>
-              <li>Actual settlement to your card account may take an additional 3-5 business days per card issuer policy</li>
-              <li>WeChat Pay, Alipay+ refunds may take an additional 7-14 days due to international payment network policies, which the user acknowledges at the time of payment</li>
-            </ol>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg font-black text-foreground">4. Cancellation by Club (MD)</h2>
-            <p>
-              If a reservation is cancelled due to the club's reasons, the user is entitled to a
-              <span className="text-foreground font-bold"> 100% refund</span>. The responsible MD may
-              receive penalties under company policy.
-            </p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg font-black text-foreground">5. Payment Processing</h2>
-            <p>
-              All foreign user payments are processed through certified payment service providers.
-              NightFlow does not store your card information directly. All payment data is handled
-              by PCI DSS compliant payment processors.
-            </p>
-            <ul className="space-y-1 list-disc pl-5 text-[14px] mt-2">
-              <li>Card payments: VISA, MasterCard, JCB, AMEX, UnionPay</li>
-              <li>Mobile wallets: WeChat Pay, Alipay+, PayPal</li>
-              <li>Currencies supported: KRW, USD, JPY, TWD, HKD and more</li>
+            <h2 className="text-lg font-black text-foreground">2. Changes and cancellation</h2>
+            <ul className="space-y-1 list-disc pl-5 text-[14px]">
+              <li>Contact NightFlow or your host to change or cancel. Please tell us as early as possible so the club can release the table.</li>
+              <li>Tables may not be held indefinitely if you arrive late. The club may have its own rules for late changes.</li>
             </ul>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg font-black text-foreground">6. Dispute Resolution</h2>
-            <ol className="space-y-2 list-decimal pl-5">
-              <li>Step 1: Contact our customer support at {BUSINESS_INFO.email}</li>
-              <li>Step 2: NightFlow will review and respond within 7 business days</li>
-              <li>Step 3: For unresolved disputes, mediation through the Korea Consumer Agency or Electronic Commerce Dispute Resolution Committee</li>
-            </ol>
+            <h2 className="text-lg font-black text-foreground">3. Payments made at the club</h2>
+            <p>You pay the club directly on the night. That payment is between you and the club, so any refund for it follows the club’s policy and Korean consumer law. If you need to raise an issue with the club, we will help you communicate with them.</p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg font-black text-foreground">7. Policy Changes</h2>
-            <p>
-              NightFlow may update this policy as necessary. Changes will be announced on the
-              website at least 7 days before they take effect. Material changes that may
-              disadvantage users will be announced 30 days in advance.
-            </p>
+            <h2 className="text-lg font-black text-foreground">4. If the club cancels</h2>
+            <p>We will let you know as soon as we can and, where possible, help you look for an alternative. Availability of an alternative cannot be guaranteed.</p>
           </section>
 
-          <section className="space-y-3 pt-6 border-t border-border">
+          <section className="space-y-3">
+            <h2 className="text-lg font-black text-foreground">5. Disputes</h2>
+            <p>Contact us first at <a href={`mailto:${BUSINESS_INFO.email}`} className="text-brand-amber underline">{BUSINESS_INFO.email}</a>. You may also apply for mediation through the Korea Consumer Agency or the E-Commerce Dispute Mediation Committee.</p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-lg font-black text-foreground">6. Changes to this policy</h2>
+            <p>We will announce changes on this page at least 7 days before they take effect, or at least 30 days before for changes that are unfavorable to you.</p>
+          </section>
+
+          <section className="space-y-3">
             <h2 className="text-lg font-black text-foreground">Business Information</h2>
             <div className="text-[13px] text-muted-foreground space-y-1">
               <p>Company: {BUSINESS_INFO.companyName} (MadDawid)</p>
@@ -149,9 +99,7 @@ export default function EnRefundPolicyPage() {
           </section>
 
           <section className="space-y-2 pt-4 border-t border-border">
-            <p className="text-[13px] text-muted-foreground">
-              Effective from June 30, 2026.
-            </p>
+            <p className="text-[13px] text-muted-foreground">Effective from December 11, 2026.</p>
           </section>
         </div>
 

@@ -204,7 +204,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "best-nights",
     category: "areas",
     q: "Which nights are best?",
-    a: "Friday and Saturday are the peak by far — biggest crowds, top DJs, best energy in all three areas. Weeknights are much quieter; some smaller venues feel dead mid-week, though a few underground/Itaewon spots host weeknight events. For guaranteed atmosphere, go Friday or Saturday.",
+    a: "Friday and Saturday are the peak by far — biggest crowds, top DJs, best energy in all three areas. Weeknights are much quieter; some smaller venues feel dead mid-week, though a few underground/Itaewon spots host weeknight events. For the best atmosphere, go Friday or Saturday.",
   },
   {
     id: "which-clubs",

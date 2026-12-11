@@ -176,8 +176,8 @@ export default function EnHiphopClubsPage() {
           <h2 className="text-[20px] font-black">Booking Tips for Hip-Hop Nights</h2>
           <p className="text-[13px] text-muted-foreground leading-relaxed">
             Itaewon and Hongdae have the deepest hip-hop scene, but weekend lines
-            get long and the best tables go early. If you want guaranteed entry
-            and a table, book with NightFlow — we contact the clubs directly for
+            get long and the best tables go early. If you want a table and the
+            easiest way in, book with NightFlow — we contact the clubs directly for
             you, in English, with no broker fees.
           </p>
           <Link rel="nofollow"

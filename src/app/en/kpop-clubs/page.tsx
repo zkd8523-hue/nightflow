@@ -209,8 +209,8 @@ export default async function EnKpopClubsPage() {
           <h2 className="text-[20px] font-black">Booking Tips for K-Pop Tourists</h2>
           <p className="text-[13px] text-muted-foreground leading-relaxed">
             Most K-pop tourists head to NB2 in Hongdae. It works — but the line
-            on weekends can be 90 minutes. If you want guaranteed entry and a
-            table, book with NightFlow and we contact Hongdae K-pop clubs
+            on weekends can be 90 minutes. If you want a table and the easiest
+            way in, book with NightFlow and we contact Hongdae K-pop clubs
             directly for you, in English.
           </p>
           <Link rel="nofollow"

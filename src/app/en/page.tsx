@@ -335,7 +335,7 @@ export default async function EnHomePage() {
           Gangnam, Hongdae, Itaewon, and Apgujeong without speaking Korean.
           Real prices, no broker, no hidden fees. Pick a club (or just tell us
           your budget and vibe) and NightFlow contacts the club directly to
-          lock in your table. Korean nightlife made easy. Whether you&apos;re looking for a
+          request your table. Korean nightlife made easy. Whether you&apos;re looking for a
           Korean bar, a K-pop club, a hip-hop nightclub, or a high-end VIP
           lounge, NightFlow handles the booking in English.
         </p>
@@ -348,7 +348,7 @@ export default async function EnHomePage() {
           Attention, Club Purple, NB2 (K-pop, hip-hop), and Awesome Red. Hongdae
           club booking is the easiest entry point for travelers — most clubs
           accept walk-ins, but VIP tables and guest list access through
-          NightFlow get you better seats and skip the line.
+          NightFlow get you better seats, usually without the general queue.
         </p>
 
         <h2>Gangnam Club Booking — Large EDM &amp; VIP Tables</h2>
@@ -409,7 +409,7 @@ export default async function EnHomePage() {
           Dokkaebi in Hongdae, Soap Seoul in Itaewon, Core Lounge in
           Apgujeong, and many more — along with your date, group size, and
           budget. Not sure which club? Just tell us your vibe and we&apos;ll
-          recommend one. NightFlow contacts the club directly and locks in
+          recommend one. NightFlow contacts the club directly and requests
           the best table for your budget. No Korean needed, no MD contacts
           needed, no broker fees.
         </p>
@@ -485,7 +485,7 @@ export default async function EnHomePage() {
           </li>
           <li>
             Book the best table for your budget — bottle service, prime
-            locations, skip the line.
+            locations, usually no general queue.
           </li>
           <li>
             Zero platform fee — you pay the club directly, nothing to NightFlow.

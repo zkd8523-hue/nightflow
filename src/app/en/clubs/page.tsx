@@ -147,7 +147,7 @@ export default async function EnClubsPage() {
         <p>
           Pick the club you want (or just tell us your budget and vibe) —
           Gangnam, Hongdae, Itaewon, Apgujeong, or Cheongdam. We contact the
-          club directly and lock in the best table for your budget — real
+          club directly and request the best table for your budget — real
           price, no broker markup. No Korean required.
         </p>
 

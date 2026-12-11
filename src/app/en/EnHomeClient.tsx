@@ -721,10 +721,10 @@ function GuideIndex() {
       ),
       desc: t(
         "날짜·인원·예산만 주면 우리가 클럽에 직접 연락해 테이블을 잡습니다. 중개 수수료도 예약금도 없습니다.",
-        "Tell us the date, group size and budget — we contact the club directly and lock your table. No broker fee, no deposit.",
-        "日程・人数・予算を教えてくれれば、私たちがクラブに直接連絡してテーブルを確保します。仲介手数料もデポジットもなし。",
-        "告诉我们日期、人数和预算,我们直接联系夜店锁定卡座。无中介费,无押金。",
-        "告訴我們日期、人數和預算,我們直接聯絡夜店鎖定包廂。無中介費,無訂金。"
+        "Tell us the date, group size and budget — we contact the club directly and request your table. No broker fee, no deposit.",
+        "日程・人数・予算を教えてくれれば、私たちがクラブに直接連絡してテーブルをリクエストします。仲介手数料もデポジットもなし。",
+        "告诉我们日期、人数和预算,我们直接联系夜店为你申请卡座。无中介费,无押金。",
+        "告訴我們日期、人數和預算,我們直接聯絡夜店幫你申請包廂。無中介費,無訂金。"
       ),
       href: `/${lang}/guide`,
     },
@@ -739,10 +739,10 @@ function GuideIndex() {
       ),
       desc: t(
         "VIP 테이블은 자리·보틀·줄 안 서기가 붙습니다. 가격대와 언제 값어치를 하는지 정리했습니다.",
-        "A VIP table gets you seating, bottle service and no queue. Here's what it costs and when it's worth it.",
-        "VIPテーブルは席・ボトル・列スキップが付きます。価格帯と、どんな時に元が取れるかをまとめました。",
-        "VIP 卡座包含座位、酒水和免排队。这里说明价格区间和什么时候值得。",
-        "VIP 包廂包含座位、酒水和免排隊。這裡說明價格區間和什麼時候值得。"
+        "A VIP table gets you seating, bottle service and usually no general queue. Here's what it costs and when it's worth it.",
+        "VIPテーブルは席・ボトル付きで、通常は一般の列に並びません。価格帯と、どんな時に元が取れるかをまとめました。",
+        "VIP 卡座包含座位和酒水，通常不用排一般的队。这里说明价格区间和什么时候值得。",
+        "VIP 包廂包含座位和酒水，通常不用排一般的隊。這裡說明價格區間和什麼時候值得。"
       ),
       href: `/${lang}/vip-tables`,
     },
@@ -1661,6 +1661,7 @@ function FlagsTab({
           스크롤 컨테이너 하단에 sticky 배치. IntersectionObserver로 원본 가시성 감지. */}
       <div
         aria-hidden={!showStickyCta}
+        data-nf-bottom-bar={showStickyCta ? "" : undefined}
         className={`sticky bottom-4 px-4 pointer-events-none z-20 transition-all duration-300 lg:hidden ${
           showStickyCta
             ? "opacity-100 translate-y-0"
@@ -1829,12 +1830,13 @@ function EnHomeInner({
           <FlagsTab flags={flags} clubs={clubs} openRequestCount={openRequestCount} recentBookings={recentBookings} />
         )}
         {tab === "my" && <MyRequestsTab />}
-        {tab === "qa" && <FaqTab />}
+        {tab === "qa" && <FaqTab contactLang={lang} />}
         {tab === "map" && <MapTab />}
       </div>
 
       {/* 하단 탭 바 */}
-      <nav className="shrink-0 border-t border-border bg-background grid grid-cols-4 lg:hidden">
+      {/* data-nf-bottom-bar: 떠 있는 문의 버튼(ContactLauncher)이 이 위로 자리 잡게 하는 표식 */}
+      <nav data-nf-bottom-bar="" className="shrink-0 border-t border-border bg-background grid grid-cols-4 lg:hidden">
         {tabs.map(({ code, label, icon }) => (
           <button
             key={code}

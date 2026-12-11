@@ -263,9 +263,9 @@ export function ClubsClient({
   );
   const ctaSubLine2 = t(
     "원하는 클럽을 골라주시면 저희가 직접 연결해드려요.",
-    "Pick your clubs — we contact them and lock in your table.",
-    "希望のクラブを選んでください。私たちが直接連絡してテーブルを確保します。",
-    "选好想去的夜店，我们会直接联系并为你锁定桌位。",
+    "Pick your clubs — we contact them and request your table.",
+    "希望のクラブを選んでください。私たちが直接連絡してテーブルをリクエストします。",
+    "选好想去的夜店，我们会直接联系并为你申请桌位。",
   );
   // 클럽명 대신 지역명 사용. 이유: 예약 클릭 시 area 프리셀렉트한 깃발 폼으로 이동하고,
   // 외국인=컨시어지 모델: 유저가 찍은 클럽에 운영자가 직접 연결 → 클럽명 CTA가 정확.
@@ -382,9 +382,9 @@ export function ClubsClient({
                     title: t("주류 선택", "Choose your drinks", "お酒を選ぶ", "选择酒水", "選擇酒水"),
                     body: t(
                       "저희가 클럽에 직접 연락해 예산에 맞는 최적의 테이블을 잡아드려요 — 실제 가격, 중개 수수료 없음.",
-                      "We contact the club directly and lock in the best table for your budget — real price, no broker markup.",
-                      "私たちがクラブに直接連絡し、予算に合う最適なテーブルを確保します — 実際の価格、仲介手数料なし。",
-                      "我们直接联系夜店,按你的预算锁定最佳卡座 — 真实价格,无中介加价。"
+                      "We contact the club directly and request the best table for your budget — real price, no broker markup.",
+                      "私たちがクラブに直接連絡し、予算に合う最適なテーブルをリクエストします — 実際の価格、仲介手数料なし。",
+                      "我们直接联系夜店,按你的预算申请最佳卡座 — 真实价格,无中介加价。"
                     ),
                   },
                   {

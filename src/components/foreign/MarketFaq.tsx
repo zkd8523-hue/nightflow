@@ -51,12 +51,12 @@ const COPY: Record<SeoLang, Dict> = {
       switch (id) {
         case "door":
           return strictDoor
-            ? { q: `Can foreigners get into ${label} clubs? Is there face control?`, a: `Yes, foreigners get in, but ${label} has a real door: staff check dress and age, and popular clubs may stop admitting at capacity. A booked table is the closest thing to guaranteed entry — your MD meets you at the door and you skip the general queue. You still need a physical passport and the dress code; no host can override those.` }
+            ? { q: `Can foreigners get into ${label} clubs? Is there face control?`, a: `Yes, foreigners get in, but ${label} has a real door: staff check dress and age, and popular clubs may stop admitting at capacity. A booked table is the most reliable way in — your MD usually meets you at the door and you skip the general queue, though the club makes the final call. You still need a physical passport and the dress code; no host can override those.` }
             : area === "hongdae"
-              ? { q: "Can foreigners get into Hongdae clubs?", a: "Yes — Hongdae doors are the most relaxed in Seoul and many clubs have free entry. On busy nights (Friday and Saturday) the popular ones queue after 23:00 and may cap entry at capacity. With a table your MD walks you in." }
+              ? { q: "Can foreigners get into Hongdae clubs?", a: "Yes — Hongdae doors are the most relaxed in Seoul and many clubs have free entry. On busy nights (Friday and Saturday) the popular ones queue after 23:00 and may cap entry at capacity. With a table your MD usually meets you at the door." }
               : area === "itaewon"
                 ? { q: "Can foreigners get into Itaewon clubs?", a: "Yes — Itaewon is Seoul's most international district and doors rarely turn foreigners away for being foreign. A physical passport is still required for the age check. With a table your MD meets you at the door and you skip the general queue." }
-                : { q: `Can foreigners get into ${label} clubs?`, a: `Yes. Bring a physical passport for the age check. With a table booked through NightFlow your MD meets you at the door and you skip the general queue.` };
+                : { q: `Can foreigners get into ${label} clubs?`, a: `Yes. Bring a physical passport for the age check. With a table booked through NightFlow your MD usually meets you at the door and you skip the general queue.` };
         case "id":
           return { q: "What ID do I need?", a: "A physical passport (or Korean ARC). Photos and photocopies are not accepted — ID checks are a legal obligation for the venue. Clubs are 19+ under Korea's year-based rule (in 2026: born 2007 or earlier)." };
         case "price":
@@ -89,11 +89,11 @@ const COPY: Record<SeoLang, Dict> = {
       switch (id) {
         case "door":
           return strictDoor
-            ? { q: `${label}のクラブは日本人でも入れますか？顔審査はありますか？`, a: `入れます。ただし${label}は入口が本当に厳しく、服装と年齢を確認し、人気店は満員になると入場を止めることがあります。テーブル予約が一番確実です。担当MDが入口まで迎えに来て一般の行列に並ばずに入れます。ただしパスポート原本とドレスコードは必須で、MDでも免除できません。` }
+            ? { q: `${label}のクラブは日本人でも入れますか？顔審査はありますか？`, a: `入れます。ただし${label}は入口が本当に厳しく、服装と年齢を確認し、人気店は満員になると入場を止めることがあります。テーブル予約が一番確実です。通常は担当MDが入口まで迎えに来て、一般の行列に並ばずに案内されます（入場の最終判断はクラブ）。ただしパスポート原本とドレスコードは必須で、MDでも免除できません。` }
             : area === "hongdae"
-              ? { q: "弘大のクラブは日本人でも入れますか？", a: "入れます。弘大はソウルで一番入口がゆるく、無料入場の店も多いです。混む夜（金・土）は人気店で23時以降に行列ができ、満員時は入場を止めることがあります。テーブルがあれば担当MDが入口で迎え、一般の行列には並びません。" }
+              ? { q: "弘大のクラブは日本人でも入れますか？", a: "入れます。弘大はソウルで一番入口がゆるく、無料入場の店も多いです。混む夜（金・土）は人気店で23時以降に行列ができ、満員時は入場を止めることがあります。テーブルがあれば通常は担当MDが入口で迎え、一般の行列には並びません。" }
               : area === "itaewon"
-                ? { q: "梨泰院のクラブは日本人でも入れますか？", a: "入れます。梨泰院はソウルで最も国際的なエリアで、外国人だからという理由で断られることはほぼありません。年齢確認のためパスポート原本は必要です。テーブルがあれば担当MDが入口で迎え、一般の行列には並びません。" }
+                ? { q: "梨泰院のクラブは日本人でも入れますか？", a: "入れます。梨泰院はソウルで最も国際的なエリアで、外国人だからという理由で断られることはほぼありません。年齢確認のためパスポート原本は必要です。テーブルがあれば通常は担当MDが入口で迎え、一般の行列には並びません。" }
                 : { q: `${label}のクラブは日本人でも入れますか？`, a: `入れます。年齢確認のためパスポート原本をお持ちください。NightFlowでテーブルを予約すれば担当MDが入口で迎え、一般の行列には並びません。` };
         case "id":
           return { q: "身分証は何が必要ですか？パスポートのコピーで大丈夫？", a: "パスポートの原本（または韓国のARC）が必要です。写真やコピーは受け付けません — 店側の法的義務なのでほぼ融通が利きません。韓国の年齢基準で19歳以上（2026年は2007年以前生まれ）。" };
@@ -127,12 +127,12 @@ const COPY: Record<SeoLang, Dict> = {
       switch (id) {
         case "door":
           return strictDoor
-            ? { q: `外国人能进${label}的夜店吗？会看脸吗？`, a: `能进，但${label}是真正有门槛的：会看穿搭和年龄，热门店满员时可能停止入场。最稳的是提前订好卡座：MD 在门口接你，不用排普通队。但护照原件和着装要求照样要过，MD 也没法帮你免。` }
+            ? { q: `外国人能进${label}的夜店吗？会看脸吗？`, a: `能进，但${label}是真正有门槛的：会看穿搭和年龄，热门店满员时可能停止入场。最稳的是提前订好卡座：MD 通常在门口接你，不用排普通队。但护照原件和着装要求照样要过，MD 也没法帮你免。` }
             : area === "hongdae"
-              ? { q: "外国人能进弘大的夜店吗？", a: "能进。弘大是首尔门口最松的区，很多店免费入场。热闹的晚上（周五周六）热门店 23 点后要排队，满了可能停止入场。订了卡座的话 MD 在门口接你，不用排普通队。" }
+              ? { q: "外国人能进弘大的夜店吗？", a: "能进。弘大是首尔门口最松的区，很多店免费入场。热闹的晚上（周五周六）热门店 23 点后要排队，满了可能停止入场。订了卡座的话 MD 通常在门口接你，不用排普通队。" }
               : area === "itaewon"
-                ? { q: "外国人能进梨泰院的夜店吗？", a: "能进。梨泰院是首尔最国际化的区，几乎不会因为你是外国人被拒。查年龄要护照原件。订了卡座的话 MD 在门口接你，不用排普通队。" }
-                : { q: `外国人能进${label}的夜店吗？`, a: `能进。查年龄要带护照原件。通过 NightFlow 订了卡座，MD 会在门口接你，不用排普通队。` };
+                ? { q: "外国人能进梨泰院的夜店吗？", a: "能进。梨泰院是首尔最国际化的区，几乎不会因为你是外国人被拒。查年龄要护照原件。订了卡座的话 MD 通常在门口接你，不用排普通队。" }
+                : { q: `外国人能进${label}的夜店吗？`, a: `能进。查年龄要带护照原件。通过 NightFlow 订了卡座，MD 通常会在门口接你，不用排普通队。` };
         case "id":
           return { q: "要带什么证件？护照复印件可以吗？", a: "要护照原件（或韩国 ARC）。照片和复印件不接受 — 查证件是店家的法律义务，几乎没有通融。按韩国的年龄算法 19 岁以上（2026 年是 2007 年及以前出生）。" };
         case "price":
@@ -165,12 +165,12 @@ const COPY: Record<SeoLang, Dict> = {
       switch (id) {
         case "door":
           return strictDoor
-            ? { q: `台灣人進得去${label}的夜店嗎？會被擋在門口嗎？`, a: `進得去，但${label}是真的有門檻的：會看穿搭和年齡，熱門店滿了可能停止入場。最保險的是先訂好桌位：MD 在門口接你，不用排一般的隊。但護照正本和穿搭規定還是要過，MD 也沒辦法幫你免。` }
+            ? { q: `台灣人進得去${label}的夜店嗎？會被擋在門口嗎？`, a: `進得去，但${label}是真的有門檻的：會看穿搭和年齡，熱門店滿了可能停止入場。最保險的是先訂好桌位：MD 通常在門口接你，不用排一般的隊。但護照正本和穿搭規定還是要過，MD 也沒辦法幫你免。` }
             : area === "hongdae"
-              ? { q: "台灣人進得去弘大的夜店嗎？", a: "進得去。弘大是首爾門口最鬆的區，很多店免費入場。熱鬧的晚上（週五週六）熱門店 23 點後要排，滿了可能停止入場。訂了桌位的話 MD 在門口接你，不用排一般的隊。" }
+              ? { q: "台灣人進得去弘大的夜店嗎？", a: "進得去。弘大是首爾門口最鬆的區，很多店免費入場。熱鬧的晚上（週五週六）熱門店 23 點後要排，滿了可能停止入場。訂了桌位的話 MD 通常在門口接你，不用排一般的隊。" }
               : area === "itaewon"
-                ? { q: "台灣人進得去梨泰院的夜店嗎？", a: "進得去。梨泰院是首爾最國際化的區，幾乎不會因為你是外國人被擋。查年齡要護照正本。訂了桌位的話 MD 在門口接你，不用排一般的隊。" }
-                : { q: `台灣人進得去${label}的夜店嗎？`, a: `進得去。查年齡要帶護照正本。透過 NightFlow 訂了桌位，MD 會在門口接你，不用排一般的隊。` };
+                ? { q: "台灣人進得去梨泰院的夜店嗎？", a: "進得去。梨泰院是首爾最國際化的區，幾乎不會因為你是外國人被擋。查年齡要護照正本。訂了桌位的話 MD 通常在門口接你，不用排一般的隊。" }
+                : { q: `台灣人進得去${label}的夜店嗎？`, a: `進得去。查年齡要帶護照正本。透過 NightFlow 訂了桌位，MD 通常會在門口接你，不用排一般的隊。` };
         case "id":
           return { q: "要帶什麼證件？護照影本可以嗎？", a: "要護照正本（或韓國 ARC）。照片和影本不收 — 查證件是店家的法律義務，幾乎沒得通融。按韓國的年齡算法 19 歲以上（2026 年是 2007 年含以前出生）。" };
         case "price":

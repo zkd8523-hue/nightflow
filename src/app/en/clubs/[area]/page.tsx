@@ -78,9 +78,9 @@ const AREA_CONFIG: Record<
     title:
       "Hongdae Club Booking 2026 — Hip-Hop, K-Pop & Foreigner-Friendly Nightclubs (Seoul)",
     description:
-      "Book Hongdae's best hip-hop and K-pop nightclubs near Hongik University. Foreigner-friendly, English OK, real prices, no broker. Book with NightFlow and we lock in your table.",
+      "Book Hongdae's best hip-hop and K-pop nightclubs near Hongik University. Foreigner-friendly, English OK, real prices, no broker. Book with NightFlow and we request your table.",
     intro:
-      "Hongdae is Seoul's hip-hop and K-pop nightlife district, packed with foreigner-friendly nightclubs near Hongik University. It's the easiest entry point for travelers — most clubs accept walk-ins, but VIP tables and guest access through NightFlow get you better seats and skip the line.",
+      "Hongdae is Seoul's hip-hop and K-pop nightlife district, packed with foreigner-friendly nightclubs near Hongik University. It's the easiest entry point for travelers — most clubs accept walk-ins, but VIP tables and guest access through NightFlow get you better seats, usually without the general queue.",
     vibe:
       "Hongdae clubs play hip-hop, K-pop, and EDM. Crowd is younger (20s), more international, and entry fees are typically ₩10,000–30,000 (free for ladies at many venues). Bar drinks ₩10,000–15,000. Way cheaper than Gangnam.",
     topClubsNote:
@@ -418,7 +418,7 @@ export default async function EnClubsAreaPage({
         <h2>How to Book a {config.en} Club Through NightFlow</h2>
         <p>
           Pick your {config.en} club (or just tell us your vibe) — date, party
-          size, and budget. We contact the club directly and lock in the best
+          size, and budget. We contact the club directly and request the best
           table for your budget — real price, no broker markup. No Korean
           required, no broker fees, no deposit. You pay the {config.en} Korean
           club directly when you arrive — same prices Koreans pay, no tourist
@@ -437,7 +437,7 @@ export default async function EnClubsAreaPage({
           </li>
           <li>
             VIP table access at {config.en} clubs — bottle service, prime
-            seating, skip the line.
+            seating, usually no general queue.
           </li>
           <li>
             Zero platform fee — you pay the {config.en} club directly.

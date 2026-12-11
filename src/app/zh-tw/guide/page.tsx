@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "韓國夜店預訂指南 — 在江南、弘大、梨泰院做 VIP",
   },
   description:
-    "無需韓語預訂首爾頂級夜店。江南、弘大、梨泰院、狎鷗亭最佳 VIP 包廂。公平價格,跳過排隊和中介。台港遊客韓國夜生活指南。",
+    "無需韓語預訂首爾頂級夜店。江南、弘大、梨泰院、狎鷗亭最佳 VIP 包廂。公平價格,無中介。台港遊客韓國夜生活指南。",
   keywords: [
     "韓國夜店預訂指南",
     "韓國夜生活指南",
@@ -62,7 +62,7 @@ export default async function ZhTwGuidePage() {
     "@type": "Article",
     headline: "韓國夜店預訂指南 — 在江南、弘大、梨泰院做 VIP",
     description:
-      "無需韓語預訂首爾最熱夜店。江南、弘大、梨泰院、狎鷗亭最佳 VIP 包廂。公平價格,跳過排隊和中介。",
+      "無需韓語預訂首爾最熱夜店。江南、弘大、梨泰院、狎鷗亭最佳 VIP 包廂。公平價格,無中介。",
     image: ["https://nightflow.kr/og-image-v2.png"],
     datePublished: "2026-01-01T00:00:00+09:00",
     dateModified: new Date().toISOString().split("T")[0] + "T00:00:00+09:00",
@@ -96,7 +96,7 @@ export default async function ZhTwGuidePage() {
         </p>
         <h2>透過 NightFlow 預訂韓國夜店的流程</h2>
         <p>
-          選好想去的夜店(或者只告訴我們您的預算和喜好) — 加上日期、人數、預算。NightFlow 會直接聯絡夜店,為您鎖定預算內最好的桌位,通常一天內就有回覆。到場後直接付款給夜店。零預訂費,無中介加價,無押金。
+          選好想去的夜店(或者只告訴我們您的預算和喜好) — 加上日期、人數、預算。NightFlow 會直接聯絡夜店,為您申請預算內最好的桌位,通常一天內就有回覆。到場後直接付款給夜店。零預訂費,無中介加價,無押金。
         </p>
         <h2>為什麼在這裡預訂韓國夜店而不是 walk-in</h2>
         <p>
@@ -145,7 +145,7 @@ export default async function ZhTwGuidePage() {
           <div className="space-y-4">
             {[
               { n: "1", title: "選擇您的夜店", body: "選好想去的夜店(或者只告訴我們您的喜好) — 日期、預算、人數。" },
-              { n: "2", title: "我們協助您預訂", body: "NightFlow 直接聯絡夜店,為您鎖定預算內最好的桌位 — 真實價格,無中介加價。" },
+              { n: "2", title: "我們協助您預訂", body: "NightFlow 直接聯絡夜店,為您申請預算內最好的桌位 — 真實價格,無中介加價。" },
               { n: "3", title: "像 VIP 一樣入場", body: "最佳包廂已預訂,無排隊,無中介。在 Instagram 聯絡夜店,到門口出示護照 (19+)。" },
             ].map((s) => (
               <div key={s.n} className="flex gap-4 p-5 rounded-2xl bg-card border border-border">
@@ -167,7 +167,7 @@ export default async function ZhTwGuidePage() {
             VIP 夜店預訂,公平價格
           </h2>
           <p className="text-[14px] text-muted-foreground leading-relaxed">
-            我們會親自代您聯絡夜店,為您鎖定預算內最好的桌位。價格透明公開,直接付款給夜店,無預訂費,無中介抽成。就是最好的座位,本地人的預訂方式。
+            我們會親自代您聯絡夜店,為您申請預算內最好的桌位。價格透明公開,直接付款給夜店,無預訂費,無中介抽成。就是最好的座位,本地人的預訂方式。
           </p>
         </section>
 

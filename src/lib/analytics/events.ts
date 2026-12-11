@@ -228,6 +228,15 @@ export const trackForeignEvent = (
     | 'foreign_pick_drinks_myself'
     // chat_click: WhatsApp·인스타·이메일 바로 문의. params: channel(whatsapp·instagram·email), source(form·home), step
     | 'foreign_chat_click'
+    // contact_open: 헤더·모서리 "contact us" 눌러 문의 창 열림(2026-12-11). params: source(header·floating), path
+    //   창 안 선택은 foreign_chat_click(source=contact_panel, channel=whatsapp·instagram·email·request_form)
+    | 'foreign_contact_open'
+    // contact_faq_open: 문의 창에서 FAQ 질문 펼침. params: faq_id, category, path
+    //   답 아래 "테이블 요청" 클릭은 foreign_chat_click(source=contact_faq, channel=request_form, faq_id)
+    | 'foreign_contact_faq_open'
+    | 'foreign_contact_faq_cat'   // 문의 창 큰 분류 선택 {category}
+    | 'foreign_contact_hide'      // 떠 있는 문의 버튼 × 눌러 숨김(세션 동안) — 거슬림 신호
+    | 'foreign_contact_move'      // 떠 있는 문의 버튼 드래그로 이동 {side}
     | 'foreign_menu_closed'
     | 'foreign_menu_done'
     // next_open_night_click: 그날 여는 곳이 없을 때 '가까운 여는 날' 버튼. params: from, to, count, area

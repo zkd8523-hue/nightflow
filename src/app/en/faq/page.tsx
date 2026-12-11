@@ -51,7 +51,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "Do I need to speak Korean to book a Seoul club?",
-    a: "No. NightFlow lets foreign travelers book Seoul clubs entirely in English. You tell us the club you want (or just your budget and vibe), and we contact the club directly to lock in your table — no Korean required, no broker.",
+    a: "No. NightFlow lets foreign travelers book Seoul clubs entirely in English. You tell us the club you want (or just your budget and vibe), and we contact the club directly to request your table — no Korean required, no broker.",
   },
   {
     q: "How much does a Seoul club night cost for foreigners?",
@@ -71,7 +71,7 @@ const FAQS = [
   },
   {
     q: "Can I book a VIP table without Korean MD connections?",
-    a: "Yes. Traditional Seoul club booking required Korean MD (promoter) contacts via Instagram or KakaoTalk. NightFlow handles this for you — we contact the club directly and lock in your table. No connections, no language barrier.",
+    a: "Yes. Traditional Seoul club booking required Korean MD (promoter) contacts via Instagram or KakaoTalk. NightFlow handles this for you — we contact the club directly and request your table. No connections, no language barrier.",
   },
   {
     q: "What's the dress code for Seoul clubs?",
@@ -86,7 +86,7 @@ const FAQS = [
     a: "Yes. Group sizes of 4–6 are ideal for VIP tables (best cost split per person). Above 6 you may need to book multiple tables side by side. NightFlow lets you specify group size when you submit a request, and we match you accordingly.",
   },
   {
-    q: "What if I want to skip the line without a VIP table?",
+    q: "Is there a way in without a VIP table?",
     a: "Many clubs offer guest list (게스트) options — free or discounted entry in exchange for early arrival. NightFlow's 'Guest Sign' feature shows which Seoul clubs are running guest list deals each week. Updates every Monday at 6 PM KST.",
   },
   {

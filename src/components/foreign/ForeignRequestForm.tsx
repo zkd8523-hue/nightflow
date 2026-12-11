@@ -3329,6 +3329,21 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
       <p className="text-center text-[12px] text-muted-foreground -mt-3">
         {t("지금은 결제 없음 · 당일 클럽에서 결제", "No payment now · Pay the club on the night", "今はお支払い不要 · 当日クラブでお支払い", "现在无需付款 · 当晚在夜店付款", "現在無需付款 · 當晚在夜店付款")}
       </p>
+      {/* 개인정보·약관 고지(2026-12-11) — 여권 이름·연락처를 받으면서 수집·제공 안내가 없었다.
+          클럽(MD)에 이름·인원·연락처를 넘기는 것(제3자 제공)을 제출 직전에 알린다. 문구는 개인정보처리방침과 같게. */}
+      <p className="text-center text-[11px] leading-relaxed text-muted-foreground/80 -mt-2 break-keep">
+        {t("요청을 보내면 ", "By sending, you agree to our ", "送信すると", "提交即表示您同意我们的", "送出即表示您同意我們的")}
+        <Link href={`/${lang === "ko" ? "en" : lang}/terms`} className="underline underline-offset-2">{t("이용약관", "Terms", "利用規約", "服务条款", "服務條款")}</Link>
+        {t("과 ", " and ", "と", "和", "和")}
+        <Link href={`/${lang === "ko" ? "en" : lang}/privacy`} className="underline underline-offset-2">{t("개인정보처리방침", "Privacy Policy", "プライバシーポリシー", "隐私政策", "隱私權政策")}</Link>
+        {t(
+          "에 동의하게 돼요. 테이블 준비를 위해 이름·인원·연락처를 클럽에 전달해요.",
+          ". To arrange your table, we share your name, group size and contact details with the club.",
+          "に同意したことになります。テーブル手配のため、お名前・人数・連絡先をクラブにお伝えします。",
+          "。为安排卡座，我们会将您的姓名、人数和联系方式提供给夜店。",
+          "。為安排包廂，我們會將您的姓名、人數和聯絡方式提供給夜店。"
+        )}
+      </p>
 
       {/* 폼 대신 대화(2026-10-20). 10/3~10/20 실측: 예산까지 고른 20명 중 이 단계에서 14명이 이름도
           안 쓰고 나갔다 — 이름·연락처·예비 이메일·확정 체크를 한 번에 요구하는 게 벽. 고른 내용

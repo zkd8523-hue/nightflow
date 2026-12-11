@@ -152,9 +152,9 @@ export default async function EnVipTablesPage() {
           <h2 className="text-[20px] font-black">How VIP Booking Works</h2>
           <p className="text-[13px] text-muted-foreground leading-relaxed">
             Pick your club (or just tell us your budget and vibe) — date,
-            group size, budget. We contact the club directly and lock in the
+            group size, budget. We contact the club directly and request the
             best table for your budget — real prices, real bottle packages.
-            Show up, walk straight in.
+            Give your name at the door — the club decides entry.
           </p>
           <Link rel="nofollow"
             data-nf-track="book_cta" href="/flags/new?lang=en"

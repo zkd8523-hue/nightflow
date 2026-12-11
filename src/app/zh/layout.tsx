@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CrawlerLangLinks } from "@/components/layout/CrawlerLangLinks";
+import { ForeignContactChrome } from "@/components/foreign/ContactLauncher";
 
 // /zh 하위 전체에 중국어 SEO 기본값 + html lang 중국어 안내.
 // 중국·대만·홍콩 관광객 검색·공유에서 한글·영어 기본값이 노출되지 않도록 차단.
@@ -39,6 +40,7 @@ export default function ZhLayout({
   return (
     <div lang="zh" className="overscroll-none">
       <CrawlerLangLinks />
+      <ForeignContactChrome lang="zh" />
       {children}
     </div>
   );

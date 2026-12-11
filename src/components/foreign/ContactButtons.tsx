@@ -66,7 +66,7 @@ export function ContactButtons({
 }
 
 /** 외국어 홈 하단용 카드 — 제목 + 아이콘 버튼. */
-export function ContactCard({ lang }: { lang: Lang }) {
+export function ContactCard({ lang, source = "home", className = "mx-4 my-4" }: { lang: Lang; source?: string; className?: string }) {
   const t = makeT(lang);
   const message = t(
     "안녕하세요! 한국 클럽 테이블 예약 문의드려요.",
@@ -76,9 +76,9 @@ export function ContactCard({ lang }: { lang: Lang }) {
     "你好！想詢問一下韓國夜店訂包廂。"
   );
   return (
-    <div className="mx-4 my-4 rounded-2xl bg-card border border-border p-4 space-y-3">
+    <div className={`${className} rounded-2xl bg-card border border-border p-4 space-y-3`}>
       <p className="text-[15px] font-black text-foreground">{t("문의하기", "Contact us", "お問い合わせ", "联系我们", "聯絡我們")}</p>
-      <ContactButtons lang={lang} message={message} source="home" />
+      <ContactButtons lang={lang} message={message} source={source} />
     </div>
   );
 }

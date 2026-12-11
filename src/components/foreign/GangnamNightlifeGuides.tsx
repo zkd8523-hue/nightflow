@@ -88,11 +88,11 @@ const BOOKING: Record<SeoLang, Copy> = {
     faqH2: "Booking clubs — questions foreigners ask",
     faqs: [
       { q: "Is 'booking' in a Korean club the same as a reservation?", a: "No. In Korea 'booking' (부킹) is the custom of staff introducing guests between tables. A reservation is a table booking — which is what NightFlow arranges. You need the second to take part in the first." },
-      { q: "Can foreigners join booking clubs in Gangnam?", a: "Yes. Some Gangnam doors are strict about dress and age, and a few venues prefer regulars, but with a table you walk in and the MD hosts you like any other guest. English is fine with the MDs we work with." },
+      { q: "Can foreigners join booking clubs in Gangnam?", a: "Yes. Some Gangnam doors are strict about dress and age, and a few venues prefer regulars, but with a table the MD hosts you like any other guest — though the door is always the club's call on the night. NightFlow supports you in English throughout." },
       { q: "Is anyone paid to come to my table?", a: "No. Booking is between guests who both chose to be in the club. Nobody at the table is paid to be there, and nobody has to stay. That's also what makes it legal and ordinary in Korea." },
       { q: "What if we're a mixed group or just want to dance?", a: "Say so in the request notes. Booking is optional — plenty of tables in the same room just drink and dance. The MD will read your group and won't bring people over if you'd rather not." },
     ],
-    ctaH2: "Book a Gangnam table", ctaBody: "Date, group size, what kind of night you want. We confirm with the club in Korean, send you the final price in writing, and you walk in. Free to request, no deposit.",
+    ctaH2: "Book a Gangnam table", ctaBody: "Date, group size, what kind of night you want. We confirm with the club in Korean, send you the final price in writing, and you give your name at the door on the night. Free to request, no deposit.",
     cta: "Book a Gangnam table",
     moreH2: "Related",
     more: [
@@ -134,16 +134,16 @@ const BOOKING: Record<SeoLang, Copy> = {
       "週末はテーブルチャージ（3〜5万ウォン）と入場料（2〜5万ウォン）がかかる店もあります。確定前に最終金額を書面でお伝えします。",
       `弘大・梨泰院は ${won(HONGDAE, "ja")} からですが、ブッキング文化は江南のものです。`,
       "デポジットなし、仲介手数料なし。当日クラブで支払い。",
-      "金・土が一番賑わいますが、満員になると入場は止まり、テーブルはリクエスト順に確定します。週の前半に送るのが確実です。",
+      "金・土が一番賑わいますが、満員になると入場は止まり、テーブルはリクエスト順に確定します。週の前半に送ると安心です。",
     ],
     faqH2: "ブッキングクラブ — 日本人からよくある質問",
     faqs: [
       { q: "韓国クラブの「ブッキング」は予約のことですか？", a: "違います。韓国の「ブッキング（부킹）」はスタッフが席同士を紹介する習慣です。予約はテーブル予約 — NightFlowが手配するのはこちらです。前者に参加するには後者が必要です。" },
-      { q: "日本人でもブッキングクラブに入れますか？", a: "入れます。江南は服装と年齢に厳しい店があり常連優先の店もありますが、テーブルがあればそのまま入場でき、MDが他のお客さんと同じようにホストします。私たちが組むMDは英語で対応できます。" },
+      { q: "日本人でもブッキングクラブに入れますか？", a: "入れます。江南は服装と年齢に厳しい店があり常連優先の店もありますが、テーブルがあればMDが他のお客さんと同じようにホストします。ただし当日の入場はクラブの判断です。NightFlowが英語でサポートします。" },
       { q: "テーブルに来る人はお金をもらっているのですか？", a: "いいえ。ブッキングは自分の意思でクラブに来たお客さん同士の紹介です。誰も報酬をもらっておらず、残る義務もありません。だからこそ韓国では合法で、ごく普通の文化です。" },
       { q: "男女混合グループや、ただ踊りたいだけの場合は？", a: "備考にそう書いてください。ブッキングは任意で、同じフロアで飲んで踊るだけのテーブルもたくさんあります。MDがグループの雰囲気を読み、望まなければ人を連れてきません。" },
     ],
-    ctaH2: "江南のテーブルを予約", ctaBody: "日程・人数・どんな夜にしたいか。私たちが韓国語でクラブに確認し、最終価格を書面で送ります。当日はそのまま入場。リクエスト無料、デポジットなし。",
+    ctaH2: "江南のテーブルを予約", ctaBody: "日程・人数・どんな夜にしたいか。私たちが韓国語でクラブに確認し、最終価格を書面で送ります。当日は入口でお名前を伝えてください。リクエスト無料、デポジットなし。",
     cta: "江南のテーブルを予約",
     moreH2: "関連",
     more: [
@@ -190,11 +190,11 @@ const BOOKING: Record<SeoLang, Copy> = {
     faqH2: "Booking 夜店 — 外国人常问的问题",
     faqs: [
       { q: "韩国夜店的「booking」和预订是一回事吗？", a: "不是。在韩国「booking（부킹）」是店员在桌与桌之间介绍客人的习惯。预订是订卡座 — NightFlow 安排的是这个。要参与前者，你需要后者。" },
-      { q: "外国人可以参加江南的 booking 夜店吗？", a: "可以。江南有些店门口对穿搭和年龄很严，少数店偏好熟客，但有卡座你就直接进，MD 会像招待其他客人一样招待你。我们合作的 MD 可以用英语沟通。" },
+      { q: "外国人可以参加江南的 booking 夜店吗？", a: "可以。江南有些店门口对穿搭和年龄很严，少数店偏好熟客，有卡座的话，MD 会像招待其他客人一样招待你，不过当晚能否入场最终由夜店决定。NightFlow 全程提供英文协助。" },
       { q: "来我这桌的人是有报酬的吗？", a: "没有。Booking 是两边都自己选择来夜店的客人之间的介绍。桌上没有人是拿钱来的，也没有人必须留下。这也是它在韩国合法且普通的原因。" },
       { q: "我们是男女混合，或者只想跳舞怎么办？", a: "在申请备注里写明。Booking 是可选的 — 同一个场子里很多桌只是喝酒跳舞。MD 会看你们这组的氛围，你们不想要就不会带人过来。" },
     ],
-    ctaH2: "预订江南卡座", ctaBody: "日期、人数、想要什么样的夜晚。我们用韩语向夜店确认，把最终价格书面发给你，当晚直接进场。免费申请，无押金。",
+    ctaH2: "预订江南卡座", ctaBody: "日期、人数、想要什么样的夜晚。我们用韩语向夜店确认，把最终价格书面发给你，当晚到门口报名字即可。免费申请，无押金。",
     cta: "预订江南卡座",
     moreH2: "相关",
     more: [
@@ -241,11 +241,11 @@ const BOOKING: Record<SeoLang, Copy> = {
     faqH2: "Booking 夜店 — 外國人常問的問題",
     faqs: [
       { q: "韓國夜店的「booking」和訂位是同一件事嗎？", a: "不是。在韓國「booking（부킹）」是店員在桌與桌之間介紹客人的習慣。訂位是訂桌位 — NightFlow 安排的是這個。要參與前者，你需要後者。" },
-      { q: "外國人可以參加江南的 booking 夜店嗎？", a: "可以。江南有些店門口對穿搭和年齡很嚴，少數店偏好熟客，但有桌位你就直接進，MD 會像招待其他客人一樣招待你。我們合作的 MD 可以用英語溝通。" },
+      { q: "外國人可以參加江南的 booking 夜店嗎？", a: "可以。江南有些店門口對穿搭和年齡很嚴，少數店偏好熟客，有桌位的話，MD 會像招待其他客人一樣招待你，不過當晚能否入場最終由夜店決定。NightFlow 全程提供英文協助。" },
       { q: "來我這桌的人是有報酬的嗎？", a: "沒有。Booking 是兩邊都自己選擇來夜店的客人之間的介紹。桌上沒有人是拿錢來的，也沒有人必須留下。這也是它在韓國合法且普通的原因。" },
       { q: "我們是男女混合，或者只想跳舞怎麼辦？", a: "在申請備註裡寫明。Booking 是可選的 — 同一個場子裡很多桌只是喝酒跳舞。MD 會看你們這組的氣氛，你們不想要就不會帶人過來。" },
     ],
-    ctaH2: "訂江南桌位", ctaBody: "日期、人數、想要什麼樣的夜晚。我們用韓語向夜店確認，把最終價格書面傳給你，當晚直接進場。免費申請，免訂金。",
+    ctaH2: "訂江南桌位", ctaBody: "日期、人數、想要什麼樣的夜晚。我們用韓語向夜店確認，把最終價格書面傳給你，當晚到門口報名字即可。免費申請，免訂金。",
     cta: "訂江南桌位",
     moreH2: "相關",
     more: [
@@ -263,12 +263,12 @@ const BOOKING: Record<SeoLang, Copy> = {
 const ROOM_SALON: Record<SeoLang, Copy> = {
   en: {
     title: "Room Salon vs Club in Gangnam — Prices for Foreigners",
-    description: "What a Korean room salon is, why most won't take a visitor, what it costs, and the legal alternative you can actually book: a Gangnam club table from ₩1,400,000 with a printed menu and an English-speaking host. NightFlow does not book room salons.",
+    description: "What a Korean room salon is, why most won't take a visitor, what it costs, and the legal alternative you can actually book: a Gangnam club table from ₩1,400,000 with a printed menu and English support from NightFlow. NightFlow does not book room salons.",
     ogTitle: "Room Salon vs Club Table", ogSub: "What foreigners can actually book in Gangnam",
     keywords: ["Korean room salon", "room salon Korea", "room salon Gangnam", "Korean room salon price", "room salon foreigners", "Korea room salon vs club", "Gangnam club table price"],
     eyebrow: "GANGNAM NIGHTLIFE · WHAT YOU CAN BOOK",
     h1: "Room salon vs club table in Gangnam — what foreigners can actually book",
-    intro: "If you searched 'Korean room salon', you already know the outline: private rooms, hostesses, whisky sets, Gangnam. What the search results don't tell you is that most of them won't take a visitor, and none of them publish a price. This page explains what a room salon is, why it rarely works for foreigners, and the legal alternative we do book: a Gangnam club table with a printed menu, an English-speaking host, and the same big-night energy.",
+    intro: "If you searched 'Korean room salon', you already know the outline: private rooms, hostesses, whisky sets, Gangnam. What the search results don't tell you is that most of them won't take a visitor, and none of them publish a price. This page explains what a room salon is, why it rarely works for foreigners, and the legal alternative we do book: a Gangnam club table with a printed menu, English support from NightFlow, and the same big-night energy.",
     sections: [
       { h2: "What a room salon is", paras: [
         "A room salon (룸살롱) is a Korean drinking venue with fully private rooms, typically licensed as an 'entertainment bar' (유흥주점): the group rents a room, buys whisky sets, and paid staff sit with them. It is a real part of Korean business culture, and this page is not here to judge it. It is here to tell you what actually happens when a foreign visitor tries to go.",
@@ -281,7 +281,7 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
         "NightFlow does not book room salons or any venue with paid companions, and we won't refer you to someone who does.",
       ]},
       { h2: "What we book instead — and why it's the better night", paras: [
-        "A Gangnam club table gives you the parts of the night people are actually after — your own booth, bottles on the table, a host looking after you, a room full of people dressed up for Saturday — without the closed door. Prices are on a printed menu you see before you commit. The MD speaks English. And Gangnam's 'booking' culture means staff introduce guests between tables; nobody is paid to be there, and either side can decline.",
+        "A Gangnam club table gives you the parts of the night people are actually after — your own booth, bottles on the table, a host looking after you, a room full of people dressed up for Saturday — without the closed door. Prices are on a printed menu you see before you commit. NightFlow supports you in English. And Gangnam's 'booking' culture means staff introduce guests between tables; nobody is paid to be there, and either side can decline.",
         "It's an ordinary licensed nightclub, it's public, and the bill is the number you agreed to.",
       ]},
     ],
@@ -292,7 +292,7 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
         ["Who gets in", "Regulars and their guests", "Anyone 19+ with a table, passport and Gangnam-appropriate dress"],
         ["Price", "Quoted per person, unpublished; reported ₩300k–₩1M+ each", `${formatWon(GANGNAM)} per table (whole group), from a printed menu`],
         ["What you're paying for", "A private room and paid staff", "Booth, bottles, host, the crowd"],
-        ["Language", "Mostly Korean", "English-speaking MD"],
+        ["Language", "Mostly Korean", "English support from NightFlow"],
         ["Meeting people", "Paid staff, by the hour", "Other guests via 'booking' — optional, unpaid, either side can decline"],
         ["Legal footing", "Depends on the venue", "Ordinary licensed nightclub — same rules as any bar"],
         ["Can NightFlow book it", "No", "Yes — free to request, no deposit"],
@@ -311,7 +311,7 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
       { q: "Is a room salon legal?", a: "The venue is typically a licensed entertainment bar, so drinking there is legal. Paid sexual services are not, and venues or middlemen hinting at them are where foreign visitors get into trouble. We stay out of that category entirely." },
       { q: "Are there hostesses or paid companions at a club table?", a: "No, and nobody should promise you that. Gangnam clubs have a booking culture — staff introduce guests who are there by choice, and either side can decline. It's social, not a service. If you want a paid-companion venue, we are not the right platform." },
     ],
-    ctaH2: "Book a Gangnam table instead", ctaBody: "Printed prices, English-speaking host, no deposit. We confirm with the club in Korean and send you the final number in writing before you commit.",
+    ctaH2: "Book a Gangnam table instead", ctaBody: "Printed prices, English support from NightFlow, no deposit. We confirm with the club in Korean and send you the final number in writing before you commit.",
     cta: "Book a Gangnam table",
     moreH2: "Related",
     more: [
@@ -325,12 +325,12 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
 
   ja: {
     title: "韓国ルームサロンの料金と日本人が予約できる代替案｜江南",
-    description: "江南クラブのテーブル（140万ウォン〜、メニュー価格、英語対応MD）が日本人が実際に予約できる合法の選択肢。ルームサロンとは何か、なぜ入りにくいか、料金の実態も。NightFlowはルームサロンを手配しません。",
+    description: "江南クラブのテーブル（140万ウォン〜、メニュー価格、NightFlowの英語サポート）が日本人が実際に予約できる合法の選択肢。ルームサロンとは何か、なぜ入りにくいか、料金の実態も。NightFlowはルームサロンを手配しません。",
     ogTitle: "ルームサロン vs クラブのテーブル", ogSub: "江南で日本人が実際に予約できるもの",
     keywords: ["韓国 ルームサロン", "江南 ルームサロン", "ルームサロン 料金", "ルームサロン 日本人", "韓国 ルームサロン とは", "韓国 夜遊び 江南", "江南 クラブ テーブル 料金"],
     eyebrow: "江南のナイトライフ · 予約できるもの",
     h1: "ルームサロンとクラブのテーブルの違い — 江南で日本人が実際に予約できるもの",
-    intro: "「韓国 ルームサロン」で検索したなら、輪郭はもうご存知でしょう：完全個室、ホステス、ウイスキーセット、江南。検索結果が教えてくれないのは、ほとんどの店は一見の旅行者を受け入れないこと、どの店も料金を公開していないことです。このページではルームサロンの仕組み、旅行者にはなぜ向かないか、そして私たちが実際に手配する合法の選択肢 — メニュー価格・英語対応のMD・同じ高揚感のある江南クラブのテーブル — を説明します。",
+    intro: "「韓国 ルームサロン」で検索したなら、輪郭はもうご存知でしょう：完全個室、ホステス、ウイスキーセット、江南。検索結果が教えてくれないのは、ほとんどの店は一見の旅行者を受け入れないこと、どの店も料金を公開していないことです。このページではルームサロンの仕組み、旅行者にはなぜ向かないか、そして私たちが実際に手配する合法の選択肢 — メニュー価格・NightFlowの英語サポート・同じ高揚感のある江南クラブのテーブル — を説明します。",
     sections: [
       { h2: "ルームサロンとは", paras: [
         "ルームサロン（룸살롱）は完全個室の韓国の酒場で、多くは「遊興酒店（유흥주점）」として許可を受けています。部屋を借り、ウイスキーセットを入れ、報酬をもらうスタッフが同席します。日本のキャバクラに近いですが、完全個室で料金は非公開です。韓国のビジネス文化の一部であり、このページはそれを裁くためのものではなく、日本人旅行者が実際に行こうとすると何が起きるかを伝えるためのものです。",
@@ -343,7 +343,7 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
         "NightFlowはルームサロンなど有償の同席を伴う店は一切手配せず、それを扱う業者の紹介もしません。",
       ]},
       { h2: "代わりに手配するもの — そしてそちらの方がいい夜になる理由", paras: [
-        "江南クラブのテーブルは、人が本当に求めている夜の要素 — 自分たちのブース、テーブルの上のボトル、面倒を見てくれるホスト、土曜のために着飾った人でいっぱいのフロア — を、閉じたドアなしで揃えます。料金は確定前に見られる印刷メニュー。MDは英語対応。そして江南の「ブッキング」文化では、スタッフがテーブル同士のお客さんを紹介します。誰も報酬で座っておらず、どちらも断れます。",
+        "江南クラブのテーブルは、人が本当に求めている夜の要素 — 自分たちのブース、テーブルの上のボトル、面倒を見てくれるホスト、土曜のために着飾った人でいっぱいのフロア — を、閉じたドアなしで揃えます。料金は確定前に見られる印刷メニュー。NightFlowが英語でサポート。そして江南の「ブッキング」文化では、スタッフがテーブル同士のお客さんを紹介します。誰も報酬で座っておらず、どちらも断れます。",
         "通常の許可営業のナイトクラブで、公開の場で、請求額は合意した数字そのものです。",
       ]},
     ],
@@ -354,7 +354,7 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
         ["入れる人", "常連とその同伴者", "19歳以上でテーブル・パスポート・江南向けの服装があれば誰でも"],
         ["料金", "一人単位の口頭見積、非公開。報告では一人30万〜100万ウォン超", `1卓 ${formatWon(GANGNAM)}（グループ全体）、印刷メニューから`],
         ["何に払うか", "個室＋有償の同席スタッフ", "ブース・ボトル・ホスト・フロアの客層"],
-        ["言語", "ほぼ韓国語", "英語対応のMD"],
+        ["言語", "ほぼ韓国語", "NightFlowの英語サポート"],
         ["出会い", "報酬で同席するスタッフ", "他のお客さんを「ブッキング」で紹介 — 任意・無償・どちらも断れる"],
         ["法的な位置づけ", "店次第", "通常の許可営業のナイトクラブ — 他のバーと同じルール"],
         ["NightFlowで予約", "不可", "可。リクエスト無料、デポジットなし"],
@@ -373,7 +373,7 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
       { q: "ルームサロンは合法ですか？", a: "店の多くは許可営業の遊興酒店なので、そこで飲むこと自体は合法です。性的サービスの売買は違法で、それをほのめかす店や仲介者こそ外国人旅行者がトラブルに遭う場所です。私たちはそのカテゴリーに一切関わりません。" },
       { q: "クラブのテーブルにホステスや有償の同席者はいますか？", a: "いません。そう約束する人がいたら疑ってください。江南のクラブにはブッキング文化があり、自分の意思で来ているお客さん同士をスタッフが紹介し、どちらも断れます。社交であってサービスではありません。有償の同席を伴う店を探しているなら、私たちは適した窓口ではありません。" },
     ],
-    ctaH2: "代わりに江南のテーブルを予約", ctaBody: "印刷メニューの料金、英語対応のホスト、デポジットなし。私たちが韓国語でクラブに確認し、確定前に最終金額を書面でお送りします。",
+    ctaH2: "代わりに江南のテーブルを予約", ctaBody: "印刷メニューの料金、NightFlowの英語サポート、デポジットなし。私たちが韓国語でクラブに確認し、確定前に最終金額を書面でお送りします。",
     cta: "江南のテーブルを予約",
     moreH2: "関連",
     more: [
@@ -387,12 +387,12 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
 
   zh: {
     title: "韩国房间沙龙 vs 夜店卡座 — 江南价格与外国人能订的选择",
-    description: "韩国房间沙龙（room salon）是什么、为什么游客通常进不去、实际花费，以及你真正能订到的合法选择：江南夜店卡座 140 万韩元起、印刷酒单、会英语的 MD。NightFlow 不预订房间沙龙。",
+    description: "韩国房间沙龙（room salon）是什么、为什么游客通常进不去、实际花费，以及你真正能订到的合法选择：江南夜店卡座 140 万韩元起、印刷酒单、NightFlow 英文协助。NightFlow 不预订房间沙龙。",
     ogTitle: "房间沙龙 vs 夜店卡座", ogSub: "江南 · 外国人实际能订的是什么",
     keywords: ["韩国 房间沙龙", "韩国 room salon", "江南 房间沙龙", "韩国 夜总会 价格", "韩国 夜店 外国人 江南", "首尔 江南 卡座 价格"],
     eyebrow: "江南夜生活 · 能订的是什么",
     h1: "房间沙龙 vs 夜店卡座 — 江南外国人实际能订的是什么",
-    intro: "如果你搜的是「韩国房间沙龙」，轮廓你已经知道了：私密包间、陪坐、威士忌套餐、江南。搜索结果没告诉你的是：大多数店不接待散客游客，没有一家公开价格。这一页说明房间沙龙是什么、为什么对游客很少行得通，以及我们真正能订的合法选择：有印刷酒单、会英语的 MD、同样热闹的江南夜店卡座。",
+    intro: "如果你搜的是「韩国房间沙龙」，轮廓你已经知道了：私密包间、陪坐、威士忌套餐、江南。搜索结果没告诉你的是：大多数店不接待散客游客，没有一家公开价格。这一页说明房间沙龙是什么、为什么对游客很少行得通，以及我们真正能订的合法选择：有印刷酒单、NightFlow 英文协助、同样热闹的江南夜店卡座。",
     sections: [
       { h2: "房间沙龙是什么", paras: [
         "房间沙龙（룸살롱，room salon）是全私密包间的韩国酒场，多数以「游兴酒店（유흥주점）」持牌：包一个房间、开威士忌套餐，有报酬的店员陪坐。类似国内的商务 KTV / 夜总会，但更封闭，价格不公开。它是韩国商务文化的一部分，这一页不是来评判它的，而是告诉你外国游客真的想去时会发生什么。",
@@ -405,7 +405,7 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
         "NightFlow 不预订房间沙龙或任何有付费陪伴的场所，也不会把你介绍给做这个的人。",
       ]},
       { h2: "我们订的是什么 — 以及为什么那是更好的夜晚", paras: [
-        "江南夜店卡座给你的是人们真正想要的那些部分 — 自己的卡座、桌上的酒、照顾你的 MD、一整场为周六打扮好的人 — 但没有那扇关上的门。价格在印刷酒单上，确认前就能看到。MD 会英语。而江南的「booking」文化是店员在桌与桌之间介绍客人；没有人是拿钱来的，双方都可以拒绝。",
+        "江南夜店卡座给你的是人们真正想要的那些部分 — 自己的卡座、桌上的酒、照顾你的 MD、一整场为周六打扮好的人 — 但没有那扇关上的门。价格在印刷酒单上，确认前就能看到。NightFlow 提供英文协助。而江南的「booking」文化是店员在桌与桌之间介绍客人；没有人是拿钱来的，双方都可以拒绝。",
         "就是普通持牌夜店，公开，账单就是你同意的那个数字。",
       ]},
     ],
@@ -416,7 +416,7 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
         ["谁能进", "熟客及其同行者", "19 岁以上、有卡座、带护照、穿搭合乎江南标准的任何人"],
         ["价格", "按人口头报价，不公开；反映为每人 30 万〜100 万+ 韩元", `每桌 ${formatWon(GANGNAM)}（整组），按印刷酒单`],
         ["你付的是什么", "私密包间 + 付费陪坐的店员", "卡座、酒、MD、现场的人"],
-        ["语言", "基本只有韩语", "会英语的 MD"],
+        ["语言", "基本只有韩语", "NightFlow 英文协助"],
         ["认识人", "拿钱陪坐的店员", "通过「booking」认识其他客人 — 可选、无偿、双方都可拒绝"],
         ["法律定位", "取决于店", "普通持牌夜店 — 和任何酒吧一样的规则"],
         ["NightFlow 能订吗", "不能", "能，免费申请，无押金"],
@@ -435,7 +435,7 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
       { q: "房间沙龙合法吗？", a: "店本身多数是持牌的游兴酒店，在那里喝酒是合法的。性交易不合法，任何暗示这一点的店或中间人正是外国游客陷入麻烦的地方。我们完全不碰这个类别。" },
       { q: "夜店卡座有陪酒或付费陪伴吗？", a: "没有，也没有人应该向你承诺这个。江南夜店有 booking 文化 — 店员介绍自愿在场的客人，双方都可以拒绝。这是社交，不是服务。如果你要的是付费陪伴的场所，我们不是合适的平台。" },
     ],
-    ctaH2: "改订江南卡座", ctaBody: "印刷酒单价格、会英语的 MD、无押金。我们用韩语向夜店确认，在你决定前把最终数字书面发给你。",
+    ctaH2: "改订江南卡座", ctaBody: "印刷酒单价格、NightFlow 英文协助、无押金。我们用韩语向夜店确认，在你决定前把最终数字书面发给你。",
     cta: "预订江南卡座",
     moreH2: "相关",
     more: [
@@ -449,12 +449,12 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
 
   "zh-tw": {
     title: "韓國酒店（room salon）vs 夜店桌位｜江南價格",
-    description: "韓國的「酒店」（room salon）是什麼、為什麼遊客通常進不去、實際消費，以及你真正能訂到的合法選擇：江南夜店桌位 140 萬韓元起、印好的酒單、會英語的 MD。NightFlow 不代訂酒店。",
+    description: "韓國的「酒店」（room salon）是什麼、為什麼遊客通常進不去、實際消費，以及你真正能訂到的合法選擇：江南夜店桌位 140 萬韓元起、印好的酒單、NightFlow 英文協助。NightFlow 不代訂酒店。",
     ogTitle: "韓國酒店 vs 夜店桌位", ogSub: "江南 · 外國人實際能訂的是什麼",
     keywords: ["韓國 酒店 江南", "韓國 room salon", "江南 酒店 消費", "韓國 酒店 價格", "韓國 夜店 外國人 江南", "首爾 江南 桌位 價格", "韓國 酒店 外國人"],
     eyebrow: "江南夜生活 · 能訂的是什麼",
     h1: "韓國酒店 vs 夜店桌位 — 江南外國人實際能訂的是什麼",
-    intro: "如果你搜的是「韓國 酒店」（不是飯店，是 room salon / 룸살롱），輪廓你已經知道了：密閉包廂、陪坐、威士忌套餐、江南。搜尋結果沒告訴你的是：大多數店不接待散客遊客，沒有一家公開價格。這一頁說明韓國酒店是什麼、為什麼對遊客很少行得通，以及我們真正能訂的合法選擇：有印好的酒單、會英語的 MD、同樣熱鬧的江南夜店桌位。",
+    intro: "如果你搜的是「韓國 酒店」（不是飯店，是 room salon / 룸살롱），輪廓你已經知道了：密閉包廂、陪坐、威士忌套餐、江南。搜尋結果沒告訴你的是：大多數店不接待散客遊客，沒有一家公開價格。這一頁說明韓國酒店是什麼、為什麼對遊客很少行得通，以及我們真正能訂的合法選擇：有印好的酒單、NightFlow 英文協助、同樣熱鬧的江南夜店桌位。",
     sections: [
       { h2: "韓國的「酒店」是什麼", paras: [
         "韓國酒店（룸살롱，room salon）是全密閉包廂的韓國酒場，多數以「遊興酒店（유흥주점）」持牌：包一間房、開威士忌套餐，有報酬的店員陪坐。跟台灣的酒店概念很像，但更封閉，價格不公開。它是韓國商務文化的一部分，這一頁不是來評判它的，而是告訴你外國遊客真的想去時會發生什麼。",
@@ -467,7 +467,7 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
         "NightFlow 不代訂酒店或任何有付費陪伴的場所，也不會把你介紹給做這個的人。",
       ]},
       { h2: "我們訂的是什麼 — 以及為什麼那是更好的夜晚", paras: [
-        "江南夜店桌位給你的是人們真正想要的那些部分 — 自己的位子、桌上的酒、照顧你的 MD、一整場為星期六打扮好的人 — 但沒有那扇關上的門。價格在印好的酒單上，確認前就看得到。MD 會英語。而江南的「booking」文化是店員在桌與桌之間介紹客人；沒有人是拿錢來的，雙方都可以拒絕。",
+        "江南夜店桌位給你的是人們真正想要的那些部分 — 自己的位子、桌上的酒、照顧你的 MD、一整場為星期六打扮好的人 — 但沒有那扇關上的門。價格在印好的酒單上，確認前就看得到。NightFlow 提供英文協助。而江南的「booking」文化是店員在桌與桌之間介紹客人；沒有人是拿錢來的，雙方都可以拒絕。",
         "就是一般持牌夜店，公開，帳單就是你同意的那個數字。",
       ]},
     ],
@@ -478,7 +478,7 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
         ["誰能進", "熟客及其同行者", "19 歲以上、有桌位、帶護照、穿搭合乎江南標準的任何人"],
         ["價格", "按人口頭報價，不公開；反映為每人 30 萬〜100 萬+ 韓元", `每桌 ${formatWon(GANGNAM)}（整組），按印好的酒單`],
         ["你付的是什麼", "密閉包廂 + 付費陪坐的店員", "桌位、酒、MD、現場的人"],
-        ["語言", "基本只有韓語", "會英語的 MD"],
+        ["語言", "基本只有韓語", "NightFlow 英文協助"],
         ["認識人", "拿錢陪坐的店員", "透過「booking」認識其他客人 — 可選、無償、雙方都可拒絕"],
         ["法律定位", "取決於店", "一般持牌夜店 — 和任何酒吧一樣的規則"],
         ["NightFlow 能訂嗎", "不能", "能，免費申請，免訂金"],
@@ -497,7 +497,7 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
       { q: "韓國酒店合法嗎？", a: "店本身多數是持牌的遊興酒店，在那裡喝酒是合法的。性交易不合法，任何暗示這一點的店或中間人正是外國遊客陷入麻煩的地方。我們完全不碰這個類別。" },
       { q: "夜店桌位有陪坐或付費陪伴嗎？", a: "沒有，也沒有人應該向你承諾這個。江南夜店有 booking 文化 — 店員介紹自願在場的客人，雙方都可以拒絕。這是社交，不是服務。如果你要的是付費陪伴的場所，我們不是合適的平台。" },
     ],
-    ctaH2: "改訂江南桌位", ctaBody: "印好的酒單價格、會英語的 MD、免訂金。我們用韓語向夜店確認，在你決定前把最終數字書面傳給你。",
+    ctaH2: "改訂江南桌位", ctaBody: "印好的酒單價格、NightFlow 英文協助、免訂金。我們用韓語向夜店確認，在你決定前把最終數字書面傳給你。",
     cta: "訂江南桌位",
     moreH2: "相關",
     more: [
@@ -551,10 +551,10 @@ const ANSWER: Record<GuideKey, Record<SeoLang, (local: string) => string>> = {
     "zh-tw": (l) => `要有桌位才能參與。江南桌位全團${l}起，依夜店酒單價格。`,
   },
   roomSalon: {
-    en: (l) => `Short answer: most room salons won't take a visitor, and none publish prices. What we book instead is a Gangnam club table — ${l} per table, printed menu, English-speaking host.`,
-    ja: (l) => `結論：ほとんどのルームサロンは一見の旅行者を受け入れず、料金も非公開です。私たちが代わりに手配するのは江南クラブのテーブル — 1卓${l}〜、メニュー価格、英語対応。`,
-    zh: (l) => `简单说：大多数房间沙龙不接待游客，也不公开价格。我们改为预订江南夜店卡座 — 每桌${l}起，印刷酒单价格，会英语的 MD。`,
-    "zh-tw": (l) => `簡單說：大多數酒店不接待遊客，也不公開價格。我們改訂江南夜店桌位 — 每桌${l}起，印好的酒單價格，會英語的 MD。`,
+    en: (l) => `Short answer: most room salons won't take a visitor, and none publish prices. What we book instead is a Gangnam club table — ${l} per table, printed menu, English support from NightFlow.`,
+    ja: (l) => `結論：ほとんどのルームサロンは一見の旅行者を受け入れず、料金も非公開です。私たちが代わりに手配するのは江南クラブのテーブル — 1卓${l}〜、メニュー価格、NightFlowが英語でサポート。`,
+    zh: (l) => `简单说：大多数房间沙龙不接待游客，也不公开价格。我们改为预订江南夜店卡座 — 每桌${l}起，印刷酒单价格，NightFlow 英文协助。`,
+    "zh-tw": (l) => `簡單說：大多數酒店不接待遊客，也不公開價格。我們改訂江南夜店桌位 — 每桌${l}起，印好的酒單價格，NightFlow 英文協助。`,
   },
 };
 

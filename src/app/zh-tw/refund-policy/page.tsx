@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ScrollText, AlertCircle, CheckCircle2, Clock, XCircle } from "lucide-react";
+import { ScrollText, AlertCircle, CheckCircle2, Clock } from "lucide-react";
 import { BUSINESS_INFO } from "@/lib/business-info";
 
+// 외국인 취소·환불 정책(zh-tw, 2026-12-11 전면 개정) — 현재 운영(Model B) 기준.
+// 선결제·예약금이 없어 NightFlow를 통한 환불 대상 자체가 없다. 이전 판(48/24시간 단계 환불·WeChat Pay 등)은 운영과 달라 폐기.
+// 현장 결제는 손님–클럽 간 거래라 클럽 정책·소비자법을 따른다. 클럽 취소 시 대안은 "가능하면 도움"까지만(보장 X).
+
 export const metadata: Metadata = {
-  title: { absolute: "退款與取消政策 — NightFlow 首爾" },
-  description: "NightFlow 外國用戶退款政策。活動前 48 小時取消 100% 退款;24-48 小時 50%;24 小時內或未到場不退款。",
+  title: { absolute: "取消與退款政策 — NightFlow 首爾" },
+  description:
+    "NightFlow 外國客人取消與退款政策。不預付、不收訂金，隨時免費取消。當晚直接向夜店付款。",
   alternates: {
     canonical: "https://nightflow.kr/zh-tw/refund-policy",
     languages: {
@@ -28,111 +33,86 @@ export default function ZhTwRefundPolicyPage() {
           <Link href="/zh-tw" className="text-[14px] text-muted-foreground hover:text-foreground">← 返回</Link>
           <h1 className="text-2xl font-black text-foreground tracking-tight flex items-center gap-2">
             <ScrollText className="w-6 h-6 text-brand-amber" />
-            退款與取消政策
+            取消與退款政策
           </h1>
         </div>
 
-        <div className="bg-card border border-border rounded-3xl p-8 space-y-8 text-foreground/80 text-[15px] leading-relaxed font-medium">
+        <div className="space-y-3">
+          <div className="bg-green-500/10 border border-green-500/30 rounded-2xl p-4 flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-money mt-0.5 flex-shrink-0" />
+            <div>
+              <p className="font-bold text-money">不透過 NightFlow 預付</p>
+              <p className="text-[13px] text-muted-foreground mt-1">NightFlow 不收取預付款或訂金，也不收集您的信用卡資料，因此沒有需要透過 NightFlow 退款的款項。</p>
+            </div>
+          </div>
+          <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-start gap-3">
+            <Clock className="w-5 h-5 text-brand-amber mt-0.5 flex-shrink-0" />
+            <div>
+              <p className="font-bold text-brand-amber">隨時變更或取消，免費</p>
+              <p className="text-[13px] text-muted-foreground mt-1">變更或取消時 NightFlow 不收取任何費用。</p>
+            </div>
+          </div>
+        </div>
 
+        <div className="bg-card border border-border rounded-3xl p-8 space-y-8 text-foreground/80 text-[15px] leading-relaxed font-medium">
           <section className="space-y-3">
             <h2 className="text-lg font-black text-foreground">1. 適用範圍</h2>
-            <p>本政策適用於外國用戶透過 NightFlow 平台進行的所有預付款交易。韓國國內用戶直接與夜店 MD 交易,不適用本退款政策。</p>
-          </section>
-
-          <section className="space-y-4">
-            <h2 className="text-lg font-black text-foreground">2. 退款時間表</h2>
-            <p>外國用戶預訂的退款依據距離<span className="text-foreground font-bold">活動時間</span>剩餘時間計算。</p>
-
-            <div className="space-y-3 mt-4">
-              <div className="bg-green-500/10 border border-green-500/30 rounded-2xl p-4 flex items-start gap-3">
-                <CheckCircle2 className="w-5 h-5 text-money mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="font-bold text-money">活動前 48 小時以上取消</p>
-                  <p className="text-[13px] text-muted-foreground mt-1"><span className="text-foreground font-bold">100% 退款</span>(PG 手續費由 NightFlow 承擔)</p>
-                </div>
-              </div>
-              <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 flex items-start gap-3">
-                <Clock className="w-5 h-5 text-brand-amber mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="font-bold text-brand-amber">活動前 24-48 小時取消</p>
-                  <p className="text-[13px] text-muted-foreground mt-1"><span className="text-foreground font-bold">50% 退款</span></p>
-                </div>
-              </div>
-              <div className="bg-red-500/10 border border-red-500/30 rounded-2xl p-4 flex items-start gap-3">
-                <XCircle className="w-5 h-5 text-red-400 mt-0.5 flex-shrink-0" />
-                <div>
-                  <p className="font-bold text-red-300">活動前 24 小時內或未到場</p>
-                  <p className="text-[13px] text-muted-foreground mt-1"><span className="text-foreground font-bold">不予退款 (0%)</span></p>
-                </div>
-              </div>
-            </div>
+            <p>本政策適用於外國客人透過 NightFlow 英文、日文、中文頁面送出的包廂申請。</p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg font-black text-foreground">3. 退款流程</h2>
-            <ol className="space-y-2 list-decimal pl-5">
-              <li>透過帳戶或客服申請取消</li>
-              <li>系統依據時間自動計算退款比例</li>
-              <li>NightFlow 於 <span className="text-foreground font-bold">3 個工作日內</span>處理已核准的退款(依據韓國《電子商務消費者保護法》第 18 條)</li>
-              <li>退款將退回至原付款方式</li>
-              <li>實際入帳時間因銀行政策可能額外需要 3-5 個工作日</li>
-              <li>WeChat Pay、Alipay+ 退款因國際支付網路政策,可能額外需要 7-14 天,用戶於付款時已知悉</li>
-            </ol>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg font-black text-foreground">4. 夜店方取消</h2>
-            <p>若因夜店方面原因取消預訂,用戶可獲得<span className="text-foreground font-bold">100% 退款</span>。相關 MD 可能依據公司政策承擔違約責任。</p>
-          </section>
-
-          <section className="space-y-3">
-            <h2 className="text-lg font-black text-foreground">5. 付款處理</h2>
-            <p>所有外國用戶付款均透過認證的支付服務商處理。NightFlow 不直接儲存您的卡片資訊,所有資料由符合 PCI DSS 標準的支付處理商安全管理。</p>
-            <ul className="space-y-1 list-disc pl-5 text-[14px] mt-2">
-              <li>信用卡:VISA、MasterCard、JCB、AMEX、UnionPay</li>
-              <li>行動支付:WeChat Pay、Alipay+、PayPal</li>
-              <li>支援幣別:KRW、USD、JPY、TWD、HKD 等</li>
+            <h2 className="text-lg font-black text-foreground">2. 變更與取消</h2>
+            <ul className="space-y-1 list-disc pl-5 text-[14px]">
+              <li>如需變更或取消，請聯絡 NightFlow 或負責人。請儘早告知，讓夜店能釋出包廂。</li>
+              <li>如果您遲到，包廂不一定會一直保留。夜店對臨時變更可能有自己的規定。</li>
             </ul>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg font-black text-foreground">6. 爭議解決</h2>
-            <ol className="space-y-2 list-decimal pl-5">
-              <li>聯絡客服 {BUSINESS_INFO.email}</li>
-              <li>NightFlow 將於 7 個工作日內審核並回覆</li>
-              <li>未解決之爭議將透過韓國消費者院或電子商務爭議調解委員會處理</li>
-            </ol>
+            <h2 className="text-lg font-black text-foreground">3. 在夜店的付款</h2>
+            <p>您在當晚直接向夜店付款。這筆付款是您與夜店之間的交易，相關退款依夜店的政策和韓國消費者相關法律處理。如需向夜店反映問題，我們會協助溝通。</p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-lg font-black text-foreground">7. 政策變更</h2>
-            <p>NightFlow 得於必要時更新本政策。變更內容將於生效前至少 7 天在網站公告。若變更可能對用戶造成不利影響,將提前 30 天公告。</p>
+            <h2 className="text-lg font-black text-foreground">4. 如果夜店取消</h2>
+            <p>我們會儘快通知您，並在可能的情況下協助尋找替代選擇。無法保證一定有替代選擇。</p>
           </section>
 
-          <section className="space-y-3 pt-6 border-t border-border">
-            <h2 className="text-lg font-black text-foreground">公司資訊</h2>
+          <section className="space-y-3">
+            <h2 className="text-lg font-black text-foreground">5. 爭議</h2>
+            <p>請先聯絡 <a href={`mailto:${BUSINESS_INFO.email}`} className="text-brand-amber underline">{BUSINESS_INFO.email}</a>。您也可以向韓國消費者院或電子交易紛爭調解委員會申請調解。</p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-lg font-black text-foreground">6. 政策變更</h2>
+            <p>政策變更將在生效前至少 7 天（對您不利的變更至少 30 天）在本頁公告。</p>
+          </section>
+
+          <section className="space-y-3">
+            <h2 className="text-lg font-black text-foreground">經營者資訊</h2>
             <div className="text-[13px] text-muted-foreground space-y-1">
-              <p>公司:{BUSINESS_INFO.companyName} (MadDawid)</p>
-              <p>法人代表:{BUSINESS_INFO.ceo}</p>
-              <p>營業執照號:{BUSINESS_INFO.businessNumber}</p>
-              <p>電子商務備案號:{BUSINESS_INFO.mailOrderSalesNumber}</p>
-              <p>地址:{BUSINESS_INFO.address}</p>
-              <p>客服電話:{BUSINESS_INFO.tel}</p>
-              <p>信箱:{BUSINESS_INFO.email}</p>
+              <p>公司: {BUSINESS_INFO.companyName} (MadDawid)</p>
+              <p>代表: {BUSINESS_INFO.ceo}</p>
+              <p>營業登記號: {BUSINESS_INFO.businessNumber}</p>
+              <p>通訊銷售業申報號: {BUSINESS_INFO.mailOrderSalesNumber}</p>
+              <p>地址: {BUSINESS_INFO.address}</p>
+              <p>客服電話: {BUSINESS_INFO.tel}</p>
+              <p>信箱: {BUSINESS_INFO.email}</p>
             </div>
           </section>
 
           <section className="space-y-2 pt-4 border-t border-border">
-            <p className="text-[13px] text-muted-foreground">本政策自 2026 年 6 月 30 日起生效。</p>
+            <p className="text-[13px] text-muted-foreground">翻譯僅為方便閱讀，如各版本內容不一致，以英文版為準。</p>
+            <p className="text-[13px] text-muted-foreground">自 2026 年 12 月 11 日起生效。</p>
           </section>
         </div>
 
         <div className="bg-amber-500/5 border border-amber-500/20 rounded-2xl p-4 flex items-start gap-3">
           <AlertCircle className="w-5 h-5 text-brand-amber mt-0.5 flex-shrink-0" />
           <div className="text-[13px] text-foreground/80">
-            <p className="font-bold text-brand-amber mb-1">需要協助?</p>
+            <p className="font-bold text-brand-amber mb-1">需要協助？</p>
             <p>
-              請聯絡我們:{" "}
+              聯絡我們：{" "}
               <a href={`mailto:${BUSINESS_INFO.email}`} className="text-brand-amber underline hover:text-brand-amber">
                 {BUSINESS_INFO.email}
               </a>

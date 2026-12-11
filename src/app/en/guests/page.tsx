@@ -137,7 +137,7 @@ export default function EnGuestsPage() {
             <li>Tap &quot;Copy Message&quot; — pre-written English request</li>
             <li>Paste into the MD&apos;s Instagram DM</li>
             <li>Get confirmation — your name on the list</li>
-            <li>Show up at the club, walk in</li>
+            <li>Give your name at the door (the club decides entry)</li>
           </ol>
         </section>
 

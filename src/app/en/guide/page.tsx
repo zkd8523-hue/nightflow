@@ -12,7 +12,7 @@ export const metadata: Metadata = {
       "Korea Club Booking Guide — Be a VIP at Gangnam, Hongdae, Itaewon Clubs",
   },
   description:
-    "Book Korea's hottest clubs in Seoul without speaking Korean. Best VIP tables in Gangnam, Hongdae, Itaewon, Apgujeong. Fair prices, skip the line and the broker. Korea nightlife guide for travelers.",
+    "Book Korea's hottest clubs in Seoul without speaking Korean. Best VIP tables in Gangnam, Hongdae, Itaewon, Apgujeong. Fair prices, no broker. Korea nightlife guide for travelers.",
   keywords: [
     // Country-level
     "Korea club booking",
@@ -110,7 +110,7 @@ const STEPS = [
   {
     n: "2",
     title: "Choose your drinks",
-    body: "We contact the club directly and lock in the best table for your budget — real price, no broker markup.",
+    body: "We contact the club directly and request the best table for your budget — real price, no broker markup.",
   },
   {
     n: "3",
@@ -176,7 +176,7 @@ export default async function EnglishLanding() {
     "@type": "Article",
     headline: "Seoul Club Booking Guide — Be a VIP at Gangnam, Hongdae, Itaewon Clubs",
     description:
-      "Book Seoul's hottest clubs without speaking Korean. Best VIP tables in Gangnam, Hongdae, Itaewon, Apgujeong. Fair prices, skip the line and the broker.",
+      "Book Seoul's hottest clubs without speaking Korean. Best VIP tables in Gangnam, Hongdae, Itaewon, Apgujeong. Fair prices, no broker.",
     image: ["https://nightflow.kr/og-image-v2.png"],
     datePublished: "2026-01-01T00:00:00+09:00",
     dateModified: new Date().toISOString().split("T")[0] + "T00:00:00+09:00",
@@ -218,7 +218,7 @@ export default async function EnglishLanding() {
         name: "Do I need to speak Korean to book a Seoul club?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "No. NightFlow lets foreign travelers book Seoul clubs entirely in English. You tell us the club you want (or just your budget and vibe), and we contact the club directly to lock in your table — no Korean required, no broker.",
+          text: "No. NightFlow lets foreign travelers book Seoul clubs entirely in English. You tell us the club you want (or just your budget and vibe), and we contact the club directly to request your table — no Korean required, no broker.",
         },
       },
       {
@@ -258,7 +258,7 @@ export default async function EnglishLanding() {
         name: "Can I book a VIP table without Korean MD connections?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes. Traditional Seoul club booking required Korean MD (promoter) contacts. NightFlow handles this for you — we contact the club directly and lock in your table. No connections needed, no language barrier.",
+          text: "Yes. Traditional Seoul club booking required Korean MD (promoter) contacts. NightFlow handles this for you — we contact the club directly and request your table. No connections needed, no language barrier.",
         },
       },
       {
@@ -302,7 +302,7 @@ export default async function EnglishLanding() {
         <p>
           Pick your club — Gangnam, Hongdae, or Itaewon — along with your
           date, party size, and budget. NightFlow contacts the club directly
-          and locks in the best table for your budget, usually within a day.
+          and requests the best table for your budget, usually within a day.
           Pay the club directly when you arrive. Zero booking fee, no broker
           markup, no deposit.
         </p>
@@ -409,7 +409,7 @@ export default async function EnglishLanding() {
             VIP club booking, fair prices
           </h2>
           <p className="text-[14px] text-muted-foreground leading-relaxed">
-            We contact the club directly on your behalf and lock in the best
+            We contact the club directly on your behalf and request the best
             table for your budget. You see the price upfront and pay the
             club directly. No booking fee, no broker cut. Just the best
             table, the
@@ -506,7 +506,7 @@ export default async function EnglishLanding() {
             ))}
           </div>
           <p className="text-center text-[13px] text-muted-foreground leading-relaxed">
-            Or skip all the risk — NightFlow is the verified channel. Real
+            Or cut out most of the risk — NightFlow is the verified channel. Real
             clubs, upfront prices, no touts.
           </p>
         </section>

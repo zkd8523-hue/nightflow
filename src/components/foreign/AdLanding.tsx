@@ -75,9 +75,9 @@ const COPY: Record<SeoLang, Copy> = {
   en: {
     title: "Book a Club Table in Seoul — Prices Up Front, No Deposit | NightFlow",
     description:
-      "Skip the line at Seoul's clubs. A table booked under your name — prices from the club's own drink list, no deposit, no booking fee. Gangnam, Hongdae, Itaewon.",
+      "Request a Seoul club table under your name — prices from the club's own drink list, no deposit, no booking fee. Gangnam, Hongdae, Itaewon.",
     ogTitle: "Seoul club tables, booked under your name",
-    ogSub: "Skip the line · prices up front · no deposit",
+    ogSub: "Table under your name · prices up front · no deposit",
     keywords: [
       "Seoul club table booking", "Gangnam club VIP table", "Seoul VIP table", "Hongdae club table",
       "Itaewon club booking", "Korea club reservation", "Seoul nightclub table price", "book Seoul club",
@@ -88,7 +88,7 @@ const COPY: Record<SeoLang, Copy> = {
     steps: [
       "Tell us your date, group size and area.",
       "We book the table in Korean and message you to confirm the price.",
-      "Give your name at the door — no queue. Bring your original passport and pay the club.",
+      "Give your name at the door — table guests usually don't wait in the general line, though the club makes the final call. Bring your original passport and pay the club.",
     ],
     clubsLead: (n) => `${n} clubs we book, including`,
     cta: "Book your table",
@@ -112,7 +112,7 @@ const COPY: Record<SeoLang, Copy> = {
     asks: [
       {
         q: "Will we get in?",
-        a: "Your name is on the club's table list, so you skip the queue. Three things can still stop you at the door: no original passport (copies are refused), the Gangnam dress code, and arriving after the room fills — often after 23:00 on Fri/Sat.",
+        a: "Your name is on the club's table list, so you usually don't wait in the general queue — but entry is always the club's call. Common reasons guests get stopped at the door: no original passport (copies are refused), the Gangnam dress code, and arriving after the room fills — often after 23:00 on Fri/Sat.",
       },
       {
         q: "Men-only group, or going solo?",
@@ -147,9 +147,9 @@ const COPY: Record<SeoLang, Copy> = {
   ja: {
     title: "ソウルのクラブ テーブル予約 — 料金は事前確認・デポジット不要 | NightFlow",
     description:
-      "行列に並ばない。ソウルのクラブであなたの名前でテーブルを確保。価格はクラブの酒単そのまま、デポジットも予約手数料もなし。江南・弘大・梨泰院。",
+      "ソウルのクラブで、あなたの名前でテーブルをリクエスト。価格はクラブの酒単そのまま、デポジットも予約手数料もなし。江南・弘大・梨泰院。",
     ogTitle: "ソウルのナイトクラブ、テーブルはお名前で予約",
-    ogSub: "行列なし · 料金は事前確認 · デポジット不要",
+    ogSub: "お名前でテーブル · 料金は事前確認 · デポジット不要",
     keywords: [
       "ソウル クラブ 予約", "江南 クラブ VIP", "ソウル VIPテーブル", "弘大 クラブ テーブル",
       "梨泰院 クラブ 予約", "韓国 クラブ 予約", "ソウル クラブ 料金", "韓国 クラブ 顔審査",
@@ -160,7 +160,7 @@ const COPY: Record<SeoLang, Copy> = {
     steps: [
       "日付・人数・エリアを教えてください。",
       "韓国語でテーブルを予約し、料金を確認してご連絡します。",
-      "入口でお名前を伝えるだけ — 並びません。パスポート原本を持参し、お支払いはクラブで。",
+      "入口でお名前を伝えるだけ — テーブル客は通常、一般の列に並びません（入場の最終判断はクラブ）。パスポート原本を持参し、お支払いはクラブで。",
     ],
     clubsLead: (n) => `予約できるクラブ${n}軒（一部）`,
     cta: "テーブルを予約する",
@@ -184,7 +184,7 @@ const COPY: Record<SeoLang, Copy> = {
     asks: [
       {
         q: "入れますか？",
-        a: "テーブルはお名前で予約されているので、行列に並ばずに入れます。ただし入口で止められることがあるのは3つ — パスポート原本がない（コピーは不可）、江南の服装規定、満席後の到着（金・土は23時以降が多い）。",
+        a: "テーブルはお名前で予約されているので、通常は一般の行列に並ばずに案内されます。ただし入場の最終判断はクラブです。入口で止められる主な理由 — パスポート原本がない（コピーは不可）、江南の服装規定、満席後の到着（金・土は23時以降が多い）。",
       },
       {
         q: "男性だけ・一人でも大丈夫？",
@@ -219,9 +219,9 @@ const COPY: Record<SeoLang, Copy> = {
   zh: {
     title: "首尔夜店卡座预订 — 价格提前确认、免订金 | NightFlow",
     description:
-      "不用排队。用你的名字预订首尔夜店卡座，价格直接来自夜店酒单，免订金、免预订手续费。江南、弘大、梨泰院。",
+      "用你的名字申请首尔夜店卡座，价格直接来自夜店酒单，免订金、免预订手续费。江南、弘大、梨泰院。",
     ogTitle: "首尔夜店卡座，用你的名字先订好",
-    ogSub: "免排队 · 价格先确认 · 免订金",
+    ogSub: "用你的名字订卡座 · 价格先确认 · 免订金",
     keywords: [
       "首尔夜店预订", "江南夜店卡座", "首尔卡座", "弘大夜店",
       "梨泰院夜店", "韩国夜店预订", "首尔夜店价格", "韩国夜店外国人能进吗",
@@ -232,7 +232,7 @@ const COPY: Record<SeoLang, Copy> = {
     steps: [
       "告诉我们日期、人数和区域。",
       "我们用韩语订好卡座，并发消息跟你确认价格。",
-      "到门口报名字就能进，不用排队。带护照原件，在夜店付款。",
+      "到门口报名字，订卡座的客人通常不用排一般的队（是否入场由夜店决定）。带护照原件，在夜店付款。",
     ],
     clubsLead: (n) => `我们能订的 ${n} 家夜店（部分）`,
     cta: "预订卡座",
@@ -256,7 +256,7 @@ const COPY: Record<SeoLang, Copy> = {
     asks: [
       {
         q: "我们能进去吗？",
-        a: "卡座是用你的名字订的，不用排队。但门口仍可能被拦的三种情况：没带护照原件（复印件不行）、江南的着装要求、满座后才到（周五六常见于23点后）。",
+        a: "卡座是用你的名字订的，通常不用排一般的队，但是否入场最终由夜店决定。门口常见被拦的情况：没带护照原件（复印件不行）、江南的着装要求、满座后才到（周五六常见于23点后）。",
       },
       {
         q: "全是男生或一个人也行吗？",
@@ -291,9 +291,9 @@ const COPY: Record<SeoLang, Copy> = {
   "zh-tw": {
     title: "首爾夜店包廂訂位 — 價格先講好、免訂金 | NightFlow",
     description:
-      "不用排隊。用你的名字訂首爾夜店包廂，價格直接來自夜店酒單，免訂金、免訂位手續費。江南、弘大、梨泰院。",
+      "用你的名字申請首爾夜店包廂，價格直接來自夜店酒單，免訂金、免訂位手續費。江南、弘大、梨泰院。",
     ogTitle: "首爾夜店包廂，用你的名字先訂好",
-    ogSub: "免排隊 · 價格先講好 · 免訂金",
+    ogSub: "用你的名字訂包廂 · 價格先講好 · 免訂金",
     keywords: [
       "首爾夜店訂位", "江南夜店包廂", "首爾包廂", "弘大夜店",
       "梨泰院夜店", "韓國夜店訂位", "首爾夜店價格", "韓國夜店被卡",
@@ -304,7 +304,7 @@ const COPY: Record<SeoLang, Copy> = {
     steps: [
       "告訴我們日期、人數和區域。",
       "我們用韓文訂好包廂，並傳訊息跟你確認價格。",
-      "到門口報名字就能進，不用排隊。帶護照正本，在夜店付款。",
+      "到門口報名字，訂包廂的客人通常不用排一般的隊（能否入場由夜店決定）。帶護照正本，在夜店付款。",
     ],
     clubsLead: (n) => `我們能訂的 ${n} 家夜店（部分）`,
     cta: "訂包廂",
@@ -328,7 +328,7 @@ const COPY: Record<SeoLang, Copy> = {
     asks: [
       {
         q: "我們進得去嗎？",
-        a: "包廂是用你的名字訂的，不用排隊。但門口還是可能被擋的三種情況：沒帶護照正本（影本不行）、江南的服裝規定、滿了之後才到（週五六常見於23點後）。",
+        a: "包廂是用你的名字訂的，通常不用排一般的隊，但能否入場最終由夜店決定。門口常見被擋的情況：沒帶護照正本（影本不行）、江南的服裝規定、滿了之後才到（週五六常見於23點後）。",
       },
       {
         q: "全是男生或一個人也可以嗎？",

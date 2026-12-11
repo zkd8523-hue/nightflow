@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CrawlerLangLinks } from "@/components/layout/CrawlerLangLinks";
+import { ForeignContactChrome } from "@/components/foreign/ContactLauncher";
 
 // /zh-tw 하위 전체에 번체 중국어 (대만·홍콩) SEO 기본값.
 // 대만·홍콩 유저 대상. 넷플릭스·Trip.com·KKday 스타일 대만식 번체.
@@ -40,6 +41,7 @@ export default function ZhTwLayout({
   return (
     <div lang="zh-TW" className="overscroll-none">
       <CrawlerLangLinks />
+      <ForeignContactChrome lang="zh-tw" />
       {children}
     </div>
   );
