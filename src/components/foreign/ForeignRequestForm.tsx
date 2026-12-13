@@ -1440,9 +1440,10 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
     </p>
   ) : null;
 
-  // 추천 목록 미리 선택 — 목록이 바뀌면(지역·장르) 1순위로 다시 맞춘다.
+  // 미리 선택 없음(2026-12-14 사장님 "Day&night 미리 체크는 잘못") — 손님이 카드를 눌러야 하단 버튼이 뜬다.
+  // 목록이 바뀌어(지역·장르) 고른 클럽이 빠지면 선택을 비운다.
   useEffect(() => {
-    if (!shortlist.some((c) => c.id === stagedClubId)) setStagedClubId(shortlist[0]?.id ?? null);
+    if (stagedClubId && !shortlist.some((c) => c.id === stagedClubId)) setStagedClubId(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shortlistKey]);
   const stagedClub = stagedClubId ? shortlist.find((c) => c.id === stagedClubId) ?? null : null;
@@ -2097,6 +2098,16 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
   // 집계하므로 이름을 바꾸지 않는다. view = Step 1 노출, qualified = Continue, planning = 리마인더 저장.
   useEffect(() => {
     trackEvent("foreign_trip_gate_view", { lang: preferredLang });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // 날짜만 들고 온 손님(시즌 페이지 날짜 버튼 등)은 1단계를 건너뛰고 그날 여는 클럽 추천 목록으로(2026-12-14 사장님).
+  // 11/15~12/13 날짜만 들고 온 107명 중 99명이 1단계(인원·지역·음악·클럽)에서 아무것도 안 누르고 나갔다.
+  // 인원·지역은 기본값 그대로 — 바꾸려면 Back으로 1단계에 간다. 클럽까지 들고 온 경우는 기존 흐름 그대로.
+  useEffect(() => {
+    if (!presetDate || presetClubId || eventDate !== presetDate) return;
+    trackEvent("foreign_trip_gate_qualified", { lang: preferredLang, auto: true });
+    saveFormDraft(TRIP_GATE_KEY, true);
+    setFormStep(2);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
