@@ -90,12 +90,15 @@ export function ClubsClient({
   areaName,
   /** 숙소 스트립용 지역 슬러그(URL 파라미터). 지역 페이지에서만 넘어온다 */
   areaSlug,
+  /** 「How it works?」 바로 아래, 정렬 버튼 위에 넣을 블록(강남 카드 3장 — 2026-12-14 사용자 지정 위치) */
+  afterHowItWorks,
 }: {
   clubs: Club[];
   lang?: Lang;
   areaProfile?: React.ReactNode;
   areaName?: string;
   areaSlug?: string;
+  afterHowItWorks?: React.ReactNode;
 }) {
   // 클럽 상세 시트 — 어느 지역 캐러셀에서 열었는지(detailList)를 같이 기억해서
   // 상세 안에서 ←/→ 로 같은 캐러셀의 옆 클럽으로 바로 넘어갈 수 있게 함.
@@ -427,8 +430,12 @@ export function ClubsClient({
             </div>
           </details>
 
-          {/* 정렬 버튼 (추천순 default = MD 있는 클럽 우선 / 리뷰 많은순 / 평점순) */}
-          {totalCount > 0 && (
+          {afterHowItWorks}
+
+          {/* 정렬 버튼 (추천순 default = MD 있는 클럽 우선 / 리뷰 많은순 / 평점순)
+              외국어는 정렬·필터를 다 뺀다(2026-12-14 사용자) — 90일 방문자 1,048명 중 정렬 누른 사람 27명.
+              기본값 recommend가 이미 예약 가능 클럽만 보여주므로 외국어 목록 = 예약 가능 클럽만. */}
+          {lang === "ko" && totalCount > 0 && (
             <div className="flex items-center gap-2 pt-1">
               {(["recommend", "reviews", "rating"] as const).map((k) => (
                 <button
@@ -453,7 +460,7 @@ export function ClubsClient({
           )}
 
           {/* 세부 필터(타입·장르) — 항상 노출, 단일선택 */}
-          {totalCount > 0 && (venueTypeGroup || genreGroup) && (
+          {lang === "ko" && totalCount > 0 && (venueTypeGroup || genreGroup) && (
             <div className="space-y-1.5 pt-1">
               {venueTypeGroup && (
                 <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">

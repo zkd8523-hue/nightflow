@@ -43,8 +43,8 @@ export function BackButton({
   const t = makeT(lang);
   const [confirmOpen, setConfirmOpen] = useState(false);
 
+  // 실제로 페이지를 떠난다(단계 되돌리기는 onClick에서 먼저 처리).
   const leave = () => {
-    if (onBeforeLeave?.()) return;
     // history.length는 탭 안에서 쌓인 엔트리 수 — 1이면 이 탭의 첫 페이지라
     // 뒤로 갈 곳이 없다(직접 링크로 들어온 경우).
     if (window.history.length > 1) router.back();
@@ -57,6 +57,9 @@ export function BackButton({
         type="button"
         aria-label={label}
         onClick={() => {
+          // 폼이 한 단계 되돌릴 수 있으면 그게 먼저다 — 전엔 초안이 있으면 확인창부터 떠서
+          // 3단계(연락처)의 Back이 「나가기」로만 동작했다(2026-12-14 사용자 지적).
+          if (onBeforeLeave?.()) return;
           if (guardDraftKey && loadFormDraft(guardDraftKey)) {
             setConfirmOpen(true);
             return;

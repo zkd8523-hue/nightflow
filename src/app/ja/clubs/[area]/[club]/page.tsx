@@ -26,6 +26,7 @@ import { isRatingShown } from "@/lib/clubs/ratingDisplay";
 import { DmSpotlight } from "@/components/foreign/DmSpotlight";
 import { DM_SEOUL_ID } from "@/lib/clubs/gangnamPicks";
 import { ClubStickyBar } from "@/components/foreign/StickyReveal";
+import { IgSlowNote, InstagramQuickAsk } from "@/components/foreign/ClubChatButtons";
 import { clubAbout, CLUB_ABOUT_TITLE, CLUB_ABOUT_CHECKED } from "@/lib/clubs/clubAbout";
 
 // 일본어판 클럽 개별 페이지 — /en/clubs/[area]/[club] 과 완전히 동일한 구조를 복제.
@@ -282,6 +283,7 @@ export default async function JaClubDetailPage({
     rating: s.google_rating,
     reviewCount: s.google_review_count,
     from: tableFrom(s.area, pricing.get(s.id), s.id),
+    thumb: s.thumbnail_url,
   }));
 
   const faqs = [
@@ -355,12 +357,14 @@ export default async function JaClubDetailPage({
             target="_blank"
             rel="noopener noreferrer"
             data-nf-track="outbound_instagram"
-            className="text-brand-amber hover:underline inline-flex items-center gap-1"
+            className="text-foreground hover:underline inline-flex items-center gap-1"
           >
             @{handle}
             <ExternalLink className="w-3 h-3 shrink-0" />
           </a>
+          <IgSlowNote lang="ja" />
         </dd>
+        <InstagramQuickAsk lang="ja" clubName={name} />
       </div>
     </div>
   );
@@ -427,6 +431,21 @@ export default async function JaClubDetailPage({
           </div>
         )}
 
+        {/* 이 클럽은 어떤 곳 — 사진 바로 아래, 예약 카드 위(사용자 12-14: 어떤 곳인지 먼저). clubAbout.ts */}
+        {(() => {
+          const about = clubAbout(club.id, "ja");
+          if (!about) return null;
+          return (
+            <section className="space-y-2">
+              <h2 className="text-[18px] font-black">{CLUB_ABOUT_TITLE["ja"](name)}</h2>
+              {about.map((p, i) => (
+                <p key={i} className="text-[14px] text-foreground/85 leading-relaxed break-keep">{p}</p>
+              ))}
+              <p className="text-[11px] text-muted-foreground">{CLUB_ABOUT_CHECKED["ja"]}</p>
+            </section>
+          );
+        })()}
+
         {/* 예약 가능: 예약 카드를 첫 화면 안(사진 바로 아래)으로 — 2026-10-25 리디자인 1단계 */}
         {bookable && (
           <ClubBookingSection
@@ -447,21 +466,6 @@ export default async function JaClubDetailPage({
             rates={fxRates}
           />
         )}
-
-        {/* 이 클럽은 어떤 곳 — 클럽마다 다른 사실 한 단락(clubAbout.ts, 2026-12-14) */}
-        {(() => {
-          const about = clubAbout(club.id, "ja");
-          if (!about) return null;
-          return (
-            <section className="space-y-2">
-              <h2 className="text-[18px] font-black">{CLUB_ABOUT_TITLE["ja"](name)}</h2>
-              {about.map((p, i) => (
-                <p key={i} className="text-[14px] text-foreground/85 leading-relaxed break-keep">{p}</p>
-              ))}
-              <p className="text-[11px] text-muted-foreground">{CLUB_ABOUT_CHECKED["ja"]}</p>
-            </section>
-          );
-        })()}
 
         <section>
           <h2 className="text-[18px] font-black mb-1">{name} — 営業時間・入場料・住所</h2>

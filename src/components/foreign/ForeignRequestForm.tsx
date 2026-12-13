@@ -695,7 +695,14 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
   useImperativeHandle(ref, () => ({
     stepBack: () => {
       if (formStep === 5) { setFormStep(1); return true; }
-      if (formStep === 3) { setFormStep(6); return true; } // 3(연락처) → 2½(날짜) — 술은 그대로 두고 날짜만 다시 볼 수 있게
+      // 3(연락처)의 상단 Back = 예산(또는 주류) 다시 고르기(2026-12-14 사용자). 폼 안 「Edit budget」 버튼은 없앴다 —
+      // 전엔 Back이 날짜 단계로 보내 손님에게 「취소」처럼 보였다.
+      if (formStep === 3) {
+        if (picked?.snapshot.md_recommend) openBudget(selectedClubId);
+        else if (hasMenu) setMenuOpen(true);
+        else setFormStep(1);
+        return true;
+      }
       // 6(날짜)에서 카트(picked)가 있으면 클럽을 지우지 않는다 — 지우면 담은 술이 통째로 사라진다.
       // false를 돌려 BackButton의 초안 가드(guardDraftKey)가 "나가시겠어요?"를 묻게 한다.
       if (formStep === 6 && !presetClubId && !picked) { setSelectedClubIds([]); setClubPick(false); setFormStep(clubMode === "recommend" ? 2 : 1); return true; }
@@ -3144,28 +3151,11 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
         </button>
       )}
 
-      {/* 뒤로 — 메뉴 있는 클럽이면 "주류 수정"으로 메뉴 시트를 바로 다시 연다.
-          1장으로 통째로 보내면 날짜·인원까지 다시 지나야 해서 한 번 더 돈다.
-          메뉴 없는 클럽만 1장(날짜·인원·예산)으로 보낸다 — 고칠 게 그것뿐이다.
-          같은 동작을 페이지 상단 "返回"에서도 쓸 수 있다 — stepBack()(위쪽
-          useImperativeHandle)이 formStep===3일 때 이 버튼과 똑같이 처리한다. 이
-          버튼은 폼 안에서 스크롤 없이 바로 누를 수 있게 남겨둔 지름길이다. */}
-      <button
-        type="button"
-        onClick={() => (picked?.snapshot.md_recommend ? openBudget(selectedClubId) : hasMenu ? setMenuOpen(true) : setFormStep(1))}
-        className="flex items-center gap-1 text-[13px] font-bold text-muted-foreground hover:text-foreground"
-      >
-        <ChevronRight className="w-4 h-4 rotate-180" />
-        {picked?.snapshot.md_recommend
-          ? t("예산 수정", "Edit budget", "予算を編集", "修改预算", "修改預算")
-          : hasMenu
-          ? t("주류 수정", "Edit drinks", "ドリンクを編集", "编辑酒水")
-          : t("클럽·날짜 수정", "Edit details", "詳細を編集", "编辑详情")}
-      </button>
+      {/* 폼 안 「Edit budget / Edit drinks / Edit details」 버튼은 뺐다 — 상단 Back이 같은 일을 한다(2026-12-14 사용자). */}
 
       {/* 연락처 — 이메일 하나만 필수(2026-12-14). 이름은 확정 답장 때 받는다, 언어는 페이지 언어 그대로. */}
       <section>
-        {label(<Mail className="w-4 h-4 text-money" />, t("이메일", "Email", "メールアドレス", "邮箱", "信箱"))}
+        {label(<Mail className="w-4 h-4 text-money" />, `${t("이메일", "Email", "メールアドレス", "邮箱", "信箱")} *`)}
         <input
           type="email"
           inputMode="email"
@@ -3176,50 +3166,17 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
           placeholder="you@example.com"
           className="w-full h-12 px-4 rounded-xl bg-card border border-border text-foreground text-[15px] focus:border-amber-500 outline-none"
         />
-        <p className="text-[12px] text-muted-foreground mt-1.5">
-          {t("확정된 테이블과 가격을 여기로 보내드려요", "We send the confirmed table and price here", "確定したテーブルと料金をこちらにお送りします", "确认的卡座和价格会发到这里", "確認的包廂和價格會寄到這裡")}
-        </p>
 
-        {/* 메신저는 선택 — 더 빠른 답을 원하는 사람만. */}
-        <p className="text-[12px] font-bold text-foreground mt-4 mb-1.5">
-          {t("더 빠른 답을 원하면 (선택)", "Faster reply? (optional)", "より早い返信をご希望なら（任意）", "想更快回复？（可选）", "想更快回覆？（可選）")}
-        </p>
-        <div className="flex flex-wrap gap-2 mb-2">
-          {CONTACT_TYPES.filter((ct) => ct !== "email").map((ct) => (
-            <button
-              key={ct}
-              type="button"
-              onClick={() => setContactType((cur) => (cur === ct ? null : ct))}
-              aria-pressed={contactType === ct}
-              className={`px-3.5 py-1.5 rounded-full text-[12px] font-bold transition-all border ${contactType === ct ? "bg-inverse text-inverse-foreground border-transparent" : "bg-card text-muted-foreground border-border hover:text-foreground"}`}
-            >
-              {CONTACT_LABEL[ct]}
-            </button>
-          ))}
-        </div>
-        {contactType && contactType !== "email" && (
-          <>
-            <input
-              value={contactValue}
-              onChange={(e) => setContactValue(e.target.value)}
-              onFocus={focusOnce("contact")}
-              placeholder={contactPlaceholder[contactType]}
-              className="w-full h-12 px-4 rounded-xl bg-card border border-border text-foreground text-[15px] focus:border-amber-500 outline-none"
-            />
-            {contactHint[contactType] && (
-              <p className="text-[12px] text-muted-foreground mt-1.5">{contactHint[contactType]}</p>
-            )}
-            {/* 체크박스는 뺐다(2026-12-14) — 안내만 남긴다. 이메일이 있으니 못 찾아도 연락은 된다. */}
-            {contactWarning[contactType] && (
-              <p className="text-[12px] text-amber-500/90 mt-1.5">{contactWarning[contactType]}</p>
-            )}
-          </>
-        )}
+        {/* 메신저 선택(「Faster reply? (optional)」 WhatsApp·Instagram·LINE)은 뺐다(2026-12-14 사용자) — 이메일만 받는다.
+            빨리 대화하고 싶은 손님은 아래 「Rather just chat?」 버튼으로 바로 연다. */}
       </section>
 
       {/* 메모 */}
       <section>
-        {label(<span className="w-4 h-4" />, t("추가 요청 (선택)", "Anything else? (optional)", "その他（任意）", "备注（可选）"))}
+        {/* 작은 굵은 라벨 — 들여쓰기 없이(2026-12-14 사용자 지적) */}
+        <p className="text-[12px] font-bold text-foreground mb-1.5">
+          {t("추가 요청 (선택)", "Anything else? (optional)", "その他（任意）", "备注（可选）", "備註（可選）")}
+        </p>
         <textarea
           value={notes}
           onChange={(e) => setNotes(e.target.value)}

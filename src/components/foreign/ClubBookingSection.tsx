@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import type { ClubPriceSummary } from "@/lib/clubs/tablePricing";
@@ -31,6 +32,8 @@ export type AltClub = {
   rating: number | null;
   reviewCount: number | null;
   from: number | null;
+  /** 작은 사진(clubs.thumbnail_url) — 다른 클럽 카드용(사용자 12-14) */
+  thumb?: string | null;
 };
 
 type Props = {
@@ -202,8 +205,13 @@ function AltCards({ alts, lang, rates, hidePrice = false, noBook = false }: { al
       {alts.map((a) => (
         <li key={a.id} className="rounded-xl bg-muted/40 border border-border p-3 flex flex-col gap-1.5">
           <div className="flex items-start justify-between gap-2">
-            <Link href={a.href} data-nf-track="alt_club_details" className="text-[14px] font-black text-foreground hover:text-brand-amber leading-tight">
-              {a.name}
+            <Link href={a.href} data-nf-track="alt_club_details" className="flex items-center gap-2.5 min-w-0 text-[14px] font-black text-foreground hover:text-brand-amber leading-tight">
+              {a.thumb ? (
+                <span className="relative shrink-0 w-10 h-10 rounded-lg overflow-hidden bg-muted">
+                  <Image src={a.thumb} alt="" fill sizes="40px" className="object-cover" />
+                </span>
+              ) : null}
+              <span className="truncate">{a.name}</span>
             </Link>
             {a.rating != null && a.rating >= MIN_SHOWN_RATING && (
               <span className="shrink-0 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
@@ -244,7 +252,7 @@ export function ClubBookingSection({
   const lowestBaseForFrom = pricing?.lowestSet ?? pricing?.lowestItem ?? null;
   const from = bookable ? (lowestBaseForFrom != null ? Math.max(floor, lowestBaseForFrom) : null) : null;
   const alts = alternatives.filter((a) => a.from != null).slice(0, 4);
-  const compareHref = `/${lang}/clubs/${areaSlug}#table-prices`;
+  // 「Compare all … table prices」 링크는 뺐다(2026-12-14 사용자) — 90일 30명 눌러 예약 요청 0건.
   const sameAltFrom = alts.length > 1 && alts.every((a) => a.from === alts[0].from);
 
   if (bookable && from != null) {
@@ -360,9 +368,6 @@ export function ClubBookingSection({
               {sameAltFrom && <span className="ml-1.5 text-[12px] font-bold text-brand-amber">· {t.allFrom(localFirst(alts[0].from!, lang, rates) ?? formatWon(alts[0].from!))}</span>}
             </h3>
             <AltCards alts={alts} lang={lang} rates={rates} hidePrice={sameAltFrom} noBook />
-            <Link href={compareHref} data-nf-track="see_area_prices" className="inline-block mt-2 text-[12px] text-brand-amber underline underline-offset-2">
-              {t.seeAll(areaLabel)} →
-            </Link>
           </div>
         )}
       </section>
@@ -375,9 +380,6 @@ export function ClubBookingSection({
       {alts.length > 0 && <h2 className="text-[18px] font-black">{t.notH2(name, areaLabel)}</h2>}
       <p className="text-[13px] text-muted-foreground leading-relaxed break-keep">{t.notP(name, areaLabel, alts.length)}</p>
       {alts.length > 0 && <AltCards alts={alts} lang={lang} rates={rates} />}
-      <Link href={compareHref} data-nf-track="see_area_prices" className="inline-block text-[13px] text-brand-amber underline underline-offset-2">
-        {t.seeAll(areaLabel)} →
-      </Link>
     </section>
   );
 }

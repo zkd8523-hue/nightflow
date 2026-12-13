@@ -79,10 +79,11 @@ export function AreaTablePrices({
           const cheapest = r.pricing?.lowestSet ?? r.pricing?.lowestItem ?? null;
           const cheapestLabel = r.pricing?.lowestSet != null ? t.set : t.item;
           const fx = local(r.from, lang, rates);
+          // 줄 전체 = 클럽 상세 링크(이름 링크의 ::after를 줄 크기로 늘림). 노란 예약 버튼만 z-10으로 위에 — 사용자 지적 12-14
           return (
-            <li key={r.id} className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 items-center px-3 py-2.5">
+            <li key={r.id} className="relative grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 items-center px-3 py-2.5 hover:bg-muted/40 transition-colors">
               <div className="min-w-0">
-                <Link href={r.href} data-nf-track="area_price_details" className="text-[14px] font-black text-foreground hover:text-brand-amber">{r.name}</Link>
+                <Link href={r.href} data-nf-track="area_price_details" className="text-[14px] font-black text-foreground hover:text-brand-amber after:absolute after:inset-0 after:content-['']">{r.name}</Link>
                 {isRatingShown(r.rating) && (
                   <span className="ml-1.5 text-[11px] text-muted-foreground whitespace-nowrap">
                     ★ {r.rating.toFixed(1)}{r.reviewCount ? ` · ${r.reviewCount.toLocaleString()} ${t.reviews}` : ""}
@@ -99,7 +100,7 @@ export function AreaTablePrices({
                   {fx && <p className="hidden sm:block text-[10px] text-muted-foreground tabular-nums">≈ {fx}</p>}
                 </div>
                 <Link rel="nofollow" href={r.bookHref} data-nf-track="area_price_book"
-                  className="inline-block px-3 py-2 rounded-lg bg-amber-500 text-black text-[12px] font-black hover:bg-amber-400 whitespace-nowrap">
+                  className="relative z-10 inline-block px-3 py-2 rounded-lg bg-amber-500 text-black text-[12px] font-black hover:bg-amber-400 whitespace-nowrap">
                   {t.book}
                 </Link>
               </div>
