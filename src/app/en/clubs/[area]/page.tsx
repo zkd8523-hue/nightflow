@@ -45,7 +45,7 @@ const AREA_CONFIG: Record<
     intro:
       "Gangnam is Seoul's upscale nightlife district, home to large EDM clubs, hip-hop venues, and Korea's top VIP lounges in Apgujeong and Cheongdam. NightFlow lets you book Gangnam club tables without speaking Korean — real prices, no broker.",
     vibe:
-      "Gangnam clubs are known for high-energy EDM, polished crowds, and luxury bottle service. Main tables typically start at ₩750,000+, VIP tables ₩1,500,000+. Apgujeong and Cheongdam host Seoul's most exclusive lounges with champagne service.",
+      "Gangnam clubs are known for high-energy EDM, polished crowds, and luxury bottle service. Through NightFlow, tables start at ₩1,400,000 per table at most clubs (DM SEOUL from ₩550,000). Apgujeong and Cheongdam host Seoul's most exclusive lounges with champagne service.",
     topClubsNote:
       "Top Gangnam clubs include Club ACE (Sinsa, formerly Race), Massive, Club Pop, Mirabaud, Core Lounge (Apgujeong, EDM), Club Arzu (Cheongdam, high-end), and DM Seoul (Apgujeong, hip-hop lounge).",
     keywords: [
@@ -151,7 +151,7 @@ const AREA_CONFIG: Record<
     intro:
       "Apgujeong and Cheongdam host Seoul's most exclusive VIP lounges. Champagne culture, premium bottle service, fashion-forward crowds. NightFlow makes Apgujeong lounge booking accessible to foreign travelers — book the same lounges Koreans book at the same prices.",
     vibe:
-      "Apgujeong lounges are high-end, intimate, and curated. Tables start at ₩2,000,000+. Crowd is upscale 20s–30s, often industry/fashion. Music spans EDM, hip-hop lounge, and house depending on the venue. Dress code is strict smart-casual minimum.",
+      "Apgujeong lounges are high-end, intimate, and curated. Tables start at ₩1,400,000 per table (DM SEOUL from ₩550,000). Crowd is upscale 20s–30s, often industry/fashion. Music spans EDM, hip-hop lounge, and house depending on the venue. Dress code is strict smart-casual minimum.",
     topClubsNote:
       "Top Apgujeong & Cheongdam lounges include Core Lounge (Apgujeong, EDM, opened 2026), Club Arzu (Cheongdam, high-end hip-hop), DM Seoul (Apgujeong, hip-hop lounge), and Lion (Cheongdam, ultra high-end celebrity venue).",
     keywords: [

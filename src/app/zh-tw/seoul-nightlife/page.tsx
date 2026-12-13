@@ -47,10 +47,10 @@ export default function ZhTwSeoulNightlifePage() {
           <p className="text-[13px] text-muted-foreground leading-relaxed">首爾夜生活不是單一的 — 是四個地區四種不同氛圍、人群和價格的夜生活。</p>
           <div className="space-y-3">
             {[
-              { name: "江南", vibe: "高端 EDM、時尚人群、VIP 包廂文化、₩750K+ 包廂", link: "/zh-tw/clubs/gangnam" },
-              { name: "弘大", vibe: "嘻哈 & K-POP、外國人友善、可 walk-in、入場費 ₩10–30K", link: "/zh-tw/clubs/hongdae" },
+              { name: "江南", vibe: "高端 EDM、時尚人群、VIP 包廂文化、包廂 ₩1,400,000 起（DM SEOUL ₩550,000 起）", link: "/zh-tw/clubs/gangnam" },
+              { name: "弘大", vibe: "嘻哈 & K-POP、外國人友善、可 walk-in、入場費 ₩10–30K、包廂 ₩500,000 起", link: "/zh-tw/clubs/hongdae" },
               { name: "梨泰院", vibe: "國際化、英語友善、House 和電子音樂", link: "/zh-tw/clubs/itaewon" },
-              { name: "狎鷗亭 & 清潭", vibe: "高端 VIP 包廂、香檳服務、₩2M+ 包廂", link: "/zh-tw/clubs/apgujeong" },
+              { name: "狎鷗亭 & 清潭", vibe: "高端 VIP 包廂、香檳服務、包廂 ₩1,400,000 起", link: "/zh-tw/clubs/apgujeong" },
             ].map((d) => (
               <Link key={d.name} href={d.link} className="block p-5 rounded-2xl bg-card border border-border hover:border-border transition-colors">
                 <p className="font-bold text-[15px] text-foreground mb-1">{d.name}</p>
@@ -63,9 +63,9 @@ export default function ZhTwSeoulNightlifePage() {
           <h2 className="text-[20px] font-black">首爾夜晚花費</h2>
           <ul className="space-y-2 text-[13px] text-foreground/80">
             <li>• Walk-in 普通: 每人 ₩30,000–80,000</li>
-            <li>• 弘大 VIP 包廂 (6 人): 每人 ₩50,000–100,000</li>
-            <li>• 江南主 VIP (4–6 人): 每人 ₩150,000–300,000</li>
-            <li>• 狎鷗亭高端包廂: 每人 ₩400,000+</li>
+            <li>• 弘大・梨泰院包廂: 每桌 ₩500,000 起（4–6 人均攤每人約 ₩85,000–125,000）</li>
+            <li>• 江南包廂: 每桌 ₩1,400,000 起（6–10 人均攤每人約 ₩140,000–230,000）</li>
+            <li>• DM SEOUL（狎鷗亭）: 每桌 ₩550,000 起（週五、週六）</li>
           </ul>
           <Link href="/zh-tw/vip-tables" className="text-[12px] text-blue-400 hover:underline">完整 VIP 包廂價格 →</Link>
         </section>

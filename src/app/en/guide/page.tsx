@@ -226,7 +226,7 @@ export default async function EnglishLanding() {
         name: "How much does a Seoul club night cost for foreigners?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Casual entry is ₩20,000–30,000 per person. Main VIP tables in Gangnam start at ₩750,000 (₩150–300K per person split among 4–6). Apgujeong premium lounges start at ₩2,000,000. Through NightFlow you pay the same prices Koreans pay — no tourist tax.",
+          text: "Casual entry is ₩20,000–30,000 per person. Gangnam tables start at ₩1,400,000 at most clubs (about ₩140–230K each split among 6–10; DM SEOUL from ₩550,000). Hongdae and Itaewon tables start at ₩500,000. Through NightFlow you pay the same prices Koreans pay — no tourist tax.",
         },
       },
       {

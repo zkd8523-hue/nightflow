@@ -356,8 +356,8 @@ export default async function EnHomePage() {
           Gangnam is Seoul&apos;s upscale club district, home to large EDM
           nightclubs and luxury lounges. Top Gangnam clubs include Club ACE
           (Sinsa, ex-Race), Massive, Club Pop, and Mirabaud. Gangnam club
-          booking is essential for VIP tables since main tables start at
-          ₩750,000+. Bottle service, prime EDM dance floor seats, and private
+          booking is essential for VIP tables since tables start at
+          ₩1,400,000 (DM SEOUL ₩550,000). Bottle service, prime EDM dance floor seats, and private
           VIP lounges — all bookable through NightFlow without speaking Korean.
         </p>
 
@@ -388,7 +388,7 @@ export default async function EnHomePage() {
           Apgujeong and Cheongdam host Seoul&apos;s high-end VIP lounges with
           champagne service and premium bottle packages. Top venues include
           Core Lounge (EDM, opened 2026), Club Arzu (high-end), and DM Seoul
-          (hip-hop lounge). Lounge tables start at ₩2,000,000+. NightFlow
+          (hip-hop lounge). Tables start at ₩1,400,000 (DM SEOUL ₩550,000). NightFlow
           makes VIP lounge booking accessible to foreign travelers without
           requiring a Korean host or local connections.
         </p>

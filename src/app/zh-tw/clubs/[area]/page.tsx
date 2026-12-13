@@ -40,7 +40,7 @@ const AREA_CONFIG: Record<
     intro:
       "江南是首爾的高端夜生活區,雲集大型 EDM 夜店、嘻哈場所以及狎鷗亭、清潭的韓國頂級 VIP 包廂。NightFlow 讓您無需韓語即可預訂江南夜店包廂 — 真實價格,無中介。",
     vibe:
-      "江南夜店以高能 EDM、時尚人群和奢華瓶裝服務著稱。主桌通常從 ₩750,000 起,VIP 包廂 ₩1,500,000 起。狎鷗亭和清潭雲集首爾最獨家的包廂,提供香檳服務。江南挑客較嚴,建議事先預訂。",
+      "江南夜店以高能 EDM、時尚人群和奢華瓶裝服務著稱。透過 NightFlow 預訂,多數夜店每桌 ₩1,400,000 起(DM SEOUL ₩550,000 起)。狎鷗亭和清潭雲集首爾最獨家的包廂,提供香檳服務。江南挑客較嚴,建議事先預訂。",
     topClubsNote:
       "江南頂級夜店包括 Club ACE (新沙,原 Race)、Massive、Club Pop、Mirabaud、Core Lounge (狎鷗亭 EDM)、Club Arzu (清潭高端) 和 DM Seoul (狎鷗亭嘻哈包廂)。",
     keywords: [
@@ -145,7 +145,7 @@ const AREA_CONFIG: Record<
     intro:
       "狎鷗亭和清潭雲集首爾最獨家的 VIP 包廂。香檳文化、高端瓶裝服務、時尚人群。NightFlow 讓外國旅客無需韓國本地朋友即可預訂狎鷗亭頂級包廂 — 韓國本地人的價格,韓國本地人的服務。",
     vibe:
-      "狎鷗亭包廂高端、私密、精選。包廂起價 ₩2,000,000+。人群是高端 20–30 多歲,常見時尚·演藝圈人士。音樂根據場所不同涵蓋 EDM、嘻哈包廂和 House。著裝要求嚴格的 smart-casual 起步。",
+      "狎鷗亭包廂高端、私密、精選。每桌 ₩1,400,000 起(DM SEOUL ₩550,000 起)。人群是高端 20–30 多歲,常見時尚·演藝圈人士。音樂根據場所不同涵蓋 EDM、嘻哈包廂和 House。著裝要求嚴格的 smart-casual 起步。",
     topClubsNote:
       "狎鷗亭 & 清潭頂級包廂包括 Core Lounge (狎鷗亭 EDM,2026 年開業)、Club Arzu (清潭高端嘻哈)、DM Seoul (狎鷗亭嘻哈包廂)、Lion (清潭超高端明星場所)。",
     keywords: [

@@ -307,7 +307,7 @@ export default async function ZhTwHomePage() {
 
         <h2>江南夜店預訂 — 大型 EDM &amp; VIP 包廂</h2>
         <p>
-          江南是首爾的高端夜店區,雲集大型 EDM 夜店和奢華包廂。代表性夜店包括 Club ACE (新沙,原 Race)、Massive、Club Pop、Mirabaud。江南夜店通常需要預訂 VIP 包廂 — 主桌起價 ₩750,000+。包瓶服務、EDM 黃金座位、私密 VIP 包廂 — 透過 NightFlow 全程無需韓語即可預訂。台灣·香港旅客特別注意:江南挑客較嚴,建議事先預訂。
+          江南是首爾的高端夜店區,雲集大型 EDM 夜店和奢華包廂。代表性夜店包括 Club ACE (新沙,原 Race)、Massive、Club Pop、Mirabaud。江南夜店通常需要預訂 VIP 包廂 — 每桌 ₩1,400,000 起(DM SEOUL ₩550,000 起)。包瓶服務、EDM 黃金座位、私密 VIP 包廂 — 透過 NightFlow 全程無需韓語即可預訂。台灣·香港旅客特別注意:江南挑客較嚴,建議事先預訂。
         </p>
 
         <h2>梨泰院夜店預訂 — 國際化 &amp; 英語友善</h2>
@@ -317,7 +317,7 @@ export default async function ZhTwHomePage() {
 
         <h2>狎鷗亭 &amp; 清潭 VIP 包廂</h2>
         <p>
-          狎鷗亭和清潭雲集首爾最高端的 VIP 包廂,提供香檳服務和高端套餐。代表性場所包括 Core Lounge (EDM,2026 年開業)、Club Arzu (高端)、DM Seoul (嘻哈包廂)。包廂起價 ₩2,000,000+。NightFlow 讓台灣·香港旅客無需韓國本地朋友即可預訂 VIP 包廂。
+          狎鷗亭和清潭雲集首爾最高端的 VIP 包廂,提供香檳服務和高端套餐。代表性場所包括 Core Lounge (EDM,2026 年開業)、Club Arzu (高端)、DM Seoul (嘻哈包廂)。每桌 ₩1,400,000 起(DM SEOUL ₩550,000 起)。NightFlow 讓台灣·香港旅客無需韓國本地朋友即可預訂 VIP 包廂。
         </p>
 
         <h2>NightFlow 韓國夜店預訂流程</h2>

@@ -309,7 +309,7 @@ export default async function JaHomePage() {
 
         <h2>江南クラブ予約 — 大型EDM &amp; VIPルーム</h2>
         <p>
-          江南はソウルの高級クラブエリアで、大型EDMクラブと豪華ラウンジが集まる場所です。代表的なクラブはClub ACE（新沙、旧Race）、Massive、Club Pop、Mirabaud。江南クラブは通常VIPルーム予約が必要 — メインテーブルは₩750,000+から。ボトルサービス、EDMのゴールデンシート、プライベートVIPルーム — NightFlowで韓国語不要で予約可能。
+          江南はソウルの高級クラブエリアで、大型EDMクラブと豪華ラウンジが集まる場所です。代表的なクラブはClub ACE（新沙、旧Race）、Massive、Club Pop、Mirabaud。江南クラブは通常VIPルーム予約が必要 — テーブルは1卓₩1,400,000から（DM SEOULは₩550,000から）。ボトルサービス、EDMのゴールデンシート、プライベートVIPルーム — NightFlowで韓国語不要で予約可能。
         </p>
 
         <h2>梨泰院クラブ予約 — 国際的 &amp; 英語フレンドリー</h2>
@@ -319,7 +319,7 @@ export default async function JaHomePage() {
 
         <h2>狎鴎亭 &amp; 清潭のVIPルーム</h2>
         <p>
-          狎鴎亭と清潭にはソウルで最も高級なVIPルームが集まり、シャンパンサービスとハイエンドパッケージを提供。代表的な場所はCore Lounge（EDM、2026年オープン）、Club Arzu（高級）、DM Seoul（ヒップホップラウンジ）。ルームは₩2,000,000+から。NightFlowなら、日本人旅行者でも韓国の地元の友人なしでVIPルームを予約できます。
+          狎鴎亭と清潭にはソウルで最も高級なVIPルームが集まり、シャンパンサービスとハイエンドパッケージを提供。代表的な場所はCore Lounge（EDM、2026年オープン）、Club Arzu（高級）、DM Seoul（ヒップホップラウンジ）。テーブルは1卓₩1,400,000から（DM SEOULは₩550,000から）。NightFlowなら、日本人旅行者でも韓国の地元の友人なしでVIPルームを予約できます。
         </p>
 
         <h2>NightFlow 韓国クラブ予約の流れ</h2>

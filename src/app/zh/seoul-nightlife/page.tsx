@@ -45,10 +45,10 @@ export default function ZhSeoulNightlifePage() {
           <p className="text-[13px] text-muted-foreground leading-relaxed">首尔夜生活不是单一的 — 是四个地区四种不同氛围、人群和价格的夜生活。</p>
           <div className="space-y-3">
             {[
-              { name: "江南", vibe: "高端 EDM、时尚人群、VIP 包间文化、₩750K+ 包间", link: "/zh/clubs/gangnam" },
-              { name: "弘大", vibe: "嘻哈 & K-POP、外国人友好、可 walk-in、入场费 ₩10–30K", link: "/zh/clubs/hongdae" },
+              { name: "江南", vibe: "高端 EDM、时尚人群、VIP 包间文化、卡座 ₩1,400,000 起（DM SEOUL ₩550,000 起）", link: "/zh/clubs/gangnam" },
+              { name: "弘大", vibe: "嘻哈 & K-POP、外国人友好、可 walk-in、入场费 ₩10–30K、卡座 ₩500,000 起", link: "/zh/clubs/hongdae" },
               { name: "梨泰院", vibe: "国际化、英语友好、House 和电子音乐", link: "/zh/clubs/itaewon" },
-              { name: "狎鸥亭 & 清潭", vibe: "高端 VIP 包间、香槟服务、₩2M+ 包间", link: "/zh/clubs/apgujeong" },
+              { name: "狎鸥亭 & 清潭", vibe: "高端 VIP 包间、香槟服务、卡座 ₩1,400,000 起", link: "/zh/clubs/apgujeong" },
             ].map((d) => (
               <Link key={d.name} href={d.link} className="block p-5 rounded-2xl bg-card border border-border hover:border-border transition-colors">
                 <p className="font-bold text-[15px] text-foreground mb-1">{d.name}</p>
@@ -61,9 +61,9 @@ export default function ZhSeoulNightlifePage() {
           <h2 className="text-[20px] font-black">首尔夜晚费用</h2>
           <ul className="space-y-2 text-[13px] text-foreground/80">
             <li>• Walk-in 普通: 每人 ₩30,000–80,000</li>
-            <li>• 弘大 VIP 包间 (6 人): 每人 ₩50,000–100,000</li>
-            <li>• 江南主 VIP (4–6 人): 每人 ₩150,000–300,000</li>
-            <li>• 狎鸥亭高端包间: 每人 ₩400,000+</li>
+            <li>• 弘大・梨泰院卡座: 每桌 ₩500,000 起（4–6 人均摊每人约 ₩85,000–125,000）</li>
+            <li>• 江南卡座: 每桌 ₩1,400,000 起（6–10 人均摊每人约 ₩140,000–230,000）</li>
+            <li>• DM SEOUL（狎鸥亭）: 每桌 ₩550,000 起（周五、周六）</li>
           </ul>
           <Link href="/zh/vip-tables" className="text-[12px] text-blue-400 hover:underline">完整 VIP 包间价格 →</Link>
         </section>

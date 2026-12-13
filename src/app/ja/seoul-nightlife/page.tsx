@@ -45,10 +45,10 @@ export default function JaSeoulNightlifePage() {
           <p className="text-[13px] text-muted-foreground leading-relaxed">ソウルナイトライフは一つではない — 4つのエリアで4つの異なる雰囲気・客層・価格があります。</p>
           <div className="space-y-3">
             {[
-              { name: "江南", vibe: "高級EDM、洗練された客層、VIPルーム文化、₩750K+ルーム", link: "/ja/clubs/gangnam" },
-              { name: "弘大", vibe: "ヒップホップ&K-POP、外国人フレンドリー、ウォークインOK、入場料₩10–30K", link: "/ja/clubs/hongdae" },
+              { name: "江南", vibe: "高級EDM、洗練された客層、VIPルーム文化、テーブル₩1,400,000〜（DM SEOULは₩550,000〜）", link: "/ja/clubs/gangnam" },
+              { name: "弘大", vibe: "ヒップホップ&K-POP、外国人フレンドリー、ウォークインOK、入場料₩10–30K、テーブル₩500,000〜", link: "/ja/clubs/hongdae" },
               { name: "梨泰院", vibe: "国際的、英語フレンドリー、ハウスと電子音楽", link: "/ja/clubs/itaewon" },
-              { name: "狎鴎亭 & 清潭", vibe: "高級VIPラウンジ、シャンパンサービス、₩2M+ルーム", link: "/ja/clubs/apgujeong" },
+              { name: "狎鴎亭 & 清潭", vibe: "高級VIPラウンジ、シャンパンサービス、テーブル₩1,400,000〜", link: "/ja/clubs/apgujeong" },
             ].map((d) => (
               <Link key={d.name} href={d.link} className="block p-5 rounded-2xl bg-card border border-border hover:border-border transition-colors">
                 <p className="font-bold text-[15px] text-foreground mb-1">{d.name}</p>
@@ -61,9 +61,9 @@ export default function JaSeoulNightlifePage() {
           <h2 className="text-[20px] font-black">ソウルの夜の費用</h2>
           <ul className="space-y-2 text-[13px] text-foreground/80">
             <li>• ウォークインカジュアル: 一人 ₩30,000–80,000</li>
-            <li>• 弘大VIPルーム (6人): 一人 ₩50,000–100,000</li>
-            <li>• 江南メインVIP (4–6人): 一人 ₩150,000–300,000</li>
-            <li>• 狎鴎亭プレミアムラウンジ: 一人 ₩400,000+</li>
+            <li>• 弘大・梨泰院のテーブル: 1卓₩500,000〜（4–6人で一人約₩85,000–125,000）</li>
+            <li>• 江南のテーブル: 1卓₩1,400,000〜（6–10人で一人約₩140,000–230,000）</li>
+            <li>• DM SEOUL（狎鴎亭）: 1卓₩550,000〜（金・土）</li>
           </ul>
           <Link href="/ja/vip-tables" className="text-[12px] text-blue-400 hover:underline">VIPルーム価格詳細 →</Link>
         </section>
