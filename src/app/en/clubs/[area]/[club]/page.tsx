@@ -25,6 +25,7 @@ import { getKrwRates } from "@/lib/utils/currency";
 import { isRatingShown } from "@/lib/clubs/ratingDisplay";
 import { DmSpotlight } from "@/components/foreign/DmSpotlight";
 import { DM_SEOUL_ID } from "@/lib/clubs/gangnamPicks";
+import { clubAbout, CLUB_ABOUT_TITLE, CLUB_ABOUT_CHECKED } from "@/lib/clubs/clubAbout";
 
 // 클럽 개별 페이지 — 외국인 롱테일 SEO의 핵심.
 //
@@ -166,7 +167,8 @@ export async function generateMetadata({
   const seo = bookingSeoBits({ lang: "en", name, areaLabel: areaEn, areaKo: club.area, bookable, pricing: pricing.get(club.id), clubId: club.id });
 
   const descBits = [
-    `${name} is a nightclub in ${areaEn}${area === "busan" ? "" : ", Seoul"}.`,
+    // 가격 문장이 있으면 소개 문장은 뺀다 — 160자 컷에 영업시간·입장료가 잘려 클럽마다 같은 설명이 됐다(2026-12-14)
+    seo.descPrice ? null : `${name} is a nightclub in ${areaEn}${area === "busan" ? "" : ", Seoul"}.`,
     // 비예약: "근처는 된다"를 평점 문장보다 앞에 — 뒤에 두면 160자 컷에 잘려 안 보였다(크리틱 2차)
     bookable ? null : seo.descAlt,
     // 원문 "22:00 OPEN"이 그대로 와서 "Open Daily 22:00 OPEN."이 났었다 — 끝의 OPEN을 뗀다
@@ -462,6 +464,21 @@ export default async function EnClubDetailPage({
             rates={fxRates}
           />
         )}
+
+        {/* 이 클럽은 어떤 곳 — 클럽마다 다른 사실 한 단락(clubAbout.ts, 2026-12-14) */}
+        {(() => {
+          const about = clubAbout(club.id, "en");
+          if (!about) return null;
+          return (
+            <section className="space-y-2">
+              <h2 className="text-[18px] font-black">{CLUB_ABOUT_TITLE["en"](name)}</h2>
+              {about.map((p, i) => (
+                <p key={i} className="text-[14px] text-foreground/85 leading-relaxed break-keep">{p}</p>
+              ))}
+              <p className="text-[11px] text-muted-foreground">{CLUB_ABOUT_CHECKED["en"]}</p>
+            </section>
+          );
+        })()}
 
         {/* 핵심 정보 — 검색 질의에 그대로 대응하는 항목들 */}
         <section>

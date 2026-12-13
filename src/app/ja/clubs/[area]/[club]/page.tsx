@@ -25,6 +25,7 @@ import { getKrwRates } from "@/lib/utils/currency";
 import { isRatingShown } from "@/lib/clubs/ratingDisplay";
 import { DmSpotlight } from "@/components/foreign/DmSpotlight";
 import { DM_SEOUL_ID } from "@/lib/clubs/gangnamPicks";
+import { clubAbout, CLUB_ABOUT_TITLE, CLUB_ABOUT_CHECKED } from "@/lib/clubs/clubAbout";
 
 // 일본어판 클럽 개별 페이지 — /en/clubs/[area]/[club] 과 완전히 동일한 구조를 복제.
 // (이 사이트의 기존 관례: /ja, /zh, /zh-tw 지역 페이지도 공용 컴포넌트로 추상화하지 않고
@@ -164,7 +165,8 @@ export async function generateMetadata({
   const seo = bookingSeoBits({ lang: "ja", name, areaLabel: areaJa, areaKo: club.area, bookable, pricing: pricing.get(club.id), clubId: club.id });
 
   const descBits = [
-    `${name}は${area === "busan" ? "" : "ソウル"}${areaJa}にあるナイトクラブです。`,
+    // 가격 문장이 있으면 소개 문장은 뺀다 — 160자 컷에 영업시간·입장료가 잘려 클럽마다 같은 설명이 됐다(2026-12-14)
+    seo.descPrice ? null : `${name}は${area === "busan" ? "" : "ソウル"}${areaJa}にあるナイトクラブです。`,
     // 비예약: "근처는 된다"를 평점 문장보다 앞에 — 뒤에 두면 160자 컷에 잘려 안 보였다(크리틱 2차)
     bookable ? null : seo.descAlt,
     hours ? `営業時間：${hours}。` : null,
@@ -444,6 +446,21 @@ export default async function JaClubDetailPage({
             rates={fxRates}
           />
         )}
+
+        {/* 이 클럽은 어떤 곳 — 클럽마다 다른 사실 한 단락(clubAbout.ts, 2026-12-14) */}
+        {(() => {
+          const about = clubAbout(club.id, "ja");
+          if (!about) return null;
+          return (
+            <section className="space-y-2">
+              <h2 className="text-[18px] font-black">{CLUB_ABOUT_TITLE["ja"](name)}</h2>
+              {about.map((p, i) => (
+                <p key={i} className="text-[14px] text-foreground/85 leading-relaxed break-keep">{p}</p>
+              ))}
+              <p className="text-[11px] text-muted-foreground">{CLUB_ABOUT_CHECKED["ja"]}</p>
+            </section>
+          );
+        })()}
 
         <section>
           <h2 className="text-[18px] font-black mb-1">{name} — 営業時間・入場料・住所</h2>

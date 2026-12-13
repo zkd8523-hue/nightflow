@@ -25,6 +25,7 @@ import { getKrwRates } from "@/lib/utils/currency";
 import { isRatingShown } from "@/lib/clubs/ratingDisplay";
 import { DmSpotlight } from "@/components/foreign/DmSpotlight";
 import { DM_SEOUL_ID } from "@/lib/clubs/gangnamPicks";
+import { clubAbout, CLUB_ABOUT_TITLE, CLUB_ABOUT_CHECKED } from "@/lib/clubs/clubAbout";
 
 // 번체 중국어(대만·홍콩)판 클럽 개별 페이지 — /en/clubs/[area]/[club] 과 동일 구조 복제.
 // 클럽 고유명사는 라틴 표기 고정 — 기존 /zh-tw 지역 페이지도 "Club ACE", "Massive"처럼
@@ -158,7 +159,8 @@ export async function generateMetadata({
   const seo = bookingSeoBits({ lang: "zh-tw", name, areaLabel: areaZh, areaKo: club.area, bookable, pricing: pricing.get(club.id), clubId: club.id });
 
   const descBits = [
-    `${name}是${area === "busan" ? "" : "首爾"}${areaZh}的一家夜店。`,
+    // 가격 문장이 있으면 소개 문장은 뺀다 — 160자 컷에 영업시간·입장료가 잘려 클럽마다 같은 설명이 됐다(2026-12-14)
+    seo.descPrice ? null : `${name}是${area === "busan" ? "" : "首爾"}${areaZh}的一家夜店。`,
     // 비예약: "근처는 된다"를 평점 문장보다 앞에 — 뒤에 두면 160자 컷에 잘려 안 보였다(크리틱 2차)
     bookable ? null : seo.descAlt,
     hours ? `營業時間：${hours}。` : null,
@@ -436,6 +438,21 @@ export default async function ZhTwClubDetailPage({
             rates={fxRates}
           />
         )}
+
+        {/* 이 클럽은 어떤 곳 — 클럽마다 다른 사실 한 단락(clubAbout.ts, 2026-12-14) */}
+        {(() => {
+          const about = clubAbout(club.id, "zh-tw");
+          if (!about) return null;
+          return (
+            <section className="space-y-2">
+              <h2 className="text-[18px] font-black">{CLUB_ABOUT_TITLE["zh-tw"](name)}</h2>
+              {about.map((p, i) => (
+                <p key={i} className="text-[14px] text-foreground/85 leading-relaxed break-keep">{p}</p>
+              ))}
+              <p className="text-[11px] text-muted-foreground">{CLUB_ABOUT_CHECKED["zh-tw"]}</p>
+            </section>
+          );
+        })()}
 
         <section>
           <h2 className="text-[18px] font-black mb-1">{name} — 營業時間・入場費・地址</h2>

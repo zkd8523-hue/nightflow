@@ -510,11 +510,258 @@ const ROOM_SALON: Record<SeoLang, Copy> = {
   },
 };
 
+/* ─────────────────────────── 3. 강남 클럽 입구(얼굴 심사·나이·복장) ─────────────────────────── */
+// 2026-12-14 추가. 근거 검색어(GSC 3개월): "江南 クラブ 顔審査" 11, "狎鴎亭 クラブ 顔審査" 4, "ソウル クラブ 顔審査" 3,
+// "40 可以去江南clubbing" 18, "foreigner friendly clubs in gangnam" 6. 외국인 예약 성사 9건이 전부 강남이라
+// "입구가 무섭다 → 테이블이 답"을 잇는 글. 사실은 사이트에 이미 있는 것만: 연 나이 19+·실물 여권(club-entry-rules),
+// 법적 상한 없음·일부 클럽은 나이로 거름(사장님 확인 12-14), 남성 반바지·슬리퍼 거절(dress-code),
+// 남자끼리 단체 거절 사례(club-entry-rules), 입장료는 DB(Ace 남 2만·Lion 2.5~3만·Core 1만·DM 0~1.5만).
+// ⚠️ 약속 금지: 테이블이 있어도 신분증·복장은 보고, 최종 입장은 클럽이 정한다. 특정 클럽이 얼굴을 본다고 쓰지 않는다.
+const BORN = new Date().getFullYear() - 19;
+
+const DOOR: Record<SeoLang, Copy> = {
+  en: {
+    title: "Gangnam Club Door Policy: Face Check, Age, Dress — Will Foreigners Get In?",
+    description: `What Gangnam club doors actually check — ID (born ${BORN} or earlier, physical passport), dress, group mix and the so-called 'face check' — and why a reserved table (from ${formatWon(GANGNAM)}) is the surest way in.`,
+    ogTitle: "Getting Into Gangnam Clubs", ogSub: "Face check · age · dress · how a table helps",
+    keywords: ["Gangnam club door policy", "Gangnam club face check", "Korean club face check", "Gangnam club rejected", "foreigner friendly clubs in Gangnam", "Gangnam club age limit", "Gangnam club over 30", "Gangnam club dress code"],
+    eyebrow: "GANGNAM NIGHTLIFE · THE DOOR",
+    h1: "Getting into Gangnam clubs — face check, age, dress and what a table changes",
+    intro: "Gangnam has the strictest doors in Seoul. Nobody publishes the rules, so travelers hear about 'face checks' and turned-away friends and aren't sure whether to try. Here is what the door actually looks at, which parts you control, and why most foreigners who book a table never have to think about it.",
+    sections: [
+      { h2: "What the door looks at", bullets: [
+        `ID first. Korea counts 'year age': born ${BORN} or earlier. Foreigners need a physical passport or ARC — photos and copies are refused.`,
+        "Dress. Men in shorts, slides or sweatpants are the most common walk-in rejection in Gangnam. A shirt or clean knit with clean shoes is safe.",
+        "Group mix. Some venues turn away large all-male walk-in groups on busy nights.",
+        "Age. There is no legal maximum, but some Gangnam clubs use their own door policy and may turn older walk-in guests away.",
+        "How full it is. On Friday and Saturday, doors stop admitting walk-ins once the room is full.",
+      ]},
+      { h2: "Is the 'face check' real?", paras: [
+        "What people call a face check (얼굴 심사) is the door staff's judgment of the overall look of a walk-in group — style, vibe, mix. It exists at some Gangnam venues, mostly for walk-ins on busy nights, and there is no written rule you can study. It changes by club, by night and by who is on the door.",
+        "You can't argue your way past it, and trying rarely works. What you can do is control the parts that are checkable — ID, dress, timing — and skip the walk-in line by having a table reserved under your name.",
+      ]},
+      { h2: "Over 30, over 40?", paras: [
+        "No law sets an upper age. Big EDM rooms skew younger; lounges in Apgujeong and Cheongdam see more guests in their 30s and up, and their main customers are table guests. If age is on your mind, say so in the request notes — we'll match a club where your group fits instead of guessing at the door.",
+      ]},
+    ],
+    compareH2: "Walk-in vs table",
+    compare: {
+      head: ["", "Walk-in", "Reserved table"],
+      rows: [
+        ["Door judgment", "Look, group mix, how full", "Your name is on the club's list"],
+        ["ID & dress", "Checked", "Still checked"],
+        ["Cost", "Cover about ₩10,000–30,000", `From ${formatWon(GANGNAM)} per table`],
+        ["Busy Fri–Sat", "Can stop admitting when full", "Seat held for you"],
+      ],
+    },
+    priceH2: "What a table costs",
+    priceBullets: [
+      `Gangnam table: minimum spend ${won(GANGNAM, "en")} per table at most clubs (DM SEOUL from ${formatWon(550_000)}), filled from the club's printed menu — for the whole group. Split six to ten ways it is about ₩140,000–230,000 each.`,
+      "No deposit, no broker fee. You pay the club on the night.",
+      "Same-day requests work. Friday and Saturday fill first, so earlier in the day is better.",
+    ],
+    faqH2: "Gangnam door — questions foreigners ask",
+    faqs: [
+      { q: "Do Gangnam clubs do a face check?", a: "Some venues judge walk-in groups on look and mix, mostly on busy nights. There's no published rule and it varies by club and night. Booking a table puts your name on the list, so you aren't judged as a walk-in." },
+      { q: "Do foreigners get rejected at Gangnam clubs?", a: "Foreigners get in every night. Rejections usually come down to ID (no physical passport), dress (shorts or slides) or a large all-male walk-in group on a full night — not nationality." },
+      { q: "Does a table guarantee entry?", a: "No one can guarantee it — the club makes the final call on the night, and ID and dress still apply. But a reserved table is the most reliable way in, and it's the reason our guests don't queue as walk-ins." },
+      { q: "Can I get into a Gangnam club in my 40s?", a: "There's no legal maximum age. Some clubs filter older walk-ins; lounges with table service are usually the better fit. Tell us your group's ages in the request and we'll pick a club that suits." },
+    ],
+    ctaH2: "Book a Gangnam table", ctaBody: "Date, group size, what kind of night you want. We confirm with the club in Korean, send the final price in writing, and you give your name at the door. Free to request, no deposit.",
+    cta: "Book a Gangnam table",
+    moreH2: "Related",
+    more: [
+      { label: "Entry rules — age, passport, ID →", href: "/en/club-entry-rules" },
+      { label: "Dress code by district →", href: "/en/dress-code" },
+      { label: "Gangnam clubs & real table prices →", href: "/en/clubs/gangnam" },
+      { label: "Booking clubs in Gangnam, explained →", href: "/en/gangnam-booking-club" },
+    ],
+    breadcrumb: "Gangnam club door", back: "← NightFlow", updated: "Updated December 2026",
+  },
+
+  ja: {
+    title: "江南クラブの入場審査（顔審査）・年齢・服装｜日本人は入れる？",
+    description: `江南クラブの入口で実際に見られること — 身分証（${BORN}年生まれ以前・パスポート原本）、服装、グループ構成、いわゆる「顔審査」。テーブル予約（${wonCompact(GANGNAM, "ja")}〜）が一番確実な理由。`,
+    ogTitle: "江南クラブの入場審査", ogSub: "顔審査・年齢・服装・テーブルで何が変わるか",
+    keywords: ["江南 クラブ 顔審査", "韓国 クラブ 顔審査", "狎鴎亭 クラブ 顔審査", "江南 クラブ 入れない", "江南 クラブ 年齢", "江南 クラブ 30代", "江南 クラブ 服装", "江南 クラブ 日本人"],
+    eyebrow: "江南のナイトライフ · 入口",
+    h1: "江南クラブに入るには — 顔審査・年齢・服装、テーブルで何が変わるか",
+    intro: "江南はソウルで一番入口が厳しいエリアです。ルールは公開されていないので、「顔審査」や「断られた」という話を聞いて迷う人も多いはず。入口が実際に何を見ているか、自分で変えられるのはどこか、そしてテーブルを予約した人がなぜほとんど気にしなくて済むのかをまとめました。",
+    sections: [
+      { h2: "入口が見ていること", bullets: [
+        `まず身分証。韓国は「年年齢」基準で、${BORN}年生まれ以前なら入場可能。外国人はパスポートか外国人登録証の原本が必要で、写真やコピーは不可。`,
+        "服装。男性の短パン・サンダル・スウェットは、江南の当日入場で一番多い断られる理由です。シャツかきれいめのニットに清潔な靴なら安心。",
+        "グループ構成。混む夜は、男性だけの大人数グループを断る店もあります。",
+        "年齢。法律上の上限はありませんが、江南の一部クラブは独自の基準で年齢を見て当日入場を断ることがあります。",
+        "混み具合。金・土は満員になると当日入場を止めます。",
+      ]},
+      { h2: "「顔審査」は本当にある？", paras: [
+        "いわゆる顔審査（얼굴 심사）は、当日入場のグループの全体の雰囲気 — スタイル、ノリ、構成 — を入口スタッフが判断することです。江南の一部の店に、主に混む夜の当日入場で存在し、書かれたルールはありません。クラブ、日、その日の入口担当によって変わります。",
+        "その場で交渉してもまず通りません。できるのは、身分証・服装・時間帯という確認できる部分を整えること、そしてテーブルを自分の名前で予約して当日入場の列に並ばないことです。",
+      ]},
+      { h2: "30代・40代でも入れる？", paras: [
+        "法律で決まった上限はありません。大箱のEDMクラブは若めの客層、狎鴎亭・清潭のラウンジは30代以上も多く、メインのお客さんはテーブル客です。年齢が気になるならリクエストの備考に書いてください — 入口で運任せにせず、グループに合うクラブを選びます。",
+      ]},
+    ],
+    compareH2: "当日入場とテーブル予約の違い",
+    compare: {
+      head: ["", "当日入場", "テーブル予約"],
+      rows: [
+        ["入口の判断", "見た目・構成・混み具合", "名前がクラブのリストに入っている"],
+        ["身分証・服装", "確認あり", "確認あり"],
+        ["費用", "入場料 約₩10,000–30,000", `1卓 ${formatWon(GANGNAM)}〜`],
+        ["混む金・土", "満員で入場停止もある", "席が確保されている"],
+      ],
+    },
+    priceH2: "テーブルの料金",
+    priceBullets: [
+      `江南のテーブル：多くのクラブで1卓 ${won(GANGNAM, "ja")}〜（DM SEOULは${formatWon(550_000)}〜）、クラブのメニュー価格で満たす最低消費額です（グループ全体で）。6〜10人で割ると一人約₩140,000〜230,000。`,
+      "前金なし、仲介手数料なし。当日クラブで支払います。",
+      "当日リクエストもOK。金・土は先に埋まるので早めの時間がおすすめです。",
+    ],
+    faqH2: "江南の入口 — よくある質問",
+    faqs: [
+      { q: "江南クラブには顔審査がありますか？", a: "一部の店は、主に混む夜に当日入場のグループを見た目や構成で判断します。公開されたルールはなく、店や日によって違います。テーブルを予約すれば名前がリストに入るので、当日入場として判断されることはありません。" },
+      { q: "日本人は江南クラブで断られますか？", a: "日本人も毎晩入っています。断られる理由はたいてい身分証（パスポート原本がない）、服装（短パン・サンダル）、満員の夜の男性だけの大人数グループで、国籍ではありません。" },
+      { q: "テーブルを予約すれば必ず入れますか？", a: "最終判断は当日クラブがするので、誰も保証はできません。身分証と服装の確認もあります。ただしテーブル予約は一番確実な入り方で、私たちのお客さんが当日入場の列に並ばない理由です。" },
+      { q: "40代でも江南クラブに入れますか？", a: "法律上の年齢上限はありません。当日入場で年齢を見る店もあるので、テーブルサービスのあるラウンジの方が合うことが多いです。リクエストにグループの年齢を書いてもらえれば、合うクラブを選びます。" },
+    ],
+    ctaH2: "江南のテーブルを予約", ctaBody: "日付、人数、どんな夜にしたいか。私たちが韓国語でクラブに確認し、最終金額を書面で送ります。当日は入口で名前を伝えるだけ。リクエスト無料、前金なし。",
+    cta: "江南のテーブルを予約",
+    moreH2: "関連",
+    more: [
+      { label: "入場ルール — 年齢・パスポート・身分証 →", href: "/ja/club-entry-rules" },
+      { label: "エリア別ドレスコード →", href: "/ja/dress-code" },
+      { label: "江南のクラブと実際のテーブル料金 →", href: "/ja/clubs/gangnam" },
+      { label: "江南のブッキングクラブとは →", href: "/ja/gangnam-booking-club" },
+    ],
+    breadcrumb: "江南クラブの入場審査", back: "← NightFlow", updated: "2026年12月更新",
+  },
+
+  zh: {
+    title: "江南夜店门口审查：看脸、年龄、着装｜外国人进得去吗？",
+    description: `江南夜店门口到底看什么 — 证件（${BORN}年及以前出生、护照原件）、着装、团体构成和所谓的“看脸” — 以及为什么订卡座（${wonCompact(GANGNAM, "zh")}起）是最稳的入场方式。`,
+    ogTitle: "怎么进江南夜店", ogSub: "看脸 · 年龄 · 着装 · 卡座能改变什么",
+    keywords: ["江南夜店 看脸", "韩国夜店 门口审查", "江南夜店 被拒", "江南夜店 年龄", "40岁 江南夜店", "江南夜店 着装", "江南夜店 外国人"],
+    eyebrow: "江南夜生活 · 门口",
+    h1: "怎么进江南夜店 — 看脸、年龄、着装，订卡座能改变什么",
+    intro: "江南是首尔门口最严的地方。规则没有公开，所以很多游客听说“看脸”“被拒”就犹豫要不要去。这里整理了门口实际看什么、哪些是你能控制的，以及为什么订了卡座的外国客人几乎不用担心这件事。",
+    sections: [
+      { h2: "门口看什么", bullets: [
+        `先看证件。韩国按“年份年龄”算，${BORN}年及以前出生可以进。外国人需要护照或外国人登录证原件，照片和复印件不行。`,
+        "着装。男生穿短裤、拖鞋、运动裤，是江南直接入场最常见的被拒原因。衬衫或干净的针织衫配干净的鞋最稳。",
+        "团体构成。热门夜晚，有些场所会拒绝全是男生的大团直接入场。",
+        "年龄。法律上没有上限，但江南部分夜店会按自己的标准看年龄，拒绝年纪较大的直接入场客人。",
+        "人满程度。周五、周六场内满了就停止直接入场。",
+      ]},
+      { h2: "“看脸”是真的吗？", paras: [
+        "所谓看脸（얼굴 심사），是门口工作人员对直接入场团体整体感觉的判断 — 风格、气质、人员构成。江南部分场所确实有，主要在热门夜晚的直接入场时，没有成文规则。每家店、每天、当天谁在门口都不一样。",
+        "在门口争论几乎没用。你能做的是把能检查的部分准备好 — 证件、着装、时间 — 再用自己的名字订好卡座，不用排直接入场的队。",
+      ]},
+      { h2: "30岁、40岁以上能进吗？", paras: [
+        "法律没有年龄上限。大场 EDM 夜店客人偏年轻；狎鸥亭、清潭的 lounge 30岁以上的客人更多，主要客人就是卡座客。如果在意年龄，请在申请备注里写上 — 我们会选一家适合你们的夜店，而不是去门口碰运气。",
+      ]},
+    ],
+    compareH2: "直接入场 vs 订卡座",
+    compare: {
+      head: ["", "直接入场", "订卡座"],
+      rows: [
+        ["门口判断", "外表、构成、人满程度", "名字在夜店的名单上"],
+        ["证件、着装", "要查", "照样要查"],
+        ["费用", "门票约 ₩10,000–30,000", `每桌 ${formatWon(GANGNAM)} 起`],
+        ["热门的周五、周六", "满了可能停止入场", "位子已为你留好"],
+      ],
+    },
+    priceH2: "卡座多少钱",
+    priceBullets: [
+      `江南卡座：多数夜店每桌最低消费 ${won(GANGNAM, "zh")}（DM SEOUL ${formatWon(550_000)} 起），用夜店印刷酒单价格凑满 — 全团合计。6～10人分摊每人约 ₩140,000～230,000。`,
+      "无需订金，无中介费。当晚直接付给夜店。",
+      "可以当天申请。周五、周六先满，越早越好。",
+    ],
+    faqH2: "江南门口 — 外国人常问",
+    faqs: [
+      { q: "江南夜店会看脸吗？", a: "部分场所在热门夜晚会按外表和人员构成判断直接入场的团体。没有公开规则，每家店、每天都不一样。订了卡座名字就在名单上，不会被当作直接入场来判断。" },
+      { q: "外国人在江南夜店会被拒吗？", a: "每晚都有外国客人进场。被拒通常是因为证件（没带护照原件）、着装（短裤、拖鞋）或满场夜晚的全男大团 — 不是因为国籍。" },
+      { q: "订了卡座一定能进吗？", a: "没人能保证 — 当晚最终由夜店决定，证件和着装也照样要查。但订卡座是最稳的入场方式，也是我们的客人不用排直接入场队的原因。" },
+      { q: "40多岁能进江南夜店吗？", a: "法律上没有年龄上限。有些夜店直接入场会看年龄，有卡座服务的 lounge 通常更合适。在申请里写上团员年龄，我们帮你选合适的夜店。" },
+    ],
+    ctaH2: "预订江南卡座", ctaBody: "日期、人数、想要什么样的夜晚。我们用韩语向夜店确认，把最终价格书面发给你，当晚在门口报名字就行。免费申请，无需订金。",
+    cta: "预订江南卡座",
+    moreH2: "相关",
+    more: [
+      { label: "入场规定 — 年龄、护照、证件 →", href: "/zh/club-entry-rules" },
+      { label: "各区着装要求 →", href: "/zh/dress-code" },
+      { label: "江南夜店与真实卡座价格 →", href: "/zh/clubs/gangnam" },
+      { label: "江南 booking 夜店是什么 →", href: "/zh/gangnam-booking-club" },
+    ],
+    breadcrumb: "江南夜店门口", back: "← NightFlow", updated: "2026 年 12 月更新",
+  },
+
+  "zh-tw": {
+    title: "江南夜店門口審查：看臉、年齡、服裝｜外國人進得去嗎？",
+    description: `江南夜店門口到底看什麼 — 證件（${BORN}年及以前出生、護照正本）、服裝、團體組成和所謂的「看臉」 — 以及為什麼訂包廂（${wonCompact(GANGNAM, "zh-tw")}起）是最穩的入場方式。`,
+    ogTitle: "怎麼進江南夜店", ogSub: "看臉 · 年齡 · 服裝 · 包廂能改變什麼",
+    keywords: ["江南夜店 看臉", "韓國夜店 門口審查", "江南夜店 被拒", "江南夜店 年齡", "40歲 江南夜店", "江南夜店 服裝", "江南夜店 台灣人"],
+    eyebrow: "江南夜生活 · 門口",
+    h1: "怎麼進江南夜店 — 看臉、年齡、服裝，訂包廂能改變什麼",
+    intro: "江南是首爾門口最嚴的地方。規則沒有公開，所以很多旅客聽說「看臉」「被拒」就猶豫要不要去。這裡整理了門口實際看什麼、哪些是你能控制的，以及為什麼訂了包廂的外國客人幾乎不用擔心這件事。",
+    sections: [
+      { h2: "門口看什麼", bullets: [
+        `先看證件。韓國按「年份年齡」算，${BORN}年及以前出生可以進。外國人需要護照或外國人登錄證正本，照片和影本不行。`,
+        "服裝。男生穿短褲、拖鞋、運動褲，是江南直接入場最常見的被拒原因。襯衫或乾淨的針織衫配乾淨的鞋最穩。",
+        "團體組成。熱門夜晚，有些場所會拒絕全是男生的大團直接入場。",
+        "年齡。法律上沒有上限，但江南部分夜店會按自己的標準看年齡，拒絕年紀較大的直接入場客人。",
+        "人滿程度。週五、週六場內滿了就停止直接入場。",
+      ]},
+      { h2: "「看臉」是真的嗎？", paras: [
+        "所謂看臉（얼굴 심사），是門口工作人員對直接入場團體整體感覺的判斷 — 風格、氣質、人員組成。江南部分場所確實有，主要在熱門夜晚的直接入場時，沒有成文規則。每家店、每天、當天誰在門口都不一樣。",
+        "在門口爭論幾乎沒用。你能做的是把能檢查的部分準備好 — 證件、服裝、時間 — 再用自己的名字訂好包廂，不用排直接入場的隊。",
+      ]},
+      { h2: "30歲、40歲以上能進嗎？", paras: [
+        "法律沒有年齡上限。大場 EDM 夜店客人偏年輕；狎鷗亭、清潭的 lounge 30歲以上的客人更多，主要客人就是包廂客。如果在意年齡，請在申請備註裡寫上 — 我們會選一家適合你們的夜店，而不是去門口碰運氣。",
+      ]},
+    ],
+    compareH2: "直接入場 vs 訂包廂",
+    compare: {
+      head: ["", "直接入場", "訂包廂"],
+      rows: [
+        ["門口判斷", "外表、組成、人滿程度", "名字在夜店的名單上"],
+        ["證件、服裝", "要查", "照樣要查"],
+        ["費用", "門票約 ₩10,000–30,000", `每桌 ${formatWon(GANGNAM)} 起`],
+        ["熱門的週五、週六", "滿了可能停止入場", "位子已為你留好"],
+      ],
+    },
+    priceH2: "包廂多少錢",
+    priceBullets: [
+      `江南包廂：多數夜店每桌最低消費 ${won(GANGNAM, "zh-tw")}（DM SEOUL ${formatWon(550_000)} 起），用夜店印好的酒單價格湊滿 — 全團合計。6～10人分攤每人約 ₩140,000～230,000。`,
+      "不需訂金，無仲介費。當晚直接付給夜店。",
+      "可以當天申請。週五、週六先滿，越早越好。",
+    ],
+    faqH2: "江南門口 — 外國人常問",
+    faqs: [
+      { q: "江南夜店會看臉嗎？", a: "部分場所在熱門夜晚會按外表和人員組成判斷直接入場的團體。沒有公開規則，每家店、每天都不一樣。訂了包廂名字就在名單上，不會被當作直接入場來判斷。" },
+      { q: "外國人在江南夜店會被拒嗎？", a: "每晚都有外國客人進場。被拒通常是因為證件（沒帶護照正本）、服裝（短褲、拖鞋）或滿場夜晚的全男大團 — 不是因為國籍。" },
+      { q: "訂了包廂一定能進嗎？", a: "沒人能保證 — 當晚最終由夜店決定，證件和服裝也照樣要查。但訂包廂是最穩的入場方式，也是我們的客人不用排直接入場隊的原因。" },
+      { q: "40多歲能進江南夜店嗎？", a: "法律上沒有年齡上限。有些夜店直接入場會看年齡，有包廂服務的 lounge 通常更合適。在申請裡寫上團員年齡，我們幫你選合適的夜店。" },
+    ],
+    ctaH2: "預訂江南包廂", ctaBody: "日期、人數、想要什麼樣的夜晚。我們用韓語向夜店確認，把最終價格書面傳給你，當晚在門口報名字就行。免費申請，不需訂金。",
+    cta: "預訂江南包廂",
+    moreH2: "相關",
+    more: [
+      { label: "入場規定 — 年齡、護照、證件 →", href: "/zh-tw/club-entry-rules" },
+      { label: "各區服裝要求 →", href: "/zh-tw/dress-code" },
+      { label: "江南夜店與真實包廂價格 →", href: "/zh-tw/clubs/gangnam" },
+      { label: "江南 booking 夜店是什麼 →", href: "/zh-tw/gangnam-booking-club" },
+    ],
+    breadcrumb: "江南夜店門口", back: "← NightFlow", updated: "2026 年 12 月更新",
+  },
+};
+
 /* ─────────────────────────── 렌더 ─────────────────────────── */
 
-export const GUIDE_SLUGS = { booking: "gangnam-booking-club", roomSalon: "room-salon-vs-club" } as const;
+export const GUIDE_SLUGS = { booking: "gangnam-booking-club", roomSalon: "room-salon-vs-club", door: "gangnam-club-door" } as const;
 type GuideKey = keyof typeof GUIDE_SLUGS;
-const COPIES: Record<GuideKey, Record<SeoLang, Copy>> = { booking: BOOKING, roomSalon: ROOM_SALON };
+const COPIES: Record<GuideKey, Record<SeoLang, Copy>> = { booking: BOOKING, roomSalon: ROOM_SALON, door: DOOR };
 
 const OG_LOCALE: Record<SeoLang, string> = { en: "en_US", ja: "ja_JP", zh: "zh_CN", "zh-tw": "zh_TW" };
 const IN_LANG: Record<SeoLang, string> = { en: "en", ja: "ja", zh: "zh-CN", "zh-tw": "zh-TW" };
@@ -556,6 +803,12 @@ const ANSWER: Record<GuideKey, Record<SeoLang, (local: string) => string>> = {
     zh: (l) => `简单说：大多数房间沙龙不接待游客，也不公开价格。我们改为预订江南夜店卡座 — 每桌${l}起，印刷酒单价格，NightFlow 英文协助。`,
     "zh-tw": (l) => `簡單說：大多數酒店不接待遊客，也不公開價格。我們改訂江南夜店桌位 — 每桌${l}起，印好的酒單價格，NightFlow 英文協助。`,
   },
+  door: {
+    en: (l) => `Short answer: Gangnam doors check ID, dress and — for walk-ins on busy nights — the look of your group. A reserved table (${l} per table) puts your name on the list instead.`,
+    ja: (l) => `結論：江南の入口は身分証と服装、混む夜の当日入場ならグループの雰囲気も見ます。テーブル予約（1卓${l}〜）なら名前がリストに入ります。`,
+    zh: (l) => `简单说：江南门口查证件和着装，热门夜晚直接入场还会看团体整体感觉。订卡座（每桌${l}起）名字就在名单上。`,
+    "zh-tw": (l) => `簡單說：江南門口查證件和服裝，熱門夜晚直接入場還會看團體整體感覺。訂包廂（每桌${l}起）名字就在名單上。`,
+  },
 };
 
 export async function GangnamGuide({ guide, lang }: { guide: GuideKey; lang: SeoLang }) {
@@ -575,8 +828,8 @@ export async function GangnamGuide({ guide, lang }: { guide: GuideKey; lang: Seo
         headline: c.h1,
         description: c.description,
         inLanguage: IN_LANG[lang],
-        datePublished: PUBLISHED,
-        dateModified: MODIFIED,
+        datePublished: guide === "door" ? "2026-12-14" : PUBLISHED,
+        dateModified: guide === "door" ? "2026-12-14" : MODIFIED,
         articleSection: "Gangnam nightlife",
         author: { "@type": "Organization", name: "NightFlow", url: `${BASE}/${lang}` },
         publisher: { "@type": "Organization", name: "NightFlow", url: `${BASE}/${lang}` },
@@ -659,7 +912,7 @@ export async function GangnamGuide({ guide, lang }: { guide: GuideKey; lang: Seo
 
         <AgodaStrip
           lang={lang}
-          placement={guide === "booking" ? "foreign_gangnam" : "foreign_roomsalon"}
+          placement={guide === "booking" ? "foreign_gangnam" : guide === "door" ? "foreign_gangnam_door" : "foreign_roomsalon"}
           area="gangnam"
         />
 
@@ -696,7 +949,7 @@ export async function GangnamGuide({ guide, lang }: { guide: GuideKey; lang: Seo
         </section>
       </article>
       <StickyBookBar href={bookHref} label={c.cta} />
-      <DmSpotlight lang={lang} placement={guide === "booking" ? "gangnam_booking_club" : "room_salon_vs_club"} />
+      <DmSpotlight lang={lang} placement={guide === "booking" ? "gangnam_booking_club" : guide === "door" ? "gangnam_club_door" : "room_salon_vs_club"} />
     </div>
   );
 }

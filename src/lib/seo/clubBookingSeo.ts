@@ -56,7 +56,7 @@ const COPY: Record<SeoLang, Copy> = {
   en: {
     titleBookable: (n, a, f) => `${n} ${a} — Book a Table from ${f} | NightFlow`,
     titleInfo: (n, a) => `${n} ${a} — Entry Fee, Hours & Reviews | NightFlow`,
-    descPrice: (n, f) => `Tables at ${n} from ${f} minimum spend. Arranged in English and confirmed with the club in writing before your night.`,
+    descPrice: (n, f) => `Tables at ${n} from ${f} minimum spend, booked in English.`,
     descAlt: (a) => `See which ${a} clubs you can book right now with real table prices.`,
     faqPriceQ: (n) => `How much is a table at ${n}?`,
     faqPriceA: (n, f, a, lowest, reachIn) =>
@@ -78,7 +78,7 @@ const COPY: Record<SeoLang, Copy> = {
   ja: {
     titleBookable: (n, a, f) => `${n} ${a} — テーブル予約 ${f}〜 | NightFlow`,
     titleInfo: (n, a) => `${n} ${a} — 営業時間・入場料・口コミ | NightFlow`,
-    descPrice: (n, f, fc) => `${n}のテーブルは最低${fc}（${f}）〜。日本語で手配し、来店前にクラブと確認した内容を書面でお送りします。`,
+    descPrice: (n, f, fc) => `${n}のテーブルは最低${fc}（${f}）〜、日本語で予約できます。`,
     descAlt: (a) => `${a}で今すぐ予約できるクラブと実際のテーブル料金はこちら。`,
     faqPriceQ: (n) => `${n}のテーブル料金はいくらですか？`,
     faqPriceA: (n, f, a, lowest, reachIn) =>
@@ -100,7 +100,7 @@ const COPY: Record<SeoLang, Copy> = {
   zh: {
     titleBookable: (n, a, f) => `${n} ${a} — 卡座预订 ${f}起 | NightFlow`,
     titleInfo: (n, a) => `${n} ${a} — 入场费・营业时间・点评 | NightFlow`,
-    descPrice: (n, f, fc) => `${n}卡座最低消费${fc}（${f}）起。中文安排，到店前与夜店确认并以书面发给您。`,
+    descPrice: (n, f, fc) => `${n}卡座最低消费${fc}（${f}）起，可用中文预订。`,
     descAlt: (a) => `看看${a}现在就能预订的夜店和真实卡座价格。`,
     faqPriceQ: (n) => `${n}的卡座多少钱？`,
     faqPriceA: (n, f, a, lowest, reachIn) =>
@@ -122,7 +122,7 @@ const COPY: Record<SeoLang, Copy> = {
   "zh-tw": {
     titleBookable: (n, a, f) => `${n} ${a} — 夜店包廂 ${f}起 | NightFlow`,
     titleInfo: (n, a) => `${n} ${a} — 入場費・營業時間・評價 | NightFlow`,
-    descPrice: (n, f, fc) => `${n}包廂低消${fc}(${f})起。中文安排,到店前與夜店確認並以書面傳給您。`,
+    descPrice: (n, f, fc) => `${n}包廂低消${fc}(${f})起,可用中文預訂。`,
     descAlt: (a) => `看看${a}現在就能訂包廂的夜店和真實包廂價格。`,
     faqPriceQ: (n) => `${n}的包廂多少錢？`,
     faqPriceA: (n, f, a, lowest, reachIn) =>
