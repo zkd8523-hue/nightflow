@@ -193,7 +193,8 @@ function wonInline(n: number, lang: SeoLang, rates?: KrwRates): string {
 }
 
 
-function AltCards({ alts, lang, rates, hidePrice = false }: { alts: AltClub[]; lang: SeoLang; rates?: KrwRates; hidePrice?: boolean }) {
+// noBook: 예약 가능 클럽 페이지에서는 다른 클럽 Request 버튼을 뺀다 — 이 클럽 예약 버튼과 경쟁(90일 클릭 9회뿐, 2026-12-14).
+function AltCards({ alts, lang, rates, hidePrice = false, noBook = false }: { alts: AltClub[]; lang: SeoLang; rates?: KrwRates; hidePrice?: boolean; noBook?: boolean }) {
   const t = T[lang];
   return (
     <ul className="grid gap-2 sm:grid-cols-2">
@@ -217,12 +218,12 @@ function AltCards({ alts, lang, rates, hidePrice = false }: { alts: AltClub[]; l
           </p>
           )}
           <div className="flex gap-2 mt-auto">
-            <Link rel="nofollow" href={a.bookHref} data-nf-track="alt_club_book"
+            {!noBook && <Link rel="nofollow" href={a.bookHref} data-nf-track="alt_club_book"
               className="flex-1 text-center py-2 rounded-lg border border-amber-500/70 text-brand-amber text-[12px] font-black hover:bg-amber-500/10">
               {t.altBook}
-            </Link>
+            </Link>}
             <Link href={a.href} data-nf-track="alt_club_details"
-              className="px-3 py-2 rounded-lg bg-muted border border-border text-[12px] font-bold text-foreground hover:text-brand-amber">
+              className={`${noBook ? "flex-1 text-center " : ""}px-3 py-2 rounded-lg bg-muted border border-border text-[12px] font-bold text-foreground hover:text-brand-amber`}>
               {t.altDetails}
             </Link>
           </div>
@@ -300,7 +301,7 @@ export function ClubBookingSection({
           )}
         </div>
 
-        <Link rel="nofollow" href={bookHref} data-nf-track="book_cta_inline"
+        <Link id="book-cta" rel="nofollow" href={bookHref} data-nf-track="book_cta_inline"
           className="block w-full text-center py-3 rounded-xl bg-amber-500 text-black font-black text-[14px] hover:bg-amber-400 transition-colors">
           {t.cta()}
         </Link>
@@ -355,7 +356,7 @@ export function ClubBookingSection({
               {t.moreH3(areaLabel)}
               {sameAltFrom && <span className="ml-1.5 text-[12px] font-bold text-brand-amber">· {t.allFrom(localFirst(alts[0].from!, lang, rates) ?? formatWon(alts[0].from!))}</span>}
             </h3>
-            <AltCards alts={alts} lang={lang} rates={rates} hidePrice={sameAltFrom} />
+            <AltCards alts={alts} lang={lang} rates={rates} hidePrice={sameAltFrom} noBook />
             <Link href={compareHref} data-nf-track="see_area_prices" className="inline-block mt-2 text-[12px] text-brand-amber underline underline-offset-2">
               {t.seeAll(areaLabel)} →
             </Link>

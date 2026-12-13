@@ -25,6 +25,7 @@ import { getKrwRates } from "@/lib/utils/currency";
 import { isRatingShown } from "@/lib/clubs/ratingDisplay";
 import { DmSpotlight } from "@/components/foreign/DmSpotlight";
 import { DM_SEOUL_ID } from "@/lib/clubs/gangnamPicks";
+import { ClubStickyBar } from "@/components/foreign/StickyReveal";
 import { clubAbout, CLUB_ABOUT_TITLE, CLUB_ABOUT_CHECKED } from "@/lib/clubs/clubAbout";
 
 // 일본어판 클럽 개별 페이지 — /en/clubs/[area]/[club] 과 완전히 동일한 구조를 복제.
@@ -554,11 +555,11 @@ export default async function JaClubDetailPage({
 
       </div>
 
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-10 px-4 pt-3 pb-4 pb-safe bg-card/95 backdrop-blur-sm border-t border-border">
+      <ClubStickyBar reveal={bookable}>
         <div className="flex items-stretch gap-2 w-full max-w-lg lg:max-w-[900px] mx-auto">
           {bookable ? (
             <Link rel="nofollow" href={bookHref}
-              data-nf-track="book_cta"
+              data-nf-track="book_cta_sticky"
               className="flex-[8] min-w-0 flex items-center justify-center py-3.5 rounded-xl bg-amber-500 text-black font-black text-[15px] hover:bg-amber-400 transition-colors">
               {seoBits.ctaShort}
             </Link>
@@ -578,7 +579,7 @@ export default async function JaClubDetailPage({
             lang="ja"
           />
         </div>
-      </div>
+      </ClubStickyBar>
       {/* 예약 유도 팝업(3초 뒤 1회). 예약 안 되는 클럽은 같은 지역 폼으로 — 폼이 예약 가능한 클럽을 추천한다. */}
       {/* 강남은 DM SEOUL 팝업(2026-12-04, DM 자기 페이지 제외), 그 외 지역은 컨시어지 팝업. 숨김 키 공유라 둘 중 하나만 뜬다. */}
       {club.area === "강남" ? (

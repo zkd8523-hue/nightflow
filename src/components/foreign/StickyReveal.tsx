@@ -49,3 +49,18 @@ export function StickyBookBar({ href, label, className = "" }: { href: string; l
     </StickyReveal>
   );
 }
+
+/**
+ * 클럽 상세 모바일 하단 바(예약 + 찜). reveal=true(예약 가능)면 예약 카드 버튼(id="book-cta")이 화면 위로 지나간 뒤에만 뜬다.
+ * 2026-12-14 운영자 지적: 첫 화면에 카드 버튼과 하단 고정 버튼이 동시에 보여 시끄럽다. 하단 버튼은 클럽 예약 클릭의
+ * 약 38%(90일 26/69)라 없애지 않고, 겹칠 때만 숨긴다. 예약 불가 페이지는 본문 버튼이 없어 항상 띄운다.
+ */
+export function ClubStickyBar({ reveal, children }: { reveal: boolean; children: ReactNode }) {
+  const cls = "lg:hidden px-4 pt-3 pb-4 pb-safe bg-card/95 backdrop-blur-sm border-t border-border";
+  if (!reveal) return <div className={`fixed bottom-0 inset-x-0 z-10 ${cls}`}>{children}</div>;
+  return (
+    <StickyReveal watchId="book-cta">
+      <div className={cls}>{children}</div>
+    </StickyReveal>
+  );
+}
