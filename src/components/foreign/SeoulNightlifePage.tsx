@@ -21,7 +21,8 @@ const FLOOR: Record<AreaKey, number> = {
 };
 const DM_FLOOR = clubFloor(DM_SEOUL_ID, "강남");
 const AREA_KO: Record<AreaKey, string> = { hongdae: "홍대", itaewon: "이태원", gangnam: "강남" };
-const ORDER: AreaKey[] = ["hongdae", "itaewon", "gangnam"];
+// 강남 먼저(2026-12-14): 외국인 예약 성사 9건이 전부 강남 — 돈 되는 동네를 위로.
+const ORDER: AreaKey[] = ["gangnam", "hongdae", "itaewon"];
 // 강남 고정 순서(운영자 2026-12-04). 나머지는 지역 대표 → featured_rank → 리뷰 많은 순.
 const PINNED: Partial<Record<AreaKey, string[]>> = { gangnam: ["Club Ace", "DM SEOUL", "Lion Super Club"] };
 
@@ -64,8 +65,8 @@ const COPY: Record<NightLang, Copy> = {
     h1: "Seoul Nightlife 2026: Which Area, Which Club, What It Costs",
     lead: "Seoul nightlife is three different scenes in three neighborhoods. Pick the one that fits your night — prices below are checked against the clubs' own menus.",
     pickTitle: "What kind of night do you want?",
-    chips: ["Hip-hop · young crowd", "International · English OK", "Big EDM rooms · tables", "Not clubbing · bars & food"],
-    compareTitle: "Hongdae vs Itaewon vs Gangnam",
+    chips: ["Big EDM rooms · tables", "Hip-hop · young crowd", "International · English OK", "Not clubbing · bars & food"],
+    compareTitle: "Gangnam vs Hongdae vs Itaewon",
     rowVibe: "Vibe",
     rowWalkin: "Walk-in",
     rowTable: "Table from",
@@ -126,8 +127,8 @@ const COPY: Record<NightLang, Copy> = {
     h1: "ソウルの夜遊び 2026：どのエリア、どのクラブ、いくらかかる？",
     lead: "ソウルの夜は3つのエリアでまったく別の顔を持っています。自分に合うエリアを選んでください — 料金は各クラブの実際のメニューで確認したものです。",
     pickTitle: "どんな夜にしたい？",
-    chips: ["ヒップホップ・若い客層", "国際的・英語OK", "大箱EDM・テーブル", "クラブ以外・バーとごはん"],
-    compareTitle: "弘大 vs 梨泰院 vs 江南",
+    chips: ["大箱EDM・テーブル", "ヒップホップ・若い客層", "国際的・英語OK", "クラブ以外・バーとごはん"],
+    compareTitle: "江南 vs 弘大 vs 梨泰院",
     rowVibe: "雰囲気",
     rowWalkin: "当日入場",
     rowTable: "テーブル",
@@ -185,8 +186,8 @@ const COPY: Record<NightLang, Copy> = {
     h1: "首尔夜生活 2026：去哪个区、去哪家、花多少钱",
     lead: "首尔夜生活是三个街区、三种完全不同的玩法。选一个适合你的 — 下面的价格都按各夜店的真实酒单核对过。",
     pickTitle: "你想要什么样的夜晚？",
-    chips: ["嘻哈 · 年轻人", "国际化 · 英语OK", "大场 EDM · 卡座", "不去夜店 · 酒吧和美食"],
-    compareTitle: "弘大 vs 梨泰院 vs 江南",
+    chips: ["大场 EDM · 卡座", "嘻哈 · 年轻人", "国际化 · 英语OK", "不去夜店 · 酒吧和美食"],
+    compareTitle: "江南 vs 弘大 vs 梨泰院",
     rowVibe: "氛围",
     rowWalkin: "直接入场",
     rowTable: "卡座",
@@ -244,8 +245,8 @@ const COPY: Record<NightLang, Copy> = {
     h1: "首爾夜生活 2026：去哪一區、去哪家、花多少錢",
     lead: "首爾夜生活是三個街區、三種完全不同的玩法。選一個適合你的 — 下面的價格都依各夜店的真實酒單核對過。",
     pickTitle: "你想要什麼樣的夜晚？",
-    chips: ["嘻哈 · 年輕人", "國際化 · 英語OK", "大場 EDM · 包廂", "不去夜店 · 酒吧和美食"],
-    compareTitle: "弘大 vs 梨泰院 vs 江南",
+    chips: ["大場 EDM · 包廂", "嘻哈 · 年輕人", "國際化 · 英語OK", "不去夜店 · 酒吧和美食"],
+    compareTitle: "江南 vs 弘大 vs 梨泰院",
     rowVibe: "氛圍",
     rowWalkin: "直接入場",
     rowTable: "包廂",
@@ -376,7 +377,7 @@ export async function SeoulNightlifePage({ lang }: { lang: NightLang }) {
   const { title, description } = seoulNightlifeMeta(lang);
   const clubs = await fetchAreaClubs(lang);
   const base = `https://nightflow.kr/${lang}`;
-  const chipHref = ["#hongdae", "#itaewon", "#gangnam", "#not-clubbing"];
+  const chipHref = ["#gangnam", "#hongdae", "#itaewon", "#not-clubbing"];
 
   const jsonLd = {
     "@context": "https://schema.org",

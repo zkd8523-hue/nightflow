@@ -39,7 +39,7 @@ const AREA_CONFIG: Record<
     koreanArea: "강남",
     en: "Gangnam",
     title:
-      "Gangnam Club Booking 2026 — VIP Tables, Apgujeong & Cheongdam Lounges (Seoul)",
+      "Gangnam Clubs 2026: Best Nightclubs for Foreigners & Table Prices",
     description:
       "Book Gangnam's best nightclubs and VIP lounges in Seoul. EDM clubs, hip-hop venues, Apgujeong & Cheongdam high-end lounges. Real prices, VIP tables, no broker, no Korean needed.",
     intro:
