@@ -20,7 +20,6 @@ import { benefitLabel } from "@/lib/utils/hotdeal";
 import { pinnedRank, isNewPinned } from "@/lib/clubs/pinnedClubs";
 import { distanceKm } from "@/lib/chat/areas";
 import { getCurrentCoords } from "@/lib/geo/currentCoords";
-import { KoStaySlot } from "@/components/affiliate/KoStaySlot";
 
 /** 3km 이내면 표시 */
 const NEAR_KM_THRESHOLD = 3;
@@ -363,12 +362,6 @@ export function ClubList({ clubs, activeCountMap, hotdealMap = {}, benefitTagsMa
       </div>
       )}
 
-      {/* 제휴 광고 — 리스트 보기에서만(지도는 전체화면 UI). 지역이 하나 선택됐을 때만 그 지역 숙소, 아니면 서울 섞어서 */}
-      {view === "list" && (
-        <div className="mt-3">
-          <KoStaySlot variant="night" compact placement="clubs_guide" area={filters.areas.length === 1 ? filters.areas[0] : null} />
-        </div>
-      )}
 
       {view === "map" ? (
         <ClubMap

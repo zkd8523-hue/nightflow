@@ -121,3 +121,7 @@ export function isAffPreview(): boolean {
     return false;
   }
 }
+
+/** 숙소(아고다) 카드 전체 스위치 — 2026-12-14 사장님 결정으로 한국어·외국어 모든 페이지에서 내림.
+ *  false면 AgodaStrip·KoStaySlot이 아무것도 그리지 않는다(아고다 API 호출·노출 계측도 없음). */
+export const HOTEL_CARDS_ON = false;

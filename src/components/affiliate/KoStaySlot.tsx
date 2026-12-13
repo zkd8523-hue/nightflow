@@ -7,6 +7,7 @@
 // 큐레이션 숙소가 없는 도시(인천·대구 등)는 숙소 카드 대신 그 도시 아고다 페이지 버튼 하나.
 // ⚠️ "남은 방 N개" 같은 거짓 희소성은 쓰지 않는다 — 실제 재고를 모른다. 일반적 사실과 D-day만.
 
+import { HOTEL_CARDS_ON } from "@/lib/affiliate/config";
 import { useEffect, useMemo, useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { AD_LABEL, AGODA_DISCLOSURE, isSeoulArea, toAffArea } from "@/lib/affiliate/config";
@@ -111,7 +112,12 @@ function fromLive(x: LiveStay): CuratedHotel {
   };
 }
 
-export function KoStaySlot({ variant, placement, area, club, date, compact = false, className = "" }: KoStaySlotProps) {
+export function KoStaySlot(props: KoStaySlotProps) {
+  if (!HOTEL_CARDS_ON) return null;
+  return <KoStaySlotCards {...props} />;
+}
+
+function KoStaySlotCards({ variant, placement, area, club, date, compact = false, className = "" }: KoStaySlotProps) {
   const affArea = toAffArea(area);
   // 큐레이션이 있는 곳: 홍대·이태원·강남·부산 + 서울 다른 동네(서울 숙소 섞어서)
   const listArea =

@@ -4,6 +4,7 @@
 // 큐레이션 숙소가 있으면 숙소 카드 + 가격대 칩, 없으면 지역 검색 카드 한 장으로 대체.
 // 사진·가격은 Lite API 연결 후 채운다 — 지금은 이름·태그·도보 시간·"가격 보기".
 
+import { HOTEL_CARDS_ON } from "@/lib/affiliate/config";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, BedDouble } from "lucide-react";
 import { AD_LABEL, AGODA_DISCLOSURE, toAffArea, type AffLang } from "@/lib/affiliate/config";
@@ -68,7 +69,12 @@ export interface AgodaStripProps {
   showFilters?: boolean;
 }
 
-export function AgodaStrip({ lang, placement, area, title, subtitle, stay = {}, className = "", showFilters = true, angle: forcedAngle }: AgodaStripProps) {
+export function AgodaStrip(props: AgodaStripProps) {
+  if (!HOTEL_CARDS_ON) return null;
+  return <AgodaStripCards {...props} />;
+}
+
+function AgodaStripCards({ lang, placement, area, title, subtitle, stay = {}, className = "", showFilters = true, angle: forcedAngle }: AgodaStripProps) {
   const affArea = toAffArea(area);
   const t = COPY[lang];
   // 각도는 마운트 후 정한다(서버 렌더와 어긋나지 않게 처음엔 taxi). 강제 지정이 없으면 세 가지를 섞는다.

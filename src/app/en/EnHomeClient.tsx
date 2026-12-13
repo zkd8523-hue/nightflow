@@ -26,7 +26,6 @@ import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { trackForeignEvent } from "@/lib/analytics/events";
 import { ForeignSidebar, type ForeignNavKey } from "@/components/foreign/ForeignShell";
 import { HALLOWEEN_2026, CHRISTMAS_2026, NYE_2026, LNY_2027, isHalloweenWindow, isChristmasWindow, isNyeWindow, isLnyWindow } from "@/lib/foreign/seasonal";
-import { AgodaStrip } from "@/components/affiliate/AgodaStrip";
 import { UrgencyLine } from "@/components/foreign/UrgencyLine";
 import { PlanMemoryHomeSection } from "@/components/foreign/plan/PlanMemoryHomeSection";
 import { SiteTabs, SiteTabsInline } from "@/components/foreign/plan/SiteTabs";
@@ -1596,17 +1595,6 @@ function FlagsTab({
           </details>
         ))}
         </div>
-      </div>
-
-      {/* 숙소 — "Know before you go"(How to protect yourself) 바로 아래(2026-10-22 운영자 결정).
-          지역 미지정이면 검색 카드 한 장뿐이라, 밤 거점인 홍대 큐레이션 숙소를 보여준다. */}
-      <div className="px-4 pb-5">
-        <AgodaStrip
-          lang={lang}
-          placement="foreign_home"
-          
-          showFilters={false}
-        />
       </div>
 
       {/* 가이드 인덱스 — 외국인이 실제로 불안해하는 것들(비용·복장·입장거부·혼자오기)에
