@@ -608,12 +608,20 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
   const [backupEmail, setBackupEmail] = useState("");
   // 검색 허용 경고(LINE/Instagram)를 읽고 체크했는지. 채널을 바꾸면 반드시 풀린다 —
   // LINE에서 체크한 채로 Instagram으로 옮기면 다른 설정 경로를 안 보고 통과해버린다.
-  const [contactWarnAck, setContactWarnAck] = useState(false);
   const [preferredLang, setPreferredLang] = useState<Lang>(lang);
   const [contactValue, setContactValue] = useState("");
   const [notes, setNotes] = useState("");
   const [loading, setLoading] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  // 연락처 단계 개편(2026-12-14 사장님): 이메일 하나만 필수, 메신저는 선택.
+  // 11/30~12/13 연락처 단계에 온 11명이 칸을 하나도 안 누르고 나갔고(요청 0), 메신저 ID는
+  // 잘못 적거나 검색이 막힌 경우가 많았다. 이메일은 backupEmail 상태에 담는다(임시저장 키 그대로).
+  // 메신저를 골라 값까지 적었으면 그게 1순위 연락처, 이메일은 backup_email로 같이 저장한다.
+  const appChosen: ContactType | null = contactType && contactType !== "email" && contactValue.trim() ? contactType : null;
+  const replyType: ContactType = appChosen ?? "email";
+  const replyValue = appChosen ? contactValue.trim() : backupEmail.trim();
+  const replyLabel = CONTACT_LABEL[replyType];
+  const replyBackup = appChosen ? backupEmail.trim() : "";
   // 여행 확정 게이트는 소프트화했다(2026-09-09). 예전엔 폼 앞에 "확정됐나요?" 화면을 두고
   // "아직 계획중"이면 홈으로 돌려보냈다 — 게이트 통과 91세션 중 8건만 제출, 계획 단계
   // 손님은 이메일 하나 못 남기고 이탈. 지금은 Step 1 안의 토글로 두고, 켜면 요청 대신
@@ -640,7 +648,8 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
   const [clubPick, setClubPick] = useState(false);
   const [budgetOpen, setBudgetOpen] = useState(false);
   const [stagedClubId, setStagedClubId] = useState<string | null>(null);
-  const [budgetSel, setBudgetSel] = useState(1); // 가운데("인기")가 기본
+  // 기본 선택 없음(-1, 2026-12-14 사장님) — 가운데(300만 등)가 미리 찍혀 있으면 첫눈에 금액에 놀라 나갔다.
+  const [budgetSel, setBudgetSel] = useState(-1);
   const [budgetCustom, setBudgetCustom] = useState("");
   const [budgetErr, setBudgetErr] = useState<string | null>(null);
   // 접수 번호 — id 앞 6자(대문자) = foreign_requests.ref_code(생성 컬럼, Migration 664). 이메일·관리자와 동일.
@@ -1050,8 +1059,7 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
 
   // 흔한 이메일 도메인 오타 감지 (gmail.con → gmail.com). 확인 시트에서 "고치기"로 제안.
   const emailTypoFix = (() => {
-    if (contactType !== "email") return null;
-    const [local, domain] = contactValue.trim().split("@");
+    const [local, domain] = backupEmail.trim().split("@");
     const fixed = domain ? COMMON_DOMAIN_TYPOS[domain.toLowerCase()] : undefined;
     return local && fixed ? `${local}@${fixed}` : null;
   })();
@@ -1109,42 +1117,19 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
       blocked("under_min_budget");
       return toast.error(minBudgetNotice);
     }
-    if (!guestName.trim()) {
-      blocked("no_name");
-      return toast.error(t("예약자 이름을 입력해주세요", "Enter the name for the booking", "予約者名を入力", "请填写预订人姓名"));
+    const em = backupEmail.trim();
+    if (!em) {
+      blocked("no_email");
+      return toast.error(t("이메일을 입력해주세요", "Enter your email", "メールアドレスを入力してください", "请填写邮箱", "請填寫信箱"));
     }
-    if (!contactType) {
-      blocked("no_contact_type");
-      return toast.error(t("연락받을 앱을 골라주세요", "Choose how we should reach you", "連絡方法を選んでください", "请选择联系方式", "請選擇聯絡方式"));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
+      blocked("email_invalid");
+      return toast.error(t("이메일 형식을 확인해주세요 (예: you@example.com)", "Check your email (e.g. you@example.com)", "メール形式を確認してください（例: you@example.com）", "请检查邮箱格式（如 you@example.com）", "請檢查信箱格式（如 you@example.com）"));
     }
-    if (!contactValue.trim()) {
-      blocked("no_contact");
-      return toast.error(t("연락처를 입력해주세요", "Enter your contact", "連絡先を入力", "请填写联系方式"));
-    }
-
-    // 형식 오타 차단 (소프트: 명백히 깨진 것만)
-    const contactErr = validateContact(contactType, contactValue);
-    if (contactErr) { blocked("contact_format_invalid"); return toast.error(contactErr); }
-
-    // 예비 이메일 — 메신저 ID는 상대 설정에 막혀 검색이 안 될 수 있다(실제로
-    // 2026-09-19 LINE ID 검색 실패로 ₩100만 예약을 놓쳤다). 이메일은 그 실패가 없다.
-    if (contactType !== "email") {
-      const be = backupEmail.trim();
-      if (!be) {
-        blocked("no_backup_email");
-        return toast.error(t("이메일도 함께 입력해주세요", "Add your email too", "メールアドレスも入力してください", "请一并填写邮箱", "請一併填寫信箱"));
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(be)) {
-        blocked("backup_email_invalid");
-        return toast.error(t("이메일 형식을 확인해주세요 (예: you@example.com)", "Check your email (e.g. you@example.com)", "メール形式を確認してください（例: you@example.com）", "请检查邮箱格式（如 you@example.com）", "請檢查信箱格式（如 you@example.com）"));
-      }
-    }
-
-    // 검색 허용 설정을 본인이 확인했는지. 값이 멀쩡해도 상대 설정이 막혀 있으면
-    // 우리가 못 찾고 리드가 통째로 증발하는데, 오타 검증으로는 못 걸러진다.
-    if (contactWarning[contactType] && !contactWarnAck) {
-      blocked("contact_warning_unacked");
-      return toast.error(t("연락처 설정 안내를 확인하고 체크해주세요", "Please read the note and tick the box", "ご案内を確認してチェックしてください", "请阅读提示并勾选确认", "請閱讀提示並勾選確認"));
+    // 메신저는 선택 — 적었을 때만 명백한 형식 오타를 막는다.
+    if (appChosen) {
+      const contactErr = validateContact(appChosen, contactValue);
+      if (contactErr) { blocked("contact_format_invalid"); return toast.error(contactErr); }
     }
 
     // 연락처를 눈으로 다시 확인 — 로그인 없앤 뒤 오타 하나에 리드 전체가 증발하므로.
@@ -1162,7 +1147,6 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
       // id를 클라이언트에서 만든다 — 익명(anon)은 SELECT 정책이 없어 INSERT … RETURNING을
       // 못 받는다. 접수 번호(NF-XXXXXX)는 이 id의 앞 6자 = DB ref_code 생성 컬럼과 같은 값.
       const newId = crypto.randomUUID();
-      if (!contactType) throw new Error("no_contact_type"); // handleSubmit에서 이미 막힌다 — 타입 좁히기용
       const { error } = await supabase.from("foreign_requests").insert({
         id: newId,
         user_id: userId,
@@ -1177,10 +1161,10 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
         selected_menu_total: picked?.total ?? null,
         club_ids: selectedClubIds,
         guest_name: guestName.trim() || null,
-        contact_type: contactType,
-        contact_value: contactValue.trim(),
-        // contactType이 email이면 같은 값이라 별도로 넣지 않는다.
-        backup_email: contactType === "email" ? null : backupEmail.trim() || null,
+        contact_type: replyType,
+        contact_value: replyValue,
+        // 메신저를 적었으면 이메일은 예비로. 이메일만이면 같은 값이라 넣지 않는다.
+        backup_email: replyBackup || null,
         notes: notes.trim() || null,
         utm_source: utm.utm_source,
         utm_medium: utm.utm_medium,
@@ -1803,7 +1787,7 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
     const localCode = isCurrencyCode(menuCurrency) ? menuCurrency : null;
     // 인덱스 0~2는 등급 버튼, 3~는 큰 금액 칩.
     const allOptions = [...mdBudgetOptions, ...bigBudgets];
-    const sel = Math.min(budgetSel, allOptions.length - 1);
+    const sel = budgetSel < 0 ? -1 : Math.min(budgetSel, allOptions.length - 1);
     const setSel = setBudgetSel;
     const custom = budgetCustom;
     const setCustom = setBudgetCustom;
@@ -1813,7 +1797,8 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
     const customKrw = localCode ? currencyToKrw(customNum, localCode, rates) : customNum;
     const floor = mdBudgetOptions[0];
     const tierLabels = budgetTierLabels;
-    const chosen = customNum > 0 ? customKrw : allOptions[sel];
+    const chosen = customNum > 0 ? customKrw : sel >= 0 ? allOptions[sel] : 0;
+    const nothingPicked = customNum === 0 && sel < 0;
     const money = (won: number) => localOf(won) ?? `₩${won.toLocaleString("en-US")}`;
     // 직접 입력은 손님이 친 숫자 그대로 보여준다 — 원화로 바꿨다 되돌리면 1만 원 반올림 때문에
     // 5,000달러가 "US$4,997"로 찍혔다(2026-10-02, 사용자 지적). 신청 금액(chosen)은 원화 그대로.
@@ -1825,6 +1810,7 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
       : null;
     const ctaMoney = typedLabel ?? (wonFirst ? wonText(chosen) : money(chosen));
     const go = () => {
+      if (nothingPicked) return;
       if (customNum > 0 && (!Number.isFinite(customKrw) || customKrw < floor)) {
         const lm = localOf(floor);
         setErr(t(`최소 ₩${floor.toLocaleString("en-US")}부터 가능해요`, `Minimum is ₩${floor.toLocaleString("en-US")}${lm ? ` (≈ ${lm})` : ""}`, `最低 ₩${floor.toLocaleString("en-US")}${lm ? `（≈ ${lm}）` : ""} からです`, `最低 ₩${floor.toLocaleString("en-US")}${lm ? `（≈ ${lm}）` : ""} 起`, `最低 ₩${floor.toLocaleString("en-US")}${lm ? `（≈ ${lm}）` : ""} 起`));
@@ -2035,10 +2021,13 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
           <button
             type="button"
             onClick={go}
-            className="w-full h-14 rounded-full bg-amber-500 text-black font-black text-[16px] flex items-center justify-center gap-1 hover:bg-amber-400 active:scale-[0.99] transition-all"
+            disabled={nothingPicked}
+            className="w-full h-14 rounded-full bg-amber-500 text-black font-black text-[16px] flex items-center justify-center gap-1 hover:bg-amber-400 active:scale-[0.99] transition-all disabled:opacity-40 disabled:hover:bg-amber-500 disabled:active:scale-100"
           >
-            {t(`${ctaMoney}(으)로 계속`, `Continue with ${ctaMoney}`, `${ctaMoney}で続ける`, `以 ${ctaMoney} 继续`, `以 ${ctaMoney} 繼續`)}
-            <ChevronRight className="w-4 h-4" strokeWidth={2.5} />
+            {nothingPicked
+              ? t("예산을 골라주세요", "Pick a budget", "予算を選んでください", "请选择预算", "請選擇預算")
+              : t(`${ctaMoney}(으)로 계속`, `Continue with ${ctaMoney}`, `${ctaMoney}で続ける`, `以 ${ctaMoney} 继续`, `以 ${ctaMoney} 繼續`)}
+            {!nothingPicked && <ChevronRight className="w-4 h-4" strokeWidth={2.5} />}
           </button>
           {canPickDrinks && (
             <button
@@ -3163,127 +3152,58 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
           : t("클럽·날짜 수정", "Edit details", "詳細を編集", "编辑详情")}
       </button>
 
-      {/* 예약자 이름 — 입구에서 확인하는 이름. 확인서 발행에 필수. */}
+      {/* 연락처 — 이메일 하나만 필수(2026-12-14). 이름은 확정 답장 때 받는다, 언어는 페이지 언어 그대로. */}
       <section>
-        {label(<UserRound className="w-4 h-4 text-money" />, t("예약자 이름", "Name for the booking", "予約者名", "预订人姓名", "預訂人姓名"))}
+        {label(<Mail className="w-4 h-4 text-money" />, t("이메일", "Email", "メールアドレス", "邮箱", "信箱"))}
         <input
-          value={guestName}
-          onChange={(e) => setGuestName(e.target.value)}
-          onFocus={focusOnce("name")}
-          autoComplete="name"
-          // "여권 표기" 문구는 출입국 서류처럼 무거웠다 — 아고다도 "Full name"만 받는다(운영자 2026-10-24).
-          placeholder={t("이름(성+이름)", "Full name", "お名前（フルネーム）", "姓名（全名）", "姓名（全名）")}
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          value={backupEmail}
+          onChange={(e) => setBackupEmail(e.target.value)}
+          onFocus={focusOnce("email")}
+          placeholder="you@example.com"
           className="w-full h-12 px-4 rounded-xl bg-card border border-border text-foreground text-[15px] focus:border-amber-500 outline-none"
         />
         <p className="text-[12px] text-muted-foreground mt-1.5">
-          {t("이 이름으로 입구 명단에 올려요", "We'll put this name on the guest list", "このお名前で入口のリストに登録します", "我们会用这个名字登记入场名单", "我們會用這個名字登記入場名單")}
+          {t("확정된 테이블과 가격을 여기로 보내드려요", "We send the confirmed table and price here", "確定したテーブルと料金をこちらにお送りします", "确认的卡座和价格会发到这里", "確認的包廂和價格會寄到這裡")}
         </p>
-      </section>
 
-      {/* 연락처 */}
-      <section>
-        {label(<MessageCircle className="w-4 h-4 text-money" />, t("연락처", "How to reach you", "連絡先", "联系方式"))}
+        {/* 메신저는 선택 — 더 빠른 답을 원하는 사람만. */}
+        <p className="text-[12px] font-bold text-foreground mt-4 mb-1.5">
+          {t("더 빠른 답을 원하면 (선택)", "Faster reply? (optional)", "より早い返信をご希望なら（任意）", "想更快回复？（可选）", "想更快回覆？（可選）")}
+        </p>
         <div className="flex flex-wrap gap-2 mb-2">
-          {CONTACT_TYPES.map((ct) => (
+          {CONTACT_TYPES.filter((ct) => ct !== "email").map((ct) => (
             <button
               key={ct}
               type="button"
-              onClick={() => { setContactType(ct); setContactWarnAck(false); }}
+              onClick={() => setContactType((cur) => (cur === ct ? null : ct))}
+              aria-pressed={contactType === ct}
               className={`px-3.5 py-1.5 rounded-full text-[12px] font-bold transition-all border ${contactType === ct ? "bg-inverse text-inverse-foreground border-transparent" : "bg-card text-muted-foreground border-border hover:text-foreground"}`}
             >
               {CONTACT_LABEL[ct]}
             </button>
           ))}
         </div>
-        {!contactType ? (
-          <p className="text-[12.5px] text-muted-foreground">
-            {t("연락받을 앱을 골라주세요", "Choose the app you actually use", "普段使っているアプリを選んでください", "请选择你常用的联系方式", "請選擇你常用的聯絡方式")}
-          </p>
-        ) : (
-        <>
-        <input
-          value={contactValue}
-          onChange={(e) => setContactValue(e.target.value)}
-          onFocus={focusOnce("contact")}
-          placeholder={contactPlaceholder[contactType]}
-          className="w-full h-12 px-4 rounded-xl bg-card border border-border text-foreground text-[15px] focus:border-amber-500 outline-none"
-        />
-        {contactHint[contactType] && (
-          <p className="text-[12px] text-muted-foreground mt-1.5">{contactHint[contactType]}</p>
-        )}
-
-        {/* 예비 이메일 — 메신저 ID가 검색 안 되면 연락이 끊긴다(2026-09-19 LINE 실패로
-            ₩100만 예약 유실). 이메일을 고른 경우엔 같은 값이라 묻지 않는다. */}
-        {contactType !== "email" && (
-          <div className="mt-3">
-            <p className="text-[12px] font-bold text-foreground mb-1.5">
-              {t("이메일*", "Email*", "メール*", "邮箱*", "信箱*")}
-            </p>
+        {contactType && contactType !== "email" && (
+          <>
             <input
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              value={backupEmail}
-              onChange={(e) => setBackupEmail(e.target.value)}
-              onFocus={focusOnce("email")}
-              placeholder="you@example.com"
+              value={contactValue}
+              onChange={(e) => setContactValue(e.target.value)}
+              onFocus={focusOnce("contact")}
+              placeholder={contactPlaceholder[contactType]}
               className="w-full h-12 px-4 rounded-xl bg-card border border-border text-foreground text-[15px] focus:border-amber-500 outline-none"
             />
-            <p className="text-[12px] text-muted-foreground mt-1.5">
-              {t(
-                `${contactLabel} 검색이 막혀 있으면 연락을 못 드려요. 이메일로도 보내드릴게요.`,
-                `If your ${contactLabel} ID can't be found, we can't reach you. We'll email you as well.`,
-                `${contactLabel} のID検索がオフだとご連絡できません。メールでもお送りします。`,
-                `如果无法搜索到你的 ${contactLabel}，我们就联系不上。我们也会发邮件给你。`,
-                `如果搜尋不到你的 ${contactLabel}，我們就聯絡不上。我們也會寄信給你。`
-              )}
-            </p>
-          </div>
+            {contactHint[contactType] && (
+              <p className="text-[12px] text-muted-foreground mt-1.5">{contactHint[contactType]}</p>
+            )}
+            {/* 체크박스는 뺐다(2026-12-14) — 안내만 남긴다. 이메일이 있으니 못 찾아도 연락은 된다. */}
+            {contactWarning[contactType] && (
+              <p className="text-[12px] text-amber-500/90 mt-1.5">{contactWarning[contactType]}</p>
+            )}
+          </>
         )}
-        {contactWarning[contactType] && (
-          <div className="mt-2 rounded-xl border border-amber-500/25 bg-amber-500/[0.04] p-3">
-            <p className="flex items-start gap-1.5 text-[12px] font-bold text-amber-500/90">
-              <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-[1px]" />
-              <span>{contactWarning[contactType]}</span>
-            </p>
-            <button
-              type="button"
-              onClick={() => setContactWarnAck((v) => !v)}
-              aria-pressed={contactWarnAck}
-              className="flex items-center gap-2 mt-2.5 text-[12px] font-bold text-left"
-            >
-              <span
-                className={`w-4 h-4 shrink-0 rounded-[5px] border flex items-center justify-center transition-colors ${contactWarnAck ? "bg-amber-500 border-amber-500" : "border-amber-500/50"}`}
-              >
-                {contactWarnAck && <Check className="w-3 h-3 text-black" strokeWidth={3} />}
-              </span>
-              <span className={contactWarnAck ? "text-muted-foreground" : "text-amber-500/90"}>
-                {t("확인했습니다", "I've checked this", "確認しました", "我已确认", "我已確認")}
-              </span>
-            </button>
-          </div>
-        )}
-        </>
-        )}
-      </section>
-
-      {/* 선호 언어 (컨시어지가 회신할 언어) */}
-      <section>
-        {label(<Languages className="w-4 h-4 text-money" />, t("선호 언어", "Preferred language", "希望の言語", "首选语言"))}
-        <div className="flex flex-wrap gap-2">
-          {LANGS.map((l) => (
-            <button
-              key={l.code}
-              type="button"
-              onClick={() => setPreferredLang(l.code)}
-              className={`px-3.5 py-1.5 rounded-full text-[12px] font-bold transition-all border ${
-                preferredLang === l.code ? "bg-inverse text-inverse-foreground border-transparent" : "bg-card text-muted-foreground border-border hover:text-foreground"
-              }`}
-            >
-              {l.label}
-            </button>
-          ))}
-        </div>
       </section>
 
       {/* 메모 */}
@@ -3299,23 +3219,6 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
         />
       </section>
 
-
-      {/* 붐비는 날 가격 안내 — 요청 보내기 직전(2026-11-01). 조재윤 건(9월 확정 → 할로윈 비딩으로 인상)은
-          예약할 때 아무 말도 못 들은 게 문제였다. 확인서는 이미 끝난 뒤라, 기대는 여기서 맞춘다. */}
-      <div className="rounded-2xl border border-amber-500/40 bg-amber-500/[0.08] px-4 py-3">
-        <p className="text-[13px] font-black text-foreground">
-          {t("📈 붐비는 날엔 가격이 오를 수 있어요", "📈 Busy nights can cost more", "📈 混雑日は料金が上がることがあります", "📈 热门夜晚价格可能上涨", "📈 熱門夜晚價格可能上漲")}
-        </p>
-        <p className="text-[12px] text-muted-foreground leading-relaxed mt-1 break-keep">
-          {t(
-            "할로윈·연말처럼 붐비는 날엔 클럽이 테이블 가격을 올릴 수 있어요. 그럴 땐 먼저 알려드리고, 금액을 추가해 자리를 지키거나 비용 없이 취소할 수 있어요.",
-            "On busy nights (like Halloween or New Year's Eve), clubs may raise table prices. If that happens, we'll tell you first, and you can add more to keep your table or cancel at no cost.",
-            "ハロウィンや年末など混雑する夜は、クラブがテーブル料金を上げることがあります。その場合は先にお知らせし、追加して席を確保するか、無料でキャンセルするかを選べます。",
-            "万圣节、跨年等热门夜晚，夜店可能会提高卡座价格。如有变动我们会先通知你，你可以加价保留卡座，或免费取消。",
-            "萬聖節、跨年等熱門夜晚，夜店可能會調高包廂價格。如有變動我們會先通知你，你可以加價保留包廂，或免費取消。"
-          )}
-        </p>
-      </div>
 
       <button
         ref={sendButtonRef}
@@ -3402,7 +3305,7 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
             {/* 타임라인 */}
             <div className="rounded-2xl bg-card border border-border p-4">
               {[
-                { done: true, active: false, title: t("접수 완료", "Request received", "受付完了", "已收到请求", "已收到請求"), sub: contactType === "email" ? t(`${contactValue.trim()}로 사본을 보냈어요`, `Copy sent to ${contactValue.trim()}`, `${contactValue.trim()} に控えを送信`, `副本已发送至 ${contactValue.trim()}`, `副本已寄至 ${contactValue.trim()}`) : t("방금", "Just now", "たった今", "刚刚", "剛剛") },
+                { done: true, active: false, title: t("접수 완료", "Request received", "受付完了", "已收到请求", "已收到請求"), sub: backupEmail.trim() ? t(`${backupEmail.trim()}로 사본을 보냈어요`, `Copy sent to ${backupEmail.trim()}`, `${backupEmail.trim()} に控えを送信`, `副本已发送至 ${backupEmail.trim()}`, `副本已寄至 ${backupEmail.trim()}`) : t("방금", "Just now", "たった今", "刚刚", "剛剛") },
                 { done: false, active: true, title: t("클럽이 테이블 확인 중", "Club confirming your table", "クラブがテーブルを確認中", "夜店正在确认桌位", "夜店正在確認包廂"), sub: t("메뉴판 기준으로 가격 검수", "Price checked against the club's menu", "メニューで価格を照合", "按酒单核对价格", "依酒單核對價格") },
                 { done: false, active: false, title: t(`${contactLabel}로 예약 패스 발송`, `Booking pass on ${contactLabel}`, `${contactLabel} で予約パス`, `通过 ${contactLabel} 发送入场凭证`, `透過 ${contactLabel} 傳送入場憑證`), sub: t("입구에서 여권과 함께 보여주세요", "Show it at the door with your passport", "入口でパスポートと一緒に提示", "入口出示凭证和护照", "入口出示憑證和護照") },
               ].map((step, i, arr) => (
@@ -3464,13 +3367,13 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
               ))}
               <div className="flex items-center justify-between text-[13px]">
                 <span className="text-muted-foreground">{t("회신", "Reply to", "返信先", "回复到", "回覆到")}</span>
-                <span className="font-bold text-foreground break-all text-right">{contactLabel} {contactValue.trim()}</span>
+                <span className="font-bold text-foreground break-all text-right">{replyLabel} {replyValue}</span>
               </div>
               {/* 예비 이메일도 눈으로 확인시킨다 — 오타 하나면 예비 경로가 의미 없어진다. */}
-              {contactType !== "email" && backupEmail.trim() && (
+              {replyBackup && (
                 <div className="flex items-center justify-between text-[13px]">
                   <span className="text-muted-foreground">{t("이메일", "Email", "メール", "邮箱", "信箱")}</span>
-                  <span className="font-bold text-foreground break-all text-right">{backupEmail.trim()}</span>
+                  <span className="font-bold text-foreground break-all text-right">{replyBackup}</span>
                 </div>
               )}
             </div>
@@ -3531,7 +3434,7 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
             {/* 예약조회 — 이 화면을 닫은 뒤에도 상태를 다시 볼 수 있는 유일한 경로.
                 접수확인 메일의 "예약조회" 버튼과 같은 곳으로 보낸다(Migration 691). */}
             {requestRef && (() => {
-              const lookupEmail = contactType === "email" ? contactValue.trim() : backupEmail.trim();
+              const lookupEmail = backupEmail.trim();
               const qs = new URLSearchParams({ ref: requestRef, lang: lang === "ko" ? "en" : lang });
               if (lookupEmail) qs.set("email", lookupEmail);
               return (
@@ -3584,18 +3487,21 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
           {/* 연락처 — 오타 확인 핵심 */}
           <div className="relative mt-5 rounded-2xl bg-muted/60 border border-border p-4 pt-5">
             <span className="absolute -top-3 left-4 text-[11px] font-black text-amber-500 bg-amber-500/15 border border-amber-500/40 px-3 py-1 rounded-full">
-              {contactLabel}
+              {replyLabel}
             </span>
             <p className="text-[20px] font-black text-foreground break-all leading-tight">
-              {contactValue.trim()}
+              {replyValue}
             </p>
+            {replyBackup && (
+              <p className="text-[13px] font-bold text-foreground break-all mt-1">{t("이메일", "Email", "メール", "邮箱", "信箱")} {replyBackup}</p>
+            )}
             <p className="text-[12px] text-amber-500 font-semibold mt-1 break-keep">
               {t("↑ 한 번만 확인!", "↑ double-check!", "↑ ご確認を！", "↑ 请核对!")}
             </p>
             {emailTypoFix && (
               <button
                 type="button"
-                onClick={() => setContactValue(emailTypoFix)}
+                onClick={() => setBackupEmail(emailTypoFix)}
                 className="mt-2 w-full text-left px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-[13px] text-amber-500 font-bold break-all"
               >
                 {t(`혹시 ${emailTypoFix} 아닌가요? 탭하면 고쳐요`, `Did you mean ${emailTypoFix}? Tap to fix`, `もしかして ${emailTypoFix}？タップで修正`, `是想输入 ${emailTypoFix} 吗?点击修正`)}
@@ -3605,10 +3511,12 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
 
           {/* 요약 */}
           <div className="mt-3 space-y-1.5 text-[13px]">
+            {guestName.trim() && (
             <div className="flex justify-between">
               <span className="text-muted-foreground">{t("예약자", "Name", "予約者", "预订人")}</span>
               <span className="text-foreground font-semibold">{guestName.trim()}</span>
             </div>
+            )}
             <div className="flex justify-between">
               <span className="text-muted-foreground">{t("날짜", "Date", "日付", "日期")}</span>
               <span className="text-foreground font-semibold">{eventDate}</span>
