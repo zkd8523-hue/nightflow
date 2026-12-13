@@ -7,6 +7,7 @@ import type { SeoLang } from "@/lib/seo/clubBookingSeo";
 import type { KrwRates } from "@/lib/utils/currency";
 import { approxLocal, displayItem } from "@/lib/foreign/premiumMenu";
 import { MIN_SHOWN_RATING } from "@/lib/clubs/ratingDisplay";
+import { ClubChatButtons } from "@/components/foreign/ClubChatButtons";
 
 // 외국어 클럽 상세의 "예약" 블록(서버 컴포넌트). 4개 언어 페이지가 공유한다.
 //
@@ -306,6 +307,8 @@ export function ClubBookingSection({
           {t.cta()}
         </Link>
         <p className="text-[12px] text-muted-foreground text-center -mt-2 break-keep">{t.trustLine}</p>
+        {/* 폼 대신 사람에게 바로 묻기 — WhatsApp·이메일(2026-12-14) */}
+        <ClubChatButtons lang={lang} clubName={name} />
         {altHint && (
           <Link href={`/${lang}/clubs/${areaSlug}/${altHint.slug}`} className="block text-center text-[13px] font-bold text-brand-amber hover:underline break-keep">
             {altHint.text}
