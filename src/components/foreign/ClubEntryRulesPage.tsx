@@ -36,6 +36,25 @@ export function ClubEntryRulesPage({ lang }: { lang: Lang }) {
         `韓國按「年齡年」算,不看具體生日。${year}年,${birthYear}年及以前出生的都能進。部分夜店有自己更高的門檻(如23歲以上)。`
       ),
     },
+    // 나이 "상한" 검색(hongdae age limit·korea club age limit 30 등) 대응 — GSC 2026-12 기준
+    // 노출은 많은데 클릭 0이던 검색어들. 사실 근거: 사장님 확인(2026-12-14) "공식 규정은 없고
+    // 클럽마다 문 앞에서 나이로 거르는 곳이 있다". 클럽 이름은 쓰지 않는다.
+    {
+      q: t(
+        "나이 상한도 있나요? 30대도 들어갈 수 있나요?",
+        "Is there a maximum age? Can I get in if I'm over 30?",
+        "年齢の上限はありますか？30代でも入れますか？",
+        "有年龄上限吗?30岁以上能进吗?",
+        "有年齡上限嗎?30歲以上能進嗎?"
+      ),
+      a: t(
+        "법으로 정해진 상한은 없습니다. 다만 일부 클럽(특히 홍대·강남)은 문 앞에서 자체 기준으로 나이를 보고 입장을 거절하기도 합니다. 클럽마다, 날마다 다르니 걱정된다면 가기 전에 확인하세요.",
+        "There's no legal maximum age. But some clubs — especially in Hongdae and Gangnam — run their own door policy and may turn older guests away. It varies by club and by night, so if you're worried, check before you go.",
+        "法律で決まった上限はありません。ただし一部のクラブ（特に弘大・江南）は入口で独自の基準で年齢を見て入場を断ることがあります。クラブや日によって違うので、気になる場合は行く前に確認してください。",
+        "法律上没有年龄上限。但部分夜店(尤其弘大、江南)会在门口按自己的标准看年龄,可能拒绝入场。每家店、每天都不一样,担心的话出发前先确认。",
+        "法律上沒有年齡上限。但部分夜店(尤其弘大、江南)會在門口按自己的標準看年齡,可能拒絕入場。每家店、每天都不一樣,擔心的話出發前先確認。"
+      ),
+    },
     {
       q: t(
         "여권을 꼭 가져가야 하나요?",

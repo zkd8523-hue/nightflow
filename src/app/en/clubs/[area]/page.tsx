@@ -76,7 +76,7 @@ const AREA_CONFIG: Record<
     koreanArea: "홍대",
     en: "Hongdae",
     title:
-      "Hongdae Club Booking 2026 — Hip-Hop, K-Pop & Foreigner-Friendly Nightclubs (Seoul)",
+      "Hongdae Clubs 2026: Best Nightclubs for Foreigners & Prices",
     description:
       "Book Hongdae's best hip-hop and K-pop nightclubs near Hongik University. Foreigner-friendly, English OK, real prices, no broker. Book with NightFlow and we request your table.",
     intro:

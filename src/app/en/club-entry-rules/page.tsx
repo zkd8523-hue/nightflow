@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { ClubEntryRulesPage } from "@/components/foreign/ClubEntryRulesPage";
 export const revalidate = 86400;
 export const metadata: Metadata = {
-  title: { absolute: "Korean Club Age Limit & ID Rules 2026 — Do Foreigners Need a Passport?" },
+  // 2026-12 GSC: 노출 1.1만·CTR 0.8% — "age limit"·"over 30" 검색이 많아 상한 질문을 제목·설명 앞에.
+  title: { absolute: `Korean Club Age Limit ${new Date().getFullYear()} — Minimum & Maximum Age, Passport Rules` },
   description:
-    "Korea uses 'year age': in 2026, born 2007 or earlier. Foreigners need a physical passport or ARC — no photos. Whether Seoul clubs accept foreigners, and what to bring.",
+    `Born ${new Date().getFullYear() - 19} or earlier to get in — but is there a maximum age? Some Seoul clubs turn older guests away at the door. Passport rules for foreigners and what to bring.`,
   keywords: [
     "Korean club age limit","Korea drinking age foreigner","do I need passport club Korea",
     "Seoul club ID requirement","can foreigners enter Korean clubs","Seoul club age",

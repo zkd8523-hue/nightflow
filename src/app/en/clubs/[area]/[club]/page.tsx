@@ -169,9 +169,10 @@ export async function generateMetadata({
     `${name} is a nightclub in ${areaEn}${area === "busan" ? "" : ", Seoul"}.`,
     // 비예약: "근처는 된다"를 평점 문장보다 앞에 — 뒤에 두면 160자 컷에 잘려 안 보였다(크리틱 2차)
     bookable ? null : seo.descAlt,
-    hours ? `Open ${hours}.` : null,
-    // translateClubMeta가 이미 "Entry ₩20,000"으로 주는 경우가 있어 "Entry Entry"가 났었다
-    fee ? (/^entry\b/i.test(fee) ? `${fee}.` : `Entry ${fee}.`) : null,
+    // 원문 "22:00 OPEN"이 그대로 와서 "Open Daily 22:00 OPEN."이 났었다 — 끝의 OPEN을 뗀다
+    hours ? `Open ${hours.replace(/\s*\bOPEN\b\.?\s*$/i, "")}.` : null,
+    // translateClubMeta가 이미 "Entry ₩20,000"·"Free entry"로 주는 경우가 있어 "Entry Free entry"가 났었다
+    fee ? (/\bentry\b/i.test(fee) ? `${fee}.` : `Entry ${fee}.`) : null,
     isRatingShown(club.google_rating) ? `Rated ${club.google_rating.toFixed(1)} on Google (${club.google_review_count ?? 0} reviews).` : null,
   ].filter(Boolean);
 
