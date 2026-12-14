@@ -32,6 +32,7 @@ import type { ClubMenuItem, ClubMenuCombo, ClubMenuVariant, SelectedMenuSnapshot
 import { effectiveTcRule, minBookableTotal, tcIsAlways } from "@/lib/booking/mdMenu";
 import { isRatingShown } from "@/lib/clubs/ratingDisplay";
 import { seasonalFloor, isSeasonalDate } from "@/lib/clubs/tablePricing";
+import { emailCompletions, suggestEmail } from "@/lib/utils/emailCheck";
 
 // 폼 Step 1의 "Where?" 카드에 붙는 지역 한 줄 설명 — 홈(EnHomeClient REGIONS)과 같은 문장.
 // 외국인은 지역 이름만으로는 못 고른다(2026-09-09). 이름 대신 "어떤 밤인지"로 고르게 한다.
@@ -240,6 +241,11 @@ const FALLBACK_MIN_BUDGET = FALLBACK_BUDGET_TIERS[0];
 // 예전 하드 게이트가 "Yes"를 기억하던 키. 소프트 게이트 전환 후에도 Continue 시 계속 찍어둔다 —
 // 다른 화면이 이 키로 "확정 손님"을 판별할 수 있게 호환용으로 남긴다.
 const TRIP_GATE_KEY = "nf_trip_gate_qualified";
+// 날짜만 고른 단계의 가벼운 저장(2026-12-15 사용자). 본 초안(FOREIGN_BOOKING_DRAFT_KEY)은 예산을 고른 뒤에만
+// 생기고 "나가시겠어요?" 경고·BackButton 가드와 묶여 있어, 날짜만 고른 손님까지 붙잡지 않도록 키를 나눈다.
+// 10/18 Lion 손님은 예산 전 단계에서 클럽 페이지를 4번 오가며 매번 날짜부터 다시 골랐다.
+const DATE_DRAFT_KEY = "nf_booking_draft_foreign_date";
+type ForeignDateDraft = { eventDate: string; groupSize: number; area: string };
 // WeChat은 2026-11-04에 뺐다(사용자 결정 — 접수 25건 중 선택 0건). 예전 요청의 wechat 값은 관리자 화면에서 그대로 보인다.
 const CONTACT_TYPES = ["whatsapp", "instagram", "email", "line"] as const;
 type ContactType = (typeof CONTACT_TYPES)[number];
@@ -613,7 +619,6 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
   const [contactValue, setContactValue] = useState("");
   const [notes, setNotes] = useState("");
   const [loading, setLoading] = useState(false);
-  const [showConfirm, setShowConfirm] = useState(false);
   // 연락처 단계 개편(2026-12-14 사장님): 이메일 하나만 필수, 메신저는 선택.
   // 11/30~12/13 연락처 단계에 온 11명이 칸을 하나도 안 누르고 나갔고(요청 0), 메신저 ID는
   // 잘못 적거나 검색이 막힌 경우가 많았다. 이메일은 backupEmail 상태에 담는다(임시저장 키 그대로).
@@ -739,13 +744,32 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
   // 위험은 없고(메뉴 시트는 이미 draft로 보호됨), beforeunload만 필요하다.
   useUnsavedFormGuard(hasProgress && formStep !== 4 && formStep !== 5);
   const [resumePrompt, setResumePrompt] = useState<ForeignDraft | null>(null);
+  const restoredDateRef = useRef<string | null>(null);
 
   // 마운트 시 1회 — 저장된 초안이 있으면 "이어하시겠습니까?"부터 묻는다.
   useEffect(() => {
     const draft = loadFormDraft<ForeignDraft>(draftKey);
-    if (draft?.picked) setResumePrompt(draft);
+    if (draft?.picked) { setResumePrompt(draft); return; }
+    // 예산 전 단계에서 나갔다 온 손님 — 묻지 않고 날짜·인원(·지역)을 채워 둔다.
+    // URL로 들고 온 값(시즌 페이지 날짜, 다른 지역)이 있으면 그게 이긴다.
+    const lite = loadFormDraft<ForeignDateDraft>(DATE_DRAFT_KEY);
+    if (!lite) return;
+    if (lite.groupSize) setGroupSize(lite.groupSize);
+    if (!presetAreaValid && lite.area && clubs.some((c) => c.area === lite.area)) setArea(lite.area);
+    const todayKst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    if (!presetDate && lite.eventDate && lite.eventDate >= todayKst && isClubOpenOn(selectedClubOpenDows, lite.eventDate)) {
+      restoredDateRef.current = lite.eventDate;
+      setEventDate(lite.eventDate);
+      setDateOpen(false);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // 날짜를 고른 순간부터 가볍게 저장 — 접수 완료(4)·완료 후 화면(5)에선 안 한다.
+  useEffect(() => {
+    if (!eventDate || formStep === 4 || formStep === 5) return;
+    saveFormDraft<ForeignDateDraft>(DATE_DRAFT_KEY, { eventDate, groupSize, area });
+  }, [eventDate, groupSize, area, formStep]);
 
   // 진행 중인 입력을 계속 저장 — 강제종료돼도 다음 방문 때 복원 후보가 된다.
   useEffect(() => {
@@ -777,6 +801,9 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
   };
   const focusOnce = (field: string) => () => trackOnce("foreign_form_field_focus", { field });
   const sendButtonRef = useRef<HTMLButtonElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+  const typoWarnedRef = useRef(false);
+  const [emailError, setEmailError] = useState<string | null>(null);
   useEffect(() => {
     if (formStep !== 3) return;
     trackOnce("foreign_contact_step_view");
@@ -790,7 +817,7 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formStep]);
   // 시즌 페이지에서 날짜를 들고 온 그대로면 "date_preset" — 클럽 프리셋과 같은 이유로 "date"와 나눈다.
-  useEffect(() => { if (eventDate) trackFieldOnce(presetDate && eventDate === presetDate ? "date_preset" : "date"); }, [eventDate]);
+  useEffect(() => { if (eventDate) trackFieldOnce(presetDate && eventDate === presetDate ? "date_preset" : restoredDateRef.current === eventDate ? "date_restored" : "date"); }, [eventDate]);
   useEffect(() => {
     if (selectedClubIds.length === 0) return;
     const preset = presetClubRef.current;
@@ -1127,14 +1154,20 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
       blocked("under_min_budget");
       return toast.error(minBudgetNotice);
     }
+    // 이메일 문제는 토스트 대신 칸 아래 빨간 안내 + 그 칸으로 커서 이동(2026-12-15 사용자: 토스트 없애자).
     const em = backupEmail.trim();
+    const showEmailError = (msg: string) => {
+      setEmailError(msg);
+      emailInputRef.current?.focus();
+      emailInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
     if (!em) {
       blocked("no_email");
-      return toast.error(t("이메일을 입력해주세요", "Enter your email", "メールアドレスを入力してください", "请填写邮箱", "請填寫信箱"));
+      return showEmailError(t("이메일을 입력해주세요", "Enter your email", "メールアドレスを入力してください", "请填写邮箱", "請填寫信箱"));
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
       blocked("email_invalid");
-      return toast.error(t("이메일 형식을 확인해주세요 (예: you@example.com)", "Check your email (e.g. you@example.com)", "メール形式を確認してください（例: you@example.com）", "请检查邮箱格式（如 you@example.com）", "請檢查信箱格式（如 you@example.com）"));
+      return showEmailError(t("이메일 형식을 확인해주세요 (예: you@example.com)", "Check your email (e.g. you@example.com)", "メール形式を確認してください（例: you@example.com）", "请检查邮箱格式（如 you@example.com）", "請檢查信箱格式（如 you@example.com）"));
     }
     // 메신저는 선택 — 적었을 때만 명백한 형식 오타를 막는다.
     if (appChosen) {
@@ -1142,11 +1175,21 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
       if (contactErr) { blocked("contact_format_invalid"); return toast.error(contactErr); }
     }
 
-    // 연락처를 눈으로 다시 확인 — 로그인 없앤 뒤 오타 하나에 리드 전체가 증발하므로.
-    setShowConfirm(true);
+    // 확인 시트("연락처가 맞나요?")는 뺐다(2026-12-15 사용자) — 보내기 한 번에 접수.
+    // 오타 교정이 칸 바로 아래에 뜨므로, 오타가 의심될 때만 첫 보내기를 한 번 멈추고 그 칸을 보여준다.
+    // (로그인 없앤 뒤 연락처가 유일한 회신선이라 오타 하나에 리드가 증발한다.) 두 번째 누르면 그대로 보낸다.
+    const typoFix = emailTypoFix ?? suggestEmail(backupEmail);
+    if (typoFix && typoFix !== em.toLowerCase() && !typoWarnedRef.current) {
+      typoWarnedRef.current = true;
+      blocked("email_typo_pending");
+      emailInputRef.current?.focus();
+      emailInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    void doSubmit();
   };
 
-  // 확인 시트의 "보내기" → 실제 INSERT
+  // 보내기 → 실제 INSERT (확인 시트 없음, 2026-12-15)
   const doSubmit = async () => {
     setLoading(true);
     try {
@@ -1184,6 +1227,7 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
       if (error) throw error;
 
       clearFormDraft(draftKey);
+      clearFormDraft(DATE_DRAFT_KEY);
       // 운영자 푸시는 foreign_requests INSERT 트리거(Mig 455)가 자동 발송
       // 전환 완료 측정 (SOP 6단계 대체 지표 — puzzle_created는 외국인 미발동)
       trackForeignEvent("foreign_request_submitted", {
@@ -1198,7 +1242,6 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
       });
 
       setRequestRef(`NF-${newId.slice(0, 6).toUpperCase()}`);
-      setShowConfirm(false);
       // 예전엔 토스트 하나 띄우고 바로 홈으로 보냈다 — 몇 분간 술을 고르고
       // 연락처까지 넣은 손님이 토스트가 사라지면 정말 접수됐는지 확인할
       // 방법이 없었다. 접수 확인 화면(4단계)으로 대신한다.
@@ -3176,12 +3219,49 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
           type="email"
           inputMode="email"
           autoComplete="email"
+          ref={emailInputRef}
           value={backupEmail}
-          onChange={(e) => setBackupEmail(e.target.value)}
+          onChange={(e) => { setBackupEmail(e.target.value); if (emailError) setEmailError(null); }}
           onFocus={focusOnce("email")}
           placeholder="you@example.com"
-          className="w-full h-12 px-4 rounded-xl bg-card border border-border text-foreground text-[15px] focus:border-amber-500 outline-none"
+          aria-invalid={!!emailError}
+          className={`w-full h-12 px-4 rounded-xl bg-card border text-foreground text-[15px] outline-none ${emailError ? "border-red-500" : "border-border focus:border-amber-500"}`}
         />
+        {emailError && <p role="alert" className="mt-1.5 text-[13px] font-bold text-red-500">{emailError}</p>}
+        {/* 입력 중 완성 후보 + 오타 교정(2026-12-14). 오타 교정은 예전엔 확인 시트에서만 보였다. */}
+        {(() => {
+          const typoFix = emailTypoFix ?? suggestEmail(backupEmail);
+          if (typoFix && typoFix !== backupEmail.trim().toLowerCase()) {
+            return (
+              <button
+                type="button"
+                onClick={() => { setBackupEmail(typoFix); setEmailError(null); trackEvent("foreign_email_suggest_click", { lang: preferredLang, kind: "typo" }); }}
+                className="mt-2 w-full text-left px-3.5 py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-[13px] text-amber-500 font-bold break-all"
+              >
+                {t(`혹시 ${typoFix} 아닌가요? 탭하면 고쳐요`, `Did you mean ${typoFix}? Tap to fix`, `もしかして ${typoFix}？タップで修正`, `是想输入 ${typoFix} 吗?点击修正`, `是想輸入 ${typoFix} 嗎?點擊修正`)}
+              </button>
+            );
+          }
+          const options = emailCompletions(backupEmail, lang);
+          if (options.length === 0) return null;
+          return (
+            <div className="mt-2 flex flex-wrap gap-2">
+              {options.map((o) => {
+                const at = o.indexOf("@");
+                return (
+                  <button
+                    key={o}
+                    type="button"
+                    onClick={() => { setBackupEmail(o); setEmailError(null); trackEvent("foreign_email_suggest_click", { lang: preferredLang, kind: "complete", domain: o.slice(at + 1) }); }}
+                    className="max-w-full px-3.5 py-2 rounded-full bg-card border border-border text-[13px] text-foreground break-all hover:border-amber-500"
+                  >
+                    {o.slice(0, at)}<span className="font-bold text-amber-500">{o.slice(at)}</span>
+                  </button>
+                );
+              })}
+            </div>
+          );
+        })()}
 
         {/* 메신저 선택(「Faster reply? (optional)」 WhatsApp·Instagram·LINE)은 뺐다(2026-12-14 사용자) — 이메일만 받는다.
             빨리 대화하고 싶은 손님은 아래 「Rather just chat?」 버튼으로 바로 연다. */}
@@ -3216,21 +3296,6 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
       <p className="text-center text-[12px] text-muted-foreground -mt-3">
         {t("지금은 결제 없음 · 당일 클럽에서 결제", "No payment now · Pay the club on the night", "今はお支払い不要 · 当日クラブでお支払い", "现在无需付款 · 当晚在夜店付款", "現在無需付款 · 當晚在夜店付款")}
       </p>
-      {/* 개인정보·약관 고지(2026-12-11) — 여권 이름·연락처를 받으면서 수집·제공 안내가 없었다.
-          클럽(MD)에 이름·인원·연락처를 넘기는 것(제3자 제공)을 제출 직전에 알린다. 문구는 개인정보처리방침과 같게. */}
-      <p className="text-center text-[11px] leading-relaxed text-muted-foreground/80 -mt-2 break-keep">
-        {t("요청을 보내면 ", "By sending, you agree to our ", "送信すると", "提交即表示您同意我们的", "送出即表示您同意我們的")}
-        <Link href={`/${lang === "ko" ? "en" : lang}/terms`} className="underline underline-offset-2">{t("이용약관", "Terms", "利用規約", "服务条款", "服務條款")}</Link>
-        {t("과 ", " and ", "と", "和", "和")}
-        <Link href={`/${lang === "ko" ? "en" : lang}/privacy`} className="underline underline-offset-2">{t("개인정보처리방침", "Privacy Policy", "プライバシーポリシー", "隐私政策", "隱私權政策")}</Link>
-        {t(
-          "에 동의하게 돼요. 테이블 준비를 위해 이름·인원·연락처를 클럽에 전달해요.",
-          ". To arrange your table, we share your name, group size and contact details with the club.",
-          "に同意したことになります。テーブル手配のため、お名前・人数・連絡先をクラブにお伝えします。",
-          "。为安排卡座，我们会将您的姓名、人数和联系方式提供给夜店。",
-          "。為安排包廂，我們會將您的姓名、人數和聯絡方式提供給夜店。"
-        )}
-      </p>
 
       {/* 폼 대신 대화(2026-10-20). 10/3~10/20 실측: 예산까지 고른 20명 중 이 단계에서 14명이 이름도
           안 쓰고 나갔다 — 이름·연락처·예비 이메일·확정 체크를 한 번에 요구하는 게 벽. 고른 내용
@@ -3244,6 +3309,21 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
         </div>
         <ContactButtons lang={lang} message={chatMessage} source="form_step3" step={formStep} />
       </section>
+      {/* 개인정보·약관 고지(2026-12-11, 12-15 대화 상자 아래로 이동) — 여권 이름·연락처를 받으면서 수집·제공 안내가 없었다.
+          클럽(MD)에 이름·인원·연락처를 넘기는 것(제3자 제공)을 제출 직전에 알린다. 문구는 개인정보처리방침과 같게. */}
+      <p className="text-center text-[11px] leading-relaxed text-muted-foreground/80 break-keep">
+        {t("요청을 보내면 ", "By sending, you agree to our ", "送信すると", "提交即表示您同意我们的", "送出即表示您同意我們的")}
+        <Link href={`/${lang === "ko" ? "en" : lang}/terms`} className="underline underline-offset-2">{t("이용약관", "Terms", "利用規約", "服务条款", "服務條款")}</Link>
+        {t("과 ", " and ", "と", "和", "和")}
+        <Link href={`/${lang === "ko" ? "en" : lang}/privacy`} className="underline underline-offset-2">{t("개인정보처리방침", "Privacy Policy", "プライバシーポリシー", "隐私政策", "隱私權政策")}</Link>
+        {t(
+          "에 동의하게 돼요. 테이블 준비를 위해 이름·인원·연락처를 클럽에 전달해요.",
+          ". To arrange your table, we share your name, group size and contact details with the club.",
+          "に同意したことになります。テーブル手配のため、お名前・人数・連絡先をクラブにお伝えします。",
+          "。为安排卡座，我们会将您的姓名、人数和联系方式提供给夜店。",
+          "。為安排包廂，我們會將您的姓名、人數和聯絡方式提供給夜店。"
+        )}
+      </p>
       </>
       )}
 
@@ -3492,104 +3572,6 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
       })()}
 
 
-      {/* 전송 전 최종 확인 — 연락처 오타 자가 검수(로그인 없앤 뒤 유일한 회신선) */}
-      <Sheet open={showConfirm} onOpenChange={(o) => { if (!loading) setShowConfirm(o); }}>
-        <SheetContent side="bottom" className="rounded-t-3xl bg-card border-border max-w-lg mx-auto p-5 pb-8">
-          <SheetTitle className="text-2xl font-black text-foreground tracking-tight">
-            {t("연락처가 맞나요?", "Confirm your contact", "連絡先を確認", "确认联系方式")}
-          </SheetTitle>
-
-          {/* 연락처 — 오타 확인 핵심 */}
-          <div className="relative mt-5 rounded-2xl bg-muted/60 border border-border p-4 pt-5">
-            <span className="absolute -top-3 left-4 text-[11px] font-black text-amber-500 bg-amber-500/15 border border-amber-500/40 px-3 py-1 rounded-full">
-              {replyLabel}
-            </span>
-            <p className="text-[20px] font-black text-foreground break-all leading-tight">
-              {replyValue}
-            </p>
-            {replyBackup && (
-              <p className="text-[13px] font-bold text-foreground break-all mt-1">{t("이메일", "Email", "メール", "邮箱", "信箱")} {replyBackup}</p>
-            )}
-            <p className="text-[12px] text-amber-500 font-semibold mt-1 break-keep">
-              {t("↑ 한 번만 확인!", "↑ double-check!", "↑ ご確認を！", "↑ 请核对!")}
-            </p>
-            {emailTypoFix && (
-              <button
-                type="button"
-                onClick={() => setBackupEmail(emailTypoFix)}
-                className="mt-2 w-full text-left px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/40 text-[13px] text-amber-500 font-bold break-all"
-              >
-                {t(`혹시 ${emailTypoFix} 아닌가요? 탭하면 고쳐요`, `Did you mean ${emailTypoFix}? Tap to fix`, `もしかして ${emailTypoFix}？タップで修正`, `是想输入 ${emailTypoFix} 吗?点击修正`)}
-              </button>
-            )}
-          </div>
-
-          {/* 요약 */}
-          <div className="mt-3 space-y-1.5 text-[13px]">
-            {guestName.trim() && (
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">{t("예약자", "Name", "予約者", "预订人")}</span>
-              <span className="text-foreground font-semibold">{guestName.trim()}</span>
-            </div>
-            )}
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">{t("날짜", "Date", "日付", "日期")}</span>
-              <span className="text-foreground font-semibold">{eventDate}</span>
-            </div>
-            {area && (
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">{t("지역", "Area", "エリア", "区域")}</span>
-                <span className="text-foreground font-semibold">{areaLabel(area, lang)}</span>
-              </div>
-            )}
-            {selectedClubIds.length > 0 && (
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground shrink-0">{t("선택 클럽", "Clubs", "クラブ", "夜店")}</span>
-                <span className="text-foreground font-semibold text-right break-keep">
-                  {selectedClubIds
-                    .map((id) => {
-                      const c = clubs.find((cl) => cl.id === id);
-                      return c ? displayClubName(c) : null;
-                    })
-                    .filter(Boolean)
-                    .join(", ")}
-                </span>
-              </div>
-            )}
-            {picked && (
-              <div className="flex justify-between">
-                <span className="text-muted-foreground">{picked.snapshot.md_recommend ? t("예산 (클럽 추천)", "Budget (club suggests)", "予算（クラブおまかせ）", "预算（夜店推荐）", "預算（夜店推薦）") : t("총액", "Total", "合計", "总额")}</span>
-                <span className="text-money font-black tabular-nums">
-                  ₩{picked.total.toLocaleString("en-US")}
-                </span>
-              </div>
-            )}
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">{t("인원", "People", "人数", "人数")}</span>
-              <span className="text-foreground font-semibold">{groupSize}</span>
-            </div>
-          </div>
-
-          <div className="mt-5 flex gap-2">
-            <button
-              type="button"
-              onClick={() => setShowConfirm(false)}
-              disabled={loading}
-              className="flex-1 py-3.5 rounded-full bg-muted text-foreground font-bold disabled:opacity-50"
-            >
-              {t("수정할게요", "Edit", "修正", "修改")}
-            </button>
-            <button
-              type="button"
-              onClick={doSubmit}
-              disabled={loading}
-              className="flex-[1.5] py-3.5 rounded-full bg-amber-500 text-black font-black hover:bg-amber-400 disabled:opacity-50"
-            >
-              {loading ? t("전송 중…", "Sending…", "送信中…", "提交中…") : t("네, 보낼게요", "Yes, send", "はい、送信", "确认发送")}
-            </button>
-          </div>
-        </SheetContent>
-      </Sheet>
 
       {/* 예산 시트 — 날짜 다음 기본(2026-10-02). 메뉴판은 이 안의 링크로만 연다. */}
       <Sheet open={budgetOpen} onOpenChange={setBudgetOpen}>

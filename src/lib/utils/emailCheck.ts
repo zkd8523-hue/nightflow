@@ -71,3 +71,26 @@ export function suggestEmail(email: string): string | null {
   if (best && bestDist > 0 && bestDist <= 2) return `${local}@${best}`;
   return null;
 }
+
+// 이메일 입력 중 완성 후보(2026-12-14) — 외국인 예약 폼. "minki"까지 치면 minki@gmail.com 등을 띄워
+// 탭 한 번에 채운다. 칸은 하나 그대로(도메인 드롭다운으로 쪼개면 회사 메일·폰 자동완성이 깨진다).
+// 언어별 목록은 흔히 쓰는 도메인 기준 — 실제 손님 이메일과 대조해 조정할 것.
+const COMPLETION_DOMAINS: Record<string, string[]> = {
+  en: ["gmail.com", "icloud.com", "outlook.com", "yahoo.com", "hotmail.com"],
+  ja: ["gmail.com", "yahoo.co.jp", "icloud.com", "outlook.com"],
+  zh: ["qq.com", "163.com", "gmail.com", "outlook.com"],
+  "zh-tw": ["gmail.com", "yahoo.com.tw", "icloud.com", "outlook.com"],
+};
+
+export function emailCompletions(input: string, lang: string, max = 3): string[] {
+  const v = input.trim();
+  if (!v || /\s/.test(v)) return [];
+  const domains = COMPLETION_DOMAINS[lang] ?? COMPLETION_DOMAINS.en;
+  const at = v.indexOf("@");
+  if (at === -1) return domains.slice(0, max).map((d) => `${v}@${d}`);
+  if (at === 0 || v.indexOf("@", at + 1) !== -1) return [];
+  const local = v.slice(0, at);
+  const partial = v.slice(at + 1).toLowerCase();
+  if (domains.includes(partial)) return []; // 이미 완성
+  return domains.filter((d) => d.startsWith(partial)).slice(0, max).map((d) => `${local}@${d}`);
+}
