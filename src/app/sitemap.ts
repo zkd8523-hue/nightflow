@@ -4,6 +4,7 @@ import { eventSlug } from "@/lib/events/slug";
 import { createServerClient } from "@supabase/ssr";
 import { clubSlug, canonicalAreaSlug } from "@/lib/clubs/slug";
 import { fetchMenuClubIds, isBookable } from "@/lib/clubs/bookable";
+import { loadQaClubs, loadPairs } from "@/lib/foreign/clubQa";
 import { EN_BLOG_RAW } from "@/content/en-blog/posts.generated";
 
 const BASE_URL = "https://nightflow.kr";
@@ -478,11 +479,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         }));
     }
 
+    // 질문별 영어 페이지(2026-12-14) — 예약 가능 클럽의 테이블 가격 + 같은 지역 비교. 실패해도 나머지 사이트맵은 살린다.
+    let qaRoutes: MetadataRoute.Sitemap = [];
+    try {
+      const [qaClubs, qaPairs] = await Promise.all([loadQaClubs(), loadPairs()]);
+      qaRoutes = [
+        ...qaClubs.map((c) => ({ url: `${BASE_URL}${c.href}/table-price`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.85 })),
+        ...qaPairs.map((p) => ({ url: `${BASE_URL}/en/compare/${p.slug}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.75 })),
+      ];
+    } catch (e) {
+      console.error("[sitemap] 질문별 페이지 목록 실패", e);
+    }
+
     return [
       ...staticRoutes,
       ...auctionRoutes,
       ...clubRoutes,
       ...enClubRoutes,
+      ...qaRoutes,
       ...puzzleRoutes,
       ...mdRoutes,
       ...lineupRoutes,

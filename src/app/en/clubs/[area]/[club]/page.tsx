@@ -484,6 +484,12 @@ export default async function EnClubDetailPage({
             rates={fxRates}
           />
         )}
+        {/* 질문별 페이지(2026-12-14)로 가는 내부 링크 — 크롤러가 가격 페이지를 찾는 길 */}
+        {bookable && (
+          <Link href={`/en/clubs/${area}/${clubSlug(name)}/table-price`} className="block text-[13px] font-bold text-brand-amber hover:underline">
+            {name} table price per person &amp; menu →
+          </Link>
+        )}
 
         {/* 핵심 정보 — 검색 질의에 그대로 대응하는 항목들 */}
         <section>
