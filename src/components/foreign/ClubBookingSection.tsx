@@ -2,13 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import type { ClubPriceSummary } from "@/lib/clubs/tablePricing";
-import { formatWon, clubFloor, CLUB_MIN_SPEND_OVERRIDE, representativeItems } from "@/lib/clubs/tablePricing";
+import { formatWon, clubFloor, CLUB_MIN_SPEND_OVERRIDE, representativeItems, itemsToReachFloor } from "@/lib/clubs/tablePricing";
 import { clubTagline, clubAltHint } from "@/lib/clubs/clubTagline";
 import type { SeoLang } from "@/lib/seo/clubBookingSeo";
 import type { KrwRates } from "@/lib/utils/currency";
 import { approxLocal, displayItem } from "@/lib/foreign/premiumMenu";
 import { MIN_SHOWN_RATING } from "@/lib/clubs/ratingDisplay";
 import { ClubChatButtons } from "@/components/foreign/ClubChatButtons";
+import { GuestReviewsSection } from "@/components/foreign/GuestReviews";
+import type { GuestReview } from "@/lib/foreign/guestReviewsShared";
 
 // 외국어 클럽 상세의 "예약" 블록(서버 컴포넌트). 4개 언어 페이지가 공유한다.
 //
@@ -55,6 +57,8 @@ type Props = {
   hours?: string | null;
   /** 영업 요일(0=일). hours가 없을 때만 요약 문장에 쓴다 */
   openDows?: number[] | null;
+  /** NightFlow 예약 손님 리뷰(전체) — 버튼 위 한 줄 인용용 */
+  guestReviews?: GuestReview[];
 };
 
 
@@ -72,6 +76,7 @@ const T = {
     steps: ["Pick your date, group size and bottles from the club's menu.", "We confirm everything with the club in Korean.", "You get the final price in writing. Pay the club on the night."],
     cta: () => `Request a table`,
     onMenu: (names: string) => `On the menu: ${names}`,
+    bottles: (n: number) => `About ${n} bottle${n === 1 ? "" : "s"}`,
     trustLine: "Final price confirmed in writing before the night · Pay the club directly",
     howItWorks: "How booking works",
     allFrom: (p: string) => `All from ${p}`,
@@ -103,6 +108,7 @@ const T = {
     steps: ["日程・人数を選び、クラブのメニューからボトルを選択。", "NightFlowがクラブに韓国語で確認。", "最終金額を文面でお知らせ。当日クラブでお支払い。"],
     cta: () => `テーブルをリクエスト`,
     onMenu: (names: string) => `メニュー：${names}`,
+    bottles: (n: number) => `ボトル約${n}本分`,
     trustLine: "最終金額は当日前に書面で確定 · お支払いはクラブへ直接",
     howItWorks: "予約の流れ",
     allFrom: (p: string) => `すべて${p}〜`,
@@ -134,6 +140,7 @@ const T = {
     steps: ["选择日期、人数，从夜店酒单选酒。", "我们用韩语向夜店确认所有细节。", "书面告知最终价格。当晚在夜店付款。"],
     cta: () => `申请卡座`,
     onMenu: (names: string) => `酒单：${names}`,
+    bottles: (n: number) => `约${n}瓶酒`,
     trustLine: "当晚前书面确认最终价格 · 直接向夜店付款",
     howItWorks: "预订流程",
     allFrom: (p: string) => `均 ${p} 起`,
@@ -166,6 +173,7 @@ const T = {
     steps: ["選擇日期、人數,從夜店酒單選酒。", "我們用韓語向夜店確認所有細節。", "書面告知最終價格。當晚在夜店付款。"],
     cta: () => `申請包廂`,
     onMenu: (names: string) => `酒單：${names}`,
+    bottles: (n: number) => `約${n}瓶酒`,
     trustLine: "當晚前書面確認最終價格 · 直接向夜店付款",
     howItWorks: "訂位流程",
     allFrom: (p: string) => `皆 ${p} 起`,
@@ -244,7 +252,7 @@ function AltCards({ alts, lang, rates, hidePrice = false, noBook = false }: { al
 
 export function ClubBookingSection({
   lang, clubId, name, areaLabel, areaKo, areaSlug, bookable, pricing, tableChargeWeekday, tableChargeWeekend,
-  bookHref, alternatives, rates, hours, openDows,
+  bookHref, alternatives, rates, hours, openDows, guestReviews,
 }: Props) {
   const t = T[lang];
   const floorOverride = clubId ? CLUB_MIN_SPEND_OVERRIDE[clubId] : undefined;
@@ -271,6 +279,7 @@ export function ClubBookingSection({
       : representativeItems(areaKo, pricing?.topItems)
     ).slice(0, 3);
     const rows = repSets.length ? repSets : repItems;
+    const bottleCount = itemsToReachFloor(areaKo, pricing, clubId);
     const rowsTitle = repSets.length ? t.setsTitle : t.itemsTitle;
     const dowsText = openDows && openDows.length
       ? openDows.length === 7 ? t.daily : [...openDows].sort((a, b) => a - b).map((d) => t.dows[d]).join("·")
@@ -300,10 +309,10 @@ export function ClubBookingSection({
             {localFirst(from, lang, rates) && <span className="ml-2 text-[13px] font-bold text-muted-foreground">{formatWon(from)}</span>}
           </p>
           {/* 병 시작가(₩350,000)는 뺐다 — 140만원 테이블 바로 밑에서 기준가처럼 읽혔다. 금액은 접힘 안 표에. */}
-          {rows.length > 0 && (
-            <p className="text-[13px] text-muted-foreground mt-1.5 break-keep">
-              {t.onMenu(rows.map((r) => displayItem(r.name)).join(" · "))}
-            </p>
+          {/* 병 이름 나열(Deep Ice + Mixer…)은 외국인이 모른다(2026-12-15 운영자) → "약 N병"만.
+              N = 최저소비 ÷ 가장 싼 세트/단품(itemsToReachFloor). 이름·가격은 접힘 안 표에 그대로. */}
+          {bottleCount != null && (
+            <p className="text-[13px] text-muted-foreground mt-1.5 break-keep">{t.bottles(bottleCount)}</p>
           )}
           {chargeText && (
             <p className="text-[12px] text-muted-foreground mt-1 break-keep">{t.charge}: {chargeText}</p>
@@ -317,6 +326,9 @@ export function ClubBookingSection({
         <p className="text-[12px] text-muted-foreground text-center -mt-2 break-keep">{t.trustLine}</p>
         {/* 폼 대신 사람에게 바로 묻기 — WhatsApp·이메일(2026-12-14) */}
         <ClubChatButtons lang={lang} clubName={name} />
+        {/* 예약 손님 후기 — 문의 버튼 바로 아래(2026-12-15 운영자). 버튼 위 한 줄 인용은 같은 문장이
+            두 번 나와서 뺐다(홈 패널은 한 줄 인용 유지). */}
+        {guestReviews && guestReviews.length > 0 && <GuestReviewsSection lang={lang} reviews={guestReviews} inCard />}
         {altHint && (
           <Link href={`/${lang}/clubs/${areaSlug}/${altHint.slug}`} className="block text-center text-[13px] font-bold text-brand-amber hover:underline break-keep">
             {altHint.text}

@@ -12,6 +12,7 @@ import { type Lang, makeT, areaLabel as areaI18n } from "@/lib/i18n";
 import { foreignClubPageHref } from "@/lib/clubs/slug";
 import { trackForeignEvent } from "@/lib/analytics/events";
 import { isRatingShown, shownReviews } from "@/lib/clubs/ratingDisplay";
+import { GuestReviewQuoteLive } from "@/components/foreign/GuestReviewQuoteLive";
 
 export type GoogleReview = {
   author_name: string | null;
@@ -166,7 +167,8 @@ export function ForeignClubDetailPanel({
             Day&night는 4.3점인데 노출 리뷰 5개 중 4개가 "인종차별·문지기". 우리가 추천해 놓고
             손님이 "왜?"를 먼저 묻게 되면 안 되니, 그 답을 리뷰 앞에 둔다. 리뷰의 우려를
             피하지 않고 정면으로 받아서 예약이 그 문제를 푸는 이유로 잇는 문단이다. */}
-        {club.area_pick && (() => {
+        {/* 2026-12-15: 지역 대표(area_pick)가 아니어도 추천 문구가 있으면 보여준다(DM SEOUL 등). */}
+        {(() => {
           const reason =
             lang === "ja" ? club.pick_reason_ja
             : lang === "zh" ? club.pick_reason_zh
@@ -214,6 +216,12 @@ export function ForeignClubDetailPanel({
               </div>
             ))}
           </div>
+        )}
+
+        {/* NightFlow 예약 손님 한 줄 후기(2026-12-15) — 구글 리뷰는 "클럽"에 대한 것이고, 이건
+            "이 사이트로 예약해도 되나"에 대한 답. 클럽 무관 전체 리뷰에서 뽑는다. 한국어 화면 제외. */}
+        {lang !== "ko" && (
+          <GuestReviewQuoteLive lang={lang} seeAllHref={fullPageHref ? `${fullPageHref}#guest-reviews` : null} />
         )}
 
         {/* 주소 + 구글맵 — 외국인은 카카오맵을 못 쓰므로 구글맵으로. 여행자에게 위치는 최우선 정보. */}

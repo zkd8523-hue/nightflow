@@ -19,6 +19,8 @@ import { BookingComingSoon } from "@/components/foreign/BookingComingSoon";
 import { fetchTablePricing, tableFrom, trimAtSentence } from "@/lib/clubs/tablePricing";
 import { bookingSeoBits, bookingFaqs, bookingJsonLdFragment } from "@/lib/seo/clubBookingSeo";
 import { ClubBookingSection } from "@/components/foreign/ClubBookingSection";
+import { GuestReviewsSection } from "@/components/foreign/GuestReviews";
+import { fetchGuestReviews } from "@/lib/foreign/guestReviews";
 import { BookPopup } from "@/components/foreign/BookPopup";
 import { CopyAddressButton } from "@/components/foreign/CopyAddressButton";
 import { getKrwRates } from "@/lib/utils/currency";
@@ -285,6 +287,7 @@ export default async function EnClubDetailPage({
       ? { href: listHref, label: seeBookableLabels("en").main, kind: "see_bookable", below: <SaveClubButton variant="sidebar" club={saveClub} lang="en" nameInLabel={name} /> }
       : { kind: "default", below: <SaveClubButton variant="sidebar" club={saveClub} lang="en" /> };
   const fxRates = (await getKrwRates()).rates;
+  const guestReviews = await fetchGuestReviews();
   const altClubs = bookableSiblings.map((s) => ({
     id: s.id,
     name: s.name_en!.trim(),
@@ -482,6 +485,7 @@ export default async function EnClubDetailPage({
             bookHref={bookHref}
             alternatives={altClubs}
             rates={fxRates}
+            guestReviews={guestReviews}
           />
         )}
         {/* 질문별 페이지(2026-12-14)로 가는 내부 링크 — 크롤러가 가격 페이지를 찾는 길 */}
@@ -530,8 +534,11 @@ export default async function EnClubDetailPage({
             bookHref={bookHref}
             alternatives={altClubs}
             rates={fxRates}
+            guestReviews={guestReviews}
           />
         )}
+        {/* NightFlow 예약 손님 리뷰 — 클럽 무관 전체(2026-12-15). 대안 클럽 카드 바로 아래(맨 아래는 아무도 안 봄) */}
+        {!bookable && <GuestReviewsSection lang="en" reviews={guestReviews} />}
 
         {features.length > 0 && (
           <section>
