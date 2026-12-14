@@ -129,6 +129,9 @@ export default async function EnVipTablesPage() {
             top clubs — Gangnam, Hongdae, Itaewon, Apgujeong. No broker, no
             Korean needed, no tourist tax.
           </p>
+          <Link href="/en/seoul-club-table-price-index" className="inline-block text-[13px] font-bold text-brand-amber underline underline-offset-2">
+            Median price by district — Seoul Club Table Price Index →
+          </Link>
         </header>
 
         {/* 실제 세트 가격 — 위 티어(범위)와 달리 클럽별 실데이터. AI·검색이 인용할 사실. */}

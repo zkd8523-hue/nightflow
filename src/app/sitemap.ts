@@ -484,6 +484,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     try {
       const [qaClubs, qaPairs] = await Promise.all([loadQaClubs(), loadPairs()]);
       qaRoutes = [
+        { url: `${BASE_URL}/en/seoul-club-table-price-index`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 },
         ...qaClubs.map((c) => ({ url: `${BASE_URL}${c.href}/table-price`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.85 })),
         ...qaPairs.map((p) => ({ url: `${BASE_URL}/en/compare/${p.slug}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.75 })),
       ];

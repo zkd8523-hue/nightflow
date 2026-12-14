@@ -237,6 +237,8 @@ export const trackForeignEvent = (
     | 'foreign_contact_faq_cat'   // 문의 창 큰 분류 선택 {category}
     | 'foreign_contact_hide'      // 떠 있는 문의 버튼 × 눌러 숨김(세션 동안) — 거슬림 신호
     | 'foreign_contact_move'      // 떠 있는 문의 버튼 드래그로 이동 {side}
+    // group_share: 신청 완료 화면 '일행에게 보내기'(2026-12-14). params: channel(native·whatsapp·copy), club_id, group_size
+    | 'foreign_group_share'
     | 'foreign_menu_closed'
     | 'foreign_menu_done'
     // next_open_night_click: 그날 여는 곳이 없을 때 '가까운 여는 날' 버튼. params: from, to, count, area

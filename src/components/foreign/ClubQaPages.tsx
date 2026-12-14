@@ -11,7 +11,7 @@ import { ForeignPageTracker } from "@/components/analytics/ForeignPageTracker";
 import { StickyBookBar } from "@/components/foreign/StickyReveal";
 import { formatWon } from "@/lib/clubs/tablePricing";
 import { getKrwRates, krwTo, langToCurrency } from "@/lib/utils/currency";
-import { findPair, findQaClub, loadPairs, type QaClub } from "@/lib/foreign/clubQa";
+import { findPair, findQaClub, loadPairs, loadQaClubs, type QaClub } from "@/lib/foreign/clubQa";
 
 const BASE = "https://nightflow.kr";
 const SIZES = [4, 6, 8, 10];
@@ -298,6 +298,176 @@ export async function ComparePage({ slug }: { slug: string }) {
           <li><Link className="hover:text-foreground" href={`${a.href}/table-price`}>{a.name} table price →</Link></li>
           <li><Link className="hover:text-foreground" href={`${b.href}/table-price`}>{b.name} table price →</Link></li>
           <li><Link className="hover:text-foreground" href={`/en/clubs/${a.areaSlug}`}>All {a.areaLabel} clubs →</Link></li>
+        </ul>
+      </div>
+      <StickyBookBar className="lg:hidden" href="/flags/new?lang=en" label="Request a table" />
+    </div>
+  );
+}
+
+/* ───────────────────────── 가격 지수 ─────────────────────────
+   /en/seoul-club-table-price-index (2026-12-14) — ChatGPT·기자·블로거가 "서울 클럽 테이블 얼마"를
+   인용할 원본. /en/vip-tables(23곳 목록)와 달리 지역별 대표 숫자(중간값·최저·최고)·기준 월·계산 방법·
+   인용 문구·CSV를 준다. 대상은 NightFlow로 예약 가능한 클럽만(메뉴판 가격이 있는 곳). */
+
+export const INDEX_PATH = "/en/seoul-club-table-price-index";
+
+const median = (xs: number[]) => {
+  const s = [...xs].sort((p, q) => p - q);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2);
+};
+
+function indexMonth() {
+  return new Date().toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "Asia/Seoul" });
+}
+
+export async function loadIndex() {
+  const order = ["gangnam", "hongdae", "itaewon"];
+  const rank = (c: QaClub) => { const i = order.indexOf(c.areaSlug); return i < 0 ? 99 : i; };
+  const clubs = (await loadQaClubs()).slice().sort((p, q) => rank(p) - rank(q) || p.from - q.from);
+  const areas = order
+    .map((slug) => {
+      const cs = clubs.filter((c) => c.areaSlug === slug);
+      if (!cs.length) return null;
+      const xs = cs.map((c) => c.from);
+      return { slug, label: cs[0].areaLabel, count: cs.length, low: Math.min(...xs), median: median(xs), high: Math.max(...xs), cheapest: cs.reduce((m, c) => (c.from < m.from ? c : m)) };
+    })
+    .filter((a): a is NonNullable<typeof a> => !!a);
+  // 전체 중간값은 안 쓴다 — 지역 가격대가 3배 차이라 섞으면 실제로 없는 가격(₩525,000)이 나오고 강남을 싸 보이게 한다.
+  const all = clubs.map((c) => c.from);
+  return { clubs, areas, month: indexMonth(), overallLow: all.length ? Math.min(...all) : 0 };
+}
+
+function indexTexts(d: Awaited<ReturnType<typeof loadIndex>>) {
+  const url = `${BASE}${INDEX_PATH}`;
+  const g = d.areas.find((a) => a.slug === "gangnam");
+  const title = `Seoul Club Table Price Index — ${d.month} | NightFlow`;
+  const desc = `How much is a club table in Seoul? ${d.month}: ${d.areas.map((a) => `${a.label} median ${formatWon(a.median)}`).join(", ")} minimum spend for the whole table, from ${d.clubs.length} clubs' own menus. Price per person, method and data.`;
+  const cite = `NightFlow Seoul Club Table Price Index, ${d.month}. ${url}`;
+  const faqs = [
+    { q: "How much is a club table in Seoul?", a: `It depends on the area. In ${d.month}, across ${d.clubs.length} bookable Seoul clubs, the table minimum for the whole group is ${d.areas.map((a) => `${formatWon(a.low)}–${formatWon(a.high)} in ${a.label} (median ${formatWon(a.median)})`).join(", ")}.` },
+    ...(g ? [{ q: "How much is a table in Gangnam per person?", a: `At the Gangnam median of ${formatWon(g.median)}, that is about ${each(g.median, 6)} each for 6 people or ${each(g.median, 10)} each for 10.` }] : []),
+    { q: "What does the minimum spend include?", a: HOW },
+    { q: "How is this index made?", a: `Each number is the lowest table minimum on the club's own menu, as entered with the club on NightFlow. Only clubs you can book through NightFlow are counted. The page reads the live data and is checked against menus every month; weekend and holiday prices can be higher.` },
+  ];
+  return { url, title, desc, cite, faqs };
+}
+
+export async function priceIndexMetadata(): Promise<Metadata> {
+  const d = await loadIndex();
+  const t = indexTexts(d);
+  return {
+    title: { absolute: t.title },
+    description: t.desc,
+    keywords: ["Seoul club table price", "how much is a club table in Seoul", "Seoul nightclub table cost", "Gangnam club table price", "Hongdae club table price", "Itaewon club table price", "Seoul club minimum spend", "Korea club bottle price"],
+    alternates: { canonical: t.url, languages: { "en-US": t.url, "x-default": t.url } },
+    openGraph: { title: t.title, description: t.desc, url: t.url, locale: "en_US", type: "article",
+      images: [{ url: `${BASE}/api/og?title=${encodeURIComponent("Seoul Club Table Price Index")}&sub=${encodeURIComponent(`${d.month} · ${d.areas.map((a) => `${a.label} ${formatWon(a.median)}`).join(" · ")}`)}&lang=en`, width: 1200, height: 630 }] },
+  };
+}
+
+export async function PriceIndexPage() {
+  const d = await loadIndex();
+  if (!d.clubs.length) notFound();
+  const t = indexTexts(d);
+  const usd = await usdFn();
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Dataset", "@id": `${t.url}#data`, name: "Seoul Club Table Price Index", description: t.desc, url: t.url,
+        temporalCoverage: new Date().toISOString().slice(0, 7), spatialCoverage: "Seoul, South Korea", isAccessibleForFree: true,
+        license: "https://creativecommons.org/licenses/by/4.0/",
+        creator: { "@type": "Organization", name: "NightFlow", url: `${BASE}/en` },
+        variableMeasured: ["Table minimum spend (KRW)", "Price per person (KRW)"],
+        distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `${t.url}/data.csv` }] },
+      { "@type": "FAQPage", mainEntity: t.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "NightFlow", item: `${BASE}/en` },
+        { "@type": "ListItem", position: 2, name: "Seoul Club Table Price Index", item: t.url },
+      ] },
+    ],
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground pb-28 pb-safe lg:pb-0">
+      <ForeignPageTracker kind="info" lang="en" meta={{ page: "price-index" }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <div className="max-w-2xl mx-auto px-5 pt-8 pb-16 space-y-8">
+        <header className="space-y-2">
+          <p className="text-[12px] font-bold text-brand-amber">{d.month} · {d.clubs.length} clubs · from their own menus</p>
+          <h1 className="text-[28px] font-black tracking-tight leading-[1.15] break-keep">Seoul Club Table Price Index</h1>
+          <p className="text-[14px] text-muted-foreground break-keep">
+            Median table minimum for the whole group: {d.areas.map((a, i) => (
+              <span key={a.slug}>{i > 0 ? (i === d.areas.length - 1 ? " and " : ", ") : ""}<b className="text-foreground">{formatWon(a.median)}</b> in {a.label}</span>
+            ))}. The lowest in the index is {formatWon(d.overallLow)}.
+          </p>
+        </header>
+
+        <section id="book-cta" className="grid gap-2.5 sm:grid-cols-3">
+          {d.areas.map((a) => {
+            const u = usd(a.median);
+            return (
+              <div key={a.slug} className="rounded-2xl bg-card border border-border p-4 space-y-1.5">
+                <p className="text-[13px] font-black">{a.label}</p>
+                <p className="text-[11px] text-muted-foreground">Median · {a.count} clubs</p>
+                <p className="text-[22px] font-black tabular-nums leading-none">{formatWon(a.median)}</p>
+                {u && <p className="text-[11px] font-bold text-muted-foreground">≈ {u}</p>}
+                <p className="text-[12px] text-muted-foreground">{formatWon(a.low)} – {formatWon(a.high)}</p>
+                <p className="text-[12px] text-muted-foreground">≈ {each(a.median, 6)} each for 6</p>
+                <Link href={a.cheapest.bookHref} rel="nofollow" data-nf-track="book_cta_pick" data-nf-label={a.cheapest.name}
+                  className="mt-1 block rounded-xl bg-inverse text-inverse-foreground py-2.5 font-black text-[13px] text-center hover:opacity-90 transition-opacity">
+                  Request a table in {a.label}
+                </Link>
+              </div>
+            );
+          })}
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-[17px] font-black">Every club in the index</h2>
+          <div className="rounded-2xl border border-border bg-card divide-y divide-border text-[13px]">
+            <div className="grid grid-cols-[1.4fr_1fr_1fr] gap-2 px-3 py-2.5 font-black">
+              <span>Club</span><span>Table minimum</span><span>Each for 6</span>
+            </div>
+            {d.clubs.map((c) => (
+              <div key={c.id} className="grid grid-cols-[1.4fr_1fr_1fr] gap-2 px-3 py-2.5">
+                <span className="min-w-0">
+                  <Link href={`${c.href}/table-price`} className="font-bold hover:text-brand-amber break-keep">{c.name}</Link>
+                  <span className="block text-[11px] text-muted-foreground">{c.areaLabel}{c.openNights ? ` · ${c.openNights}` : ""}</span>
+                </span>
+                <span className="font-black tabular-nums">{formatWon(c.from)}</span>
+                <span className="font-bold tabular-nums text-muted-foreground">{each(c.from, 6)}</span>
+              </div>
+            ))}
+          </div>
+          <p className="text-[12px] text-muted-foreground">Weekend and holiday prices can be higher. A club&apos;s table charge, if any, is shown on its own page.</p>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-[17px] font-black">How this index is made</h2>
+          <ul className="space-y-1.5 text-[14px] text-muted-foreground leading-relaxed break-keep list-disc pl-5">
+            <li>Each number is the lowest table minimum spend on the club&apos;s own menu, as entered with the club on NightFlow.</li>
+            <li>Only clubs you can book a table at through NightFlow are counted ({d.clubs.length} in {d.month}).</li>
+            <li>&quot;Each for 6&quot; is the minimum divided by six, rounded to ₩1,000.</li>
+            <li>The page reads live data and is checked against club menus every month.</li>
+          </ul>
+        </section>
+
+        <section className="space-y-2">
+          <h2 className="text-[17px] font-black">Use these numbers</h2>
+          <p className="text-[13px] text-muted-foreground break-keep">Free to quote with a link back (CC BY 4.0). Please cite as:</p>
+          <p className="rounded-xl border border-border bg-card px-3 py-2.5 text-[13px] font-bold break-all select-all">{t.cite}</p>
+          <a href={`${INDEX_PATH}/data.csv`} className="inline-block text-[13px] font-bold underline underline-offset-2 hover:text-brand-amber">Download the data (CSV)</a>
+        </section>
+
+        <Faq faqs={t.faqs} />
+
+        <ul className="space-y-2 text-[13px] text-muted-foreground">
+          <li><Link className="hover:text-foreground" href="/en/vip-tables">Seoul club table prices with menus →</Link></li>
+          <li><Link className="hover:text-foreground" href="/en/club-prices">Seoul club entry fees →</Link></li>
+          <li><Link className="hover:text-foreground" href="/en/clubs/gangnam">Gangnam clubs →</Link></li>
         </ul>
       </div>
       <StickyBookBar className="lg:hidden" href="/flags/new?lang=en" label="Request a table" />

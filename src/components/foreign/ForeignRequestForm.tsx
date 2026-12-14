@@ -5,7 +5,7 @@ import { useState, useMemo, useEffect, useRef, useCallback, forwardRef, useImper
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Search, Check, MapPin, Users, UserRound, Calendar, MessageCircle, Languages, ChevronRight, ChevronLeft, Heart, Plus, Sparkles, Music2, ShieldCheck, Mail, Star, CalendarPlus, Instagram, AlertTriangle, Wine } from "lucide-react";
+import { Search, Check, MapPin, Users, UserRound, Calendar, MessageCircle, Languages, ChevronRight, ChevronLeft, Heart, Plus, Sparkles, Music2, ShieldCheck, Mail, Star, CalendarPlus, Instagram, AlertTriangle, Wine, Share2, Copy } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { type Lang, makeT, areaLabel } from "@/lib/i18n";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -16,6 +16,7 @@ import { ForeignClubDetailPanel, displayClubName, type ForeignClubDetail } from 
 import { formatAsOfLocale, formatAsOfDateTimeLocale, resolveCurrency, krwTo, convertKrw, currencyToKrw, currencySymbol, isCurrencyCode } from "@/lib/utils/currency";
 import { useKrwRates } from "@/lib/utils/useKrwRates";
 import { pinFeatured } from "@/lib/clubs/foreignSort";
+import { clubSlug, canonicalAreaSlug } from "@/lib/clubs/slug";
 import { clubTagline } from "@/lib/clubs/bookable";
 import { ClubDateCalendar } from "@/components/clubs/ClubDateCalendar";
 import { formatOpenDows, formatOpenDowsEn, isClubOpenOn } from "@/lib/utils/clubOpenDays";
@@ -602,7 +603,6 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
   // 기본 선택 없음(2026-11-04) — 예전엔 WhatsApp이 미리 골라져 있어서, WhatsApp을 안 쓰는 일본 손님이
   // 그대로 휴대폰 번호를 넣고 제출했다(가입 안 된 번호). 손님이 쓰는 앱을 직접 고르게 한다.
   const [contactType, setContactType] = useState<ContactType | null>(null);
-  const contactLabel = contactType ? CONTACT_LABEL[contactType] : "";
   // 예비 이메일 — 메신저 ID 검색이 막히면 연락이 끊긴다. 2026-09-19에 LINE ID가
   // 검색되지 않아 ₩100만 예약을 통째로 놓쳤다(야후재팬 유입, 48분 체류 후 제출).
   // contactType이 email이면 중복이라 받지 않는다.
@@ -3274,11 +3274,11 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
               </h2>
               <p className="text-[13px] text-muted-foreground leading-relaxed break-keep">
                 {t(
-                  `클럽이 답하는 대로 ${contactLabel}로 알려드릴게요.`,
-                  `We'll message you on ${contactLabel} as soon as the club replies.`,
-                  `クラブから返事が来次第 ${contactLabel} でお知らせします。`,
-                  `夜店一回复就通过 ${contactLabel} 通知你。`,
-                  `夜店一回覆就透過 ${contactLabel} 通知你。`
+                  `클럽이 답하는 대로 ${replyLabel}로 알려드릴게요.`,
+                  `We'll message you on ${replyLabel} as soon as the club replies.`,
+                  `クラブから返事が来次第 ${replyLabel} でお知らせします。`,
+                  `夜店一回复就通过 ${replyLabel} 通知你。`,
+                  `夜店一回覆就透過 ${replyLabel} 通知你。`
                 )}
               </p>
               {requestRef && <p className="text-[12px] font-bold text-muted-foreground tabular-nums">{t("접수 번호", "Request", "受付番号", "请求编号", "請求編號")} #{requestRef}</p>}
@@ -3289,7 +3289,7 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
               {[
                 { done: true, active: false, title: t("접수 완료", "Request received", "受付完了", "已收到请求", "已收到請求"), sub: backupEmail.trim() ? t(`${backupEmail.trim()}로 사본을 보냈어요`, `Copy sent to ${backupEmail.trim()}`, `${backupEmail.trim()} に控えを送信`, `副本已发送至 ${backupEmail.trim()}`, `副本已寄至 ${backupEmail.trim()}`) : t("방금", "Just now", "たった今", "刚刚", "剛剛") },
                 { done: false, active: true, title: t("클럽이 테이블 확인 중", "Club checking your table", "クラブがテーブルを確認中", "夜店正在核对桌位", "夜店正在核對包廂"), sub: t("메뉴판 기준으로 가격 검수", "Price checked against the club's menu", "メニューで価格を照合", "按酒单核对价格", "依酒單核對價格") },
-                { done: false, active: false, title: t(`${contactLabel}로 예약 확인서 발송`, `Booking details on ${contactLabel}`, `${contactLabel} で予約内容をお送り`, `通过 ${contactLabel} 发送预订详情`, `透過 ${contactLabel} 傳送訂位內容`), sub: t("입구에서 여권과 함께 보여주세요", "Have it ready at the door with your passport", "入口でパスポートと一緒にご提示ください", "入口时连同护照一起出示", "入口時連同護照一起出示") },
+                { done: false, active: false, title: t(`${replyLabel}로 예약 확인서 발송`, `Booking details on ${replyLabel}`, `${replyLabel} で予約内容をお送り`, `通过 ${replyLabel} 发送预订详情`, `透過 ${replyLabel} 傳送訂位內容`), sub: t("입구에서 여권과 함께 보여주세요", "Have it ready at the door with your passport", "入口でパスポートと一緒にご提示ください", "入口时连同护照一起出示", "入口時連同護照一起出示") },
               ].map((step, i, arr) => (
                 <div key={i} className="flex gap-3">
                   <div className="flex flex-col items-center">
@@ -3412,6 +3412,37 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
                 </button>
               ) : null}
             </div>
+
+            {/* 일행 공유(2026-12-14) — 링크 하나만. 메신저가 클럽 페이지 미리보기(사진·이름·가격)를 띄운다.
+                링크엔 개인정보·접수 번호 없이 utm만. 이벤트 foreign_group_share{channel}. */}
+            {(() => {
+              const areaSlug = club ? canonicalAreaSlug(club.area) : null;
+              const path = club && areaSlug ? `/en/clubs/${areaSlug}/${clubSlug(displayClubName(club))}` : `/${lang === "ko" ? "en" : lang}/clubs`;
+              const url = `https://nightflow.kr${path}?utm_source=group_share&utm_medium=share&utm_campaign=booking`;
+              const title = [club ? displayClubName(club) : "NightFlow", eventDate ? formatEventDate(eventDate, lang) : null].filter(Boolean).join(" · ");
+              const shareNative = typeof navigator !== "undefined" && typeof navigator.share === "function";
+              const track = (channel: string) => trackForeignEvent("foreign_group_share", { channel, club_id: club?.id ?? null, group_size: groupSize });
+              const copy = () => {
+                track("copy");
+                navigator.clipboard?.writeText(url).then(
+                  () => toast.success(t("링크를 복사했어요", "Link copied", "リンクをコピーしました", "链接已复制", "連結已複製")),
+                  () => toast.error(t("복사 실패", "Couldn't copy", "コピー失敗", "复制失败", "複製失敗"))
+                );
+              };
+              return (
+                <div className="grid grid-cols-2 gap-2">
+                  <button type="button"
+                    onClick={() => { if (shareNative) { track("native"); navigator.share({ title, url }).catch(() => {}); } else copy(); }}
+                    className="h-12 rounded-full bg-card border border-border text-foreground font-extrabold text-[13px] flex items-center justify-center gap-1.5 hover:bg-muted">
+                    <Share2 className="w-4 h-4" />{t("일행에게 링크 보내기", "Share with your group", "グループに共有", "分享给同伴", "分享給同伴")}
+                  </button>
+                  <button type="button" onClick={copy}
+                    className="h-12 rounded-full bg-card border border-border text-foreground font-extrabold text-[13px] flex items-center justify-center gap-1.5 hover:bg-muted">
+                    <Copy className="w-4 h-4" />{t("링크 복사", "Copy link", "リンクをコピー", "复制链接", "複製連結")}
+                  </button>
+                </div>
+              );
+            })()}
 
             {/* 예약조회 — 이 화면을 닫은 뒤에도 상태를 다시 볼 수 있는 유일한 경로.
                 접수확인 메일의 "예약조회" 버튼과 같은 곳으로 보낸다(Migration 691). */}
