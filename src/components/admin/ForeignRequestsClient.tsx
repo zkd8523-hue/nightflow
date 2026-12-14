@@ -1,5 +1,6 @@
 "use client";
 
+import { reviewRequestText } from "@/lib/email/reviewRequest";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Copy, Calendar, Users, UserRound, Coins, MapPin, Trash2, FileText, MessageCircle } from "lucide-react";
@@ -132,6 +133,13 @@ export type ForeignReq = {
   notes: string | null;
   status: string;
   created_at: string;
+  /** 결과 기록(Migration 714) — 따로 응대한 건의 결말. NULL이면 아직 기록 안 함 */
+  outcome?: string | null;
+  handled_offline?: boolean | null;
+  final_amount?: number | null;
+  /** 후기 요청을 보낸 시각·채널(email | admin). NULL이면 아직 안 보냄 */
+  review_request_sent_at?: string | null;
+  review_request_channel?: string | null;
   /** 담당자가 테스트 계정(is_test)인 요청 — 목록·통계에서 기본 숨김 */
   isTest?: boolean;
 };
@@ -171,6 +179,18 @@ const STATUS_META: Record<string, { label: string; cls: string }> = {
   done: { label: "완료", cls: "bg-green-500/20 text-money border-green-500/40" },
   cancelled: { label: "취소", cls: "bg-muted/40 text-muted-foreground border-border" },
 };
+
+// 결과 기록(Migration 714) — 한 번 눌러 결말을 남긴다. "다녀감"은 상태를 완료로, 나머지는 취소로 같이 바꾼다.
+const OUTCOMES: { key: string; label: string; status: "done" | "cancelled" }[] = [
+  { key: "visited", label: "다녀감", status: "done" },
+  { key: "guest_no_reply", label: "손님 무응답", status: "cancelled" },
+  { key: "club_declined", label: "클럽 거절", status: "cancelled" },
+  { key: "price_mismatch", label: "가격 안 맞음", status: "cancelled" },
+  { key: "guest_cancelled", label: "손님 취소", status: "cancelled" },
+  { key: "duplicate", label: "중복", status: "cancelled" },
+  { key: "test", label: "테스트", status: "cancelled" },
+];
+const outcomeLabel = (k: string | null | undefined) => OUTCOMES.find((o) => o.key === k)?.label ?? null;
 
 function contactLink(type: string, value: string): string | null {
   const v = value.trim();
@@ -519,6 +539,36 @@ export function ForeignRequestsClient({
     toast.success(STATUS_META[status]?.label ?? status);
   };
 
+  // 결과 기록 — 같은 칩을 다시 누르면 기록만 지운다(상태는 그대로 둔다).
+  const setOutcome = async (r: ForeignReq, key: string) => {
+    const o = OUTCOMES.find((x) => x.key === key);
+    if (!o) return;
+    const clearing = r.outcome === key;
+    const patch = clearing
+      ? { outcome: null, closed_at: null, updated_at: new Date().toISOString() }
+      : { outcome: key, status: o.status, closed_at: new Date().toISOString(), updated_at: new Date().toISOString() };
+    setBusy(r.id);
+    const { error } = await createClient().from("foreign_requests").update(patch).eq("id", r.id);
+    setBusy(null);
+    if (error) return toast.error(`실패: ${error.message}`);
+    setReqs((prev) => prev.map((x) => (x.id === r.id ? { ...x, outcome: clearing ? null : key, status: clearing ? x.status : o.status } : x)));
+    toast.success(clearing ? "결과 기록 지움" : `결과: ${o.label}`);
+  };
+
+  const patchReq = async (id: string, patch: Partial<Pick<ForeignReq, "handled_offline" | "final_amount">>) => {
+    const { error } = await createClient().from("foreign_requests").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", id);
+    if (error) return toast.error(`실패: ${error.message}`);
+    setReqs((prev) => prev.map((x) => (x.id === id ? { ...x, ...patch } : x)));
+  };
+
+  // 후기 요청을 직접 보냈다고 기록 — 자동 발송(cron)이 같은 손님에게 또 보내지 않게.
+  const markReviewAsked = async (id: string) => {
+    const now = new Date().toISOString();
+    const { error } = await createClient().from("foreign_requests").update({ review_request_sent_at: now, review_request_channel: "admin" }).eq("id", id);
+    if (error) return toast.error(`실패: ${error.message}`);
+    setReqs((prev) => prev.map((x) => (x.id === id ? { ...x, review_request_sent_at: now, review_request_channel: "admin" } : x)));
+  };
+
   const deleteReq = async (id: string) => {
     if (!window.confirm("이 요청을 영구 삭제할까요? 되돌릴 수 없어요.")) return;
     setBusy(id);
@@ -845,6 +895,90 @@ export function ForeignRequestsClient({
                 onSaved={(c) => applyConf(r.id, c)}
               />
             )}
+
+            {/* 결과 기록(Migration 714) — WhatsApp·메일로 따로 응대한 건도 결말을 남긴다. */}
+            <div className="pt-2 border-t border-border space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold text-muted-foreground">결과 기록</span>
+                {r.outcome && <span className="text-[11px] font-bold text-money">{outcomeLabel(r.outcome)}</span>}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {OUTCOMES.map((o) => (
+                  <button
+                    key={o.key}
+                    disabled={busy === r.id}
+                    onClick={() => setOutcome(r, o.key)}
+                    className={`text-[12px] font-bold px-2.5 py-1.5 rounded-full border disabled:opacity-50 ${
+                      r.outcome === o.key
+                        ? o.key === "visited" ? "bg-green-500/20 text-money border-green-500/50" : "bg-muted text-foreground border-border"
+                        : "bg-background text-muted-foreground border-border"
+                    }`}
+                  >
+                    {o.label}
+                  </button>
+                ))}
+              </div>
+              <label className="flex items-center gap-2 text-[12px] text-muted-foreground">
+                <input
+                  type="checkbox"
+                  checked={!!r.handled_offline}
+                  onChange={(e) => patchReq(r.id, { handled_offline: e.target.checked })}
+                  className="w-4 h-4 accent-amber-500"
+                />
+                WhatsApp·메일 등으로 따로 응대함
+              </label>
+              {r.outcome === "visited" && (
+                <div className="flex items-center gap-2">
+                  <span className="text-[12px] text-muted-foreground shrink-0">실제 결제 금액</span>
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    defaultValue={r.final_amount ? r.final_amount.toLocaleString("ko-KR") : ""}
+                    placeholder="선택 · 원"
+                    onBlur={(e) => {
+                      const n = Number(e.target.value.replace(/[^0-9]/g, ""));
+                      const next = n > 0 ? n : null;
+                      if (next !== (r.final_amount ?? null)) patchReq(r.id, { final_amount: next });
+                    }}
+                    className="flex-1 min-w-0 h-8 px-2.5 rounded-lg bg-background border border-border text-[13px] text-foreground outline-none focus:border-amber-500"
+                  />
+                </div>
+              )}
+              {/* 후기 요청 — 방문이 끝난 건(확인서가 있거나 "다녀감")에만. 메일로 이미 나갔으면 그 사실을 보여준다. */}
+              {(r.outcome === "visited" || (r.conf && r.status !== "cancelled" && !r.outcome)) && r.event_date < businessToday() && (() => {
+                const url = r.conf ? `https://nightflow.kr/booking/${r.conf.public_token}` : `https://nightflow.kr/booking/review/${r.guest_token ?? ""}`;
+                const text = reviewRequestText({ lang: r.lang, guestName: r.guest_name, clubName: r.clubNameEn || r.clubNames[0] || "the club", url });
+                const wa = waSendUrl(r, text);
+                return (
+                  <div className="space-y-1.5">
+                    <div className="text-[11px] text-muted-foreground">
+                      {r.review_request_sent_at
+                        ? `후기 요청 ${r.review_request_channel === "email" ? "메일 발송됨" : "보냄으로 기록"} · ${new Date(r.review_request_sent_at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}`
+                        : "후기 요청 아직 안 보냄"}
+                    </div>
+                    <div className="flex gap-2">
+                      {wa && (
+                        <a
+                          href={wa}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => markReviewAsked(r.id)}
+                          className="flex-1 h-9 rounded-lg bg-green-500/15 text-money text-[13px] font-bold border border-green-500/30 flex items-center justify-center"
+                        >
+                          WhatsApp으로 후기 요청
+                        </a>
+                      )}
+                      <button
+                        onClick={() => { copy(text); markReviewAsked(r.id); }}
+                        className="flex-1 h-9 rounded-lg bg-muted text-foreground text-[13px] font-bold"
+                      >
+                        후기 요청 문구 복사
+                      </button>
+                    </div>
+                  </div>
+                );
+              })()}
+            </div>
 
             {/* 상태 버튼 */}
             <div className="flex gap-2 pt-1">
