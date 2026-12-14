@@ -59,8 +59,10 @@ export function buildReviewRequestEmail(o: { lang: string | null; clubName: stri
 
 /** 운영자가 WhatsApp·DM으로 직접 보낼 때 쓰는 짧은 문구 — 관리 화면의 "후기 요청" 버튼이 쓴다. */
 export function reviewRequestText(o: { lang: string | null; guestName: string | null; clubName: string; url: string }): string {
-  const lang = normLang(o.lang);
   const name = o.guestName?.trim().split(/\s+/)[0] || "";
+  // 한국어 예약(korean_booking_requests)도 이 문구를 쓴다 — normLang은 외국어 4개뿐이라 ko가 영어로 떨어졌다(2026-12-14).
+  if ((o.lang || "").toLowerCase() === "ko") return `${name ? `${name}님, ` : ""}나이트플로우입니다. ${o.clubName} 어떠셨어요? 20초면 끝나는 별점 하나 남겨주시면 다음 손님들께 큰 도움이 돼요.\n${o.url}`;
+  const lang = normLang(o.lang);
   if (lang === "ja") return `${name ? `${name}さん、` : ""}NightFlowのミンギです。${o.clubName}はいかがでしたか？20秒ほどで終わりますので、よろしければ評価をお願いします。\n${o.url}`;
   if (lang === "zh") return `${name ? `${name}，` : ""}我是 NightFlow 的 Minki。${o.clubName} 怎么样？方便的话请花 20 秒评个分，谢谢！\n${o.url}`;
   if (lang === "zh-tw") return `${name ? `${name}，` : ""}我是 NightFlow 的 Minki。${o.clubName} 怎麼樣？方便的話請花 20 秒評個分，謝謝！\n${o.url}`;

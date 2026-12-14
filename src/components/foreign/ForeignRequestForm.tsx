@@ -140,6 +140,7 @@ const AREA_EXPLICIT_TIER_AREAS = new Set(["강남"]);
 // 강남 VVIP(1,000만) 위의 큰 금액 칩. 렌더마다 새 배열이면 예시 useMemo가 매번 다시 돌아서 상수로 둔다.
 const BIG_BUDGETS = [30_000_000, 50_000_000, 100_000_000];
 const NO_BIG_BUDGETS: number[] = [];
+const SHOW_BIG_BUDGET_CHIPS = false;
 
 // 예산 버튼마다 "이 금액이면 이 정도" 예시를 그 클럽 메뉴판에서 뽑는다(2026-10-24).
 // 단품, 메뉴에 이름이 있는 묶음, 같은 술 최대 5병만 쓴다 — "세트 ×4"처럼 세트를 곱한 조합이나
@@ -648,8 +649,10 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
   const [clubPick, setClubPick] = useState(false);
   const [budgetOpen, setBudgetOpen] = useState(false);
   const [stagedClubId, setStagedClubId] = useState<string | null>(null);
-  // 기본 선택 없음(-1, 2026-12-14 사장님) — 가운데(300만 등)가 미리 찍혀 있으면 첫눈에 금액에 놀라 나갔다.
-  const [budgetSel, setBudgetSel] = useState(-1);
+  // 기본 선택 = 맨 아래(가장 낮은 금액, 강남은 Classic 140만) — 2026-12-14 사장님 결정(외부 크리틱 권고).
+  // 예전엔 가운데(강남 300만)가 미리 찍혀 있었고(11/1~12/13 시트 연 사람 40%만 금액 고름), 12/14 새벽엔 아예 비웠다.
+  // 실제 신청 금액이 대부분 140만이라 최저가를 찍어 두면 손님을 비싼 쪽으로 밀지 않고 누를 일만 줄어든다.
+  const [budgetSel, setBudgetSel] = useState(0);
   const [budgetCustom, setBudgetCustom] = useState("");
   const [budgetErr, setBudgetErr] = useState<string | null>(null);
   // 접수 번호 — id 앞 6자(대문자) = foreign_requests.ref_code(생성 컬럼, Migration 664). 이메일·관리자와 동일.
@@ -1635,7 +1638,10 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
     [selectedClubId, menuLoadedFor, menuItems, mdBudgetOptions, isWeekend, lang, explicitTierArea]
   );
   // 강남은 VVIP(1,000만) 위로 쓰는 손님도 있어 직접 입력 대신 큰 금액 칩을 둔다(2026-10-24).
-  const bigBudgets = explicitTierArea ? BIG_BUDGETS : NO_BIG_BUDGETS;
+  // 큰 금액 칩(3천만·5천만·1억)은 숨긴다(2026-12-14 사장님 결정, 외부 크리틱 권고) — 10/24 이후 칩을 누른 건 2번,
+  // 1,000만 원 넘는 신청 0건. 칩이 Classic을 싸 보이게 하고 모바일에서 버튼을 아래로 밀었다.
+  // 칩이 없으면 강남도 다른 지역처럼 "직접 입력" 칸이 나와 큰 금액은 거기서 받는다. 되살리려면 BIG_BUDGETS로.
+  const bigBudgets = explicitTierArea && SHOW_BIG_BUDGET_CHIPS ? BIG_BUDGETS : NO_BIG_BUDGETS;
   // 칩도 예시를 보여준다 — 가장 큰 금액인데 뭘 받는지가 비어 있으면 고를 근거가 없다(2026-10-24, 사용자 지적).
   const bigExamples = useMemo(
     () => (selectedClubId && menuLoadedFor === selectedClubId && menuItems.length > 0
@@ -1863,11 +1869,12 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
                 갑처럼 읽혀 "고르게 해드린다"로 바꿨다(2026-10-24, 사용자 결정). */}
             {wonFirst
               ? t(
-                  "예산에 맞는 좌석(바·테이블·부스) 중에서 고르실 수 있게 해드리고, 방문 전에 글로 확정해 드려요.",
-                  "Pick your seat — bar, table or booth — from what fits your budget. We confirm it in writing before the night.",
-                  "ご予算に合うお席（バー・テーブル・ブース）からお選びいただけます。来店前に文面で確定します。",
-                  "可以在预算范围内选择座位（吧台或卡座），到店前书面确认。",
-                  "可以在預算範圍內選擇座位（吧台或包廂），到店前用書面確認。"
+                  // "확정" 표현 제거(2026-12-14, 손님 문구 보장 표현 금지 규칙) — 예약 내용을 글로 보낸다로.
+                  "예산에 맞는 좌석(바·테이블·부스) 중에서 고르실 수 있게 해드리고, 방문 전에 예약 내용을 글로 보내드려요.",
+                  "Pick your seat — bar, table or booth — from what fits your budget. We send you the booking details in writing before the night.",
+                  "ご予算に合うお席（バー・テーブル・ブース）からお選びいただけます。来店前に予約内容を文面でお送りします。",
+                  "可以在预算范围内选择座位（吧台或卡座），到店前把预订详情用文字发给你。",
+                  "可以在預算範圍內選擇座位（吧台或包廂），到店前把訂位內容用文字傳給你。"
                 )
               : t(
                   "클럽이 술·믹서·테이블을 한 가격으로 맞춰드려요.",
@@ -2032,18 +2039,25 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
             disabled={nothingPicked}
             className="w-full h-14 rounded-full bg-amber-500 text-black font-black text-[16px] flex items-center justify-center gap-1 hover:bg-amber-400 active:scale-[0.99] transition-all disabled:opacity-40 disabled:hover:bg-amber-500 disabled:active:scale-100"
           >
+            {/* "○○원으로 계속"은 결제 버튼처럼 읽혔다(2026-12-14 외부 크리틱) — 다음에 할 일(연락처)을 말하고,
+                금액과 "지금 결제 없음"은 버튼 아래 작은 줄로. 예산 시트에서 금액을 안 고르고 나간 사람: 11/1~12/14 58명. */}
             {nothingPicked
               ? t("예산을 골라주세요", "Pick a budget", "予算を選んでください", "请选择预算", "請選擇預算")
-              : t(`${ctaMoney}(으)로 계속`, `Continue with ${ctaMoney}`, `${ctaMoney}で続ける`, `以 ${ctaMoney} 继续`, `以 ${ctaMoney} 繼續`)}
+              : t("다음: 이메일 입력", "Next: your email", "次へ：メールアドレス入力", "下一步：填写邮箱", "下一步：填寫 Email")}
             {!nothingPicked && <ChevronRight className="w-4 h-4" strokeWidth={2.5} />}
           </button>
+          {!nothingPicked && (
+            <p className="text-center text-[12px] text-muted-foreground tabular-nums">
+              {t(`예산 ${ctaMoney} · 지금 결제하는 돈 없음`, `${ctaMoney} budget · nothing to pay now`, `ご予算 ${ctaMoney} · 今はお支払い不要`, `预算 ${ctaMoney} · 现在无需付款`, `預算 ${ctaMoney} · 現在不用付款`)}
+            </p>
+          )}
           {canPickDrinks && (
             <button
               type="button"
               onClick={pickDrinksMyself}
               className="w-full py-2.5 text-[13px] font-bold text-muted-foreground underline underline-offset-4 hover:text-foreground"
             >
-              {t("술을 직접 고를래요", "I’d rather pick drinks myself", "ドリンクを自分で選ぶ", "我想自己选酒", "我想自己選酒")}
+              {t("메뉴판 먼저 볼래요", "See the full menu first", "先にメニューを見る", "先看完整酒单", "先看完整酒單")}
             </button>
           )}
         </div>
@@ -2183,11 +2197,11 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
             {/* 무료·보증금 없음을 첫 줄에 세우면 고액 손님에겐 가볍게 읽힌다(2026-10-24). 결제 안내는
                 3단계 보내기 버튼 아래("현장 결제")에 남아 있다. */}
             {t(
-              "클럽과 테이블을 맞추고, 확정 내용을 글로 보내드려요.",
-              "We set up your table with the club and confirm it in writing.",
-              "クラブとテーブルを手配し、確定内容を文面でお送りします。",
-              "我们帮你和夜店定好卡座，并书面确认。",
-              "我們幫你和夜店訂好包廂，並用書面確認。"
+              "클럽과 테이블을 맞추고, 예약 내용을 글로 보내드려요.",
+              "We set up your table with the club and send you the booking details in writing.",
+              "クラブとテーブルを手配し、予約内容を文面でお送りします。",
+              "我们帮你和夜店安排卡座，并以书面发送预订详情。",
+              "我們幫你和夜店安排包廂，並用書面傳送訂位內容。"
             )}
           </p>
         </div>
@@ -3260,11 +3274,11 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
               </h2>
               <p className="text-[13px] text-muted-foreground leading-relaxed break-keep">
                 {t(
-                  `확정되는 즉시 ${contactLabel}로 알려드릴게요.`,
-                  `We'll message you on ${contactLabel} as soon as it's confirmed.`,
-                  `確定次第 ${contactLabel} でお知らせします。`,
-                  `一确认就通过 ${contactLabel} 通知你。`,
-                  `一確認就透過 ${contactLabel} 通知你。`
+                  `클럽이 답하는 대로 ${contactLabel}로 알려드릴게요.`,
+                  `We'll message you on ${contactLabel} as soon as the club replies.`,
+                  `クラブから返事が来次第 ${contactLabel} でお知らせします。`,
+                  `夜店一回复就通过 ${contactLabel} 通知你。`,
+                  `夜店一回覆就透過 ${contactLabel} 通知你。`
                 )}
               </p>
               {requestRef && <p className="text-[12px] font-bold text-muted-foreground tabular-nums">{t("접수 번호", "Request", "受付番号", "请求编号", "請求編號")} #{requestRef}</p>}
@@ -3274,8 +3288,8 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
             <div className="rounded-2xl bg-card border border-border p-4">
               {[
                 { done: true, active: false, title: t("접수 완료", "Request received", "受付完了", "已收到请求", "已收到請求"), sub: backupEmail.trim() ? t(`${backupEmail.trim()}로 사본을 보냈어요`, `Copy sent to ${backupEmail.trim()}`, `${backupEmail.trim()} に控えを送信`, `副本已发送至 ${backupEmail.trim()}`, `副本已寄至 ${backupEmail.trim()}`) : t("방금", "Just now", "たった今", "刚刚", "剛剛") },
-                { done: false, active: true, title: t("클럽이 테이블 확인 중", "Club confirming your table", "クラブがテーブルを確認中", "夜店正在确认桌位", "夜店正在確認包廂"), sub: t("메뉴판 기준으로 가격 검수", "Price checked against the club's menu", "メニューで価格を照合", "按酒单核对价格", "依酒單核對價格") },
-                { done: false, active: false, title: t(`${contactLabel}로 예약 패스 발송`, `Booking pass on ${contactLabel}`, `${contactLabel} で予約パス`, `通过 ${contactLabel} 发送入场凭证`, `透過 ${contactLabel} 傳送入場憑證`), sub: t("입구에서 여권과 함께 보여주세요", "Show it at the door with your passport", "入口でパスポートと一緒に提示", "入口出示凭证和护照", "入口出示憑證和護照") },
+                { done: false, active: true, title: t("클럽이 테이블 확인 중", "Club checking your table", "クラブがテーブルを確認中", "夜店正在核对桌位", "夜店正在核對包廂"), sub: t("메뉴판 기준으로 가격 검수", "Price checked against the club's menu", "メニューで価格を照合", "按酒单核对价格", "依酒單核對價格") },
+                { done: false, active: false, title: t(`${contactLabel}로 예약 확인서 발송`, `Booking details on ${contactLabel}`, `${contactLabel} で予約内容をお送り`, `通过 ${contactLabel} 发送预订详情`, `透過 ${contactLabel} 傳送訂位內容`), sub: t("입구에서 여권과 함께 보여주세요", "Have it ready at the door with your passport", "入口でパスポートと一緒にご提示ください", "入口时连同护照一起出示", "入口時連同護照一起出示") },
               ].map((step, i, arr) => (
                 <div key={i} className="flex gap-3">
                   <div className="flex flex-col items-center">
