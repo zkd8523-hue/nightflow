@@ -75,7 +75,10 @@ export function localizeReviews<T extends ReviewLike>(reviews: T[] | null | unde
   const dict = DICTS[lang];
   return reviews.flatMap((r) => {
     const src = r.text?.trim();
-    if (!src || isHiddenReview(src)) return [];
+    // 글 없이 별점만 남긴 리뷰는 번역할 게 없으니 그대로 둔다 — 패널에서 별점 카드로 보인다(2026-12-15:
+    // DM SEOUL 별5 4개 중 2개가 글 없음). 글이 필요한 화면(클럽 상세)은 호출처에서 text로 거른다.
+    if (!src) return [{ ...r, text: null, relative_time: localizeRelativeTime(r.relative_time, lang) }];
+    if (isHiddenReview(src)) return [];
     if (!dict) return [r];
     const text = dict[reviewKey(src)];
     if (!text) return [];

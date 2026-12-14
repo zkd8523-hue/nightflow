@@ -4,6 +4,7 @@ import { Star } from "lucide-react";
 import type { ClubPriceSummary } from "@/lib/clubs/tablePricing";
 import { formatWon, clubFloor, CLUB_MIN_SPEND_OVERRIDE, representativeItems, itemsToReachFloor } from "@/lib/clubs/tablePricing";
 import { clubTagline, clubAltHint } from "@/lib/clubs/clubTagline";
+import { clubAbout } from "@/lib/clubs/clubAbout";
 import type { SeoLang } from "@/lib/seo/clubBookingSeo";
 import type { KrwRates } from "@/lib/utils/currency";
 import { approxLocal, displayItem } from "@/lib/foreign/premiumMenu";
@@ -300,7 +301,9 @@ export function ClubBookingSection({
             "예약 방법" 접힘 안으로 — 접혀 있어도 HTML에 그대로 있어 검색엔진·AI는 계속 읽는다. */}
         <div>
           <h2 className="text-[18px] font-black">{t.h2(name)}</h2>
-          {tagline && <p className="text-[13px] text-foreground/90 mt-1 break-keep">{tagline}</p>}
+          {/* 바로 위 "About" 문단이 있는 클럽은 한 줄 소개가 같은 말 반복이라 숨긴다(2026-12-15 운영자: 노이즈).
+              접힘 안 요약 문장에는 그대로 둔다(검색·AI용). */}
+          {tagline && !(clubId && clubAbout(clubId, lang)) && <p className="text-[13px] text-foreground/90 mt-1 break-keep">{tagline}</p>}
           <p className="text-[12px] font-bold text-muted-foreground mt-2">
             {anchoredByFloor ? t.minSpend(areaLabel) : t.tablesFrom}
           </p>

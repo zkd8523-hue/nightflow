@@ -140,7 +140,8 @@ async function fetchReviews(placeId, token) {
     rating: r.rating ?? null,
     relative_time: r.relativePublishTimeDescription ?? null,
     text: r.text?.text ?? r.originalText?.text ?? null,
-  })).filter((r) => r.text);
+  }));
+  // 글 없는 리뷰(별점만)도 저장한다(2026-12-15) — 별점 카드로 보여준다. 글 필요한 화면은 표시할 때 거른다.
 }
 
 // --- 노출 클럽만 조회 (클럽 리스트/지도와 동일 필터) ---
@@ -156,9 +157,12 @@ if (error) {
 }
 // 기본: 평점 없는 클럽만 처리 (재실행 시 빠진 것만 → 할당량 절약, 멱등)
 // 전체 새로고침하려면 REFRESH_ALL=1 환경변수로 실행.
-const clubs = process.env.REFRESH_ALL
-  ? allClubs
-  : allClubs.filter((c) => c.google_rating == null);
+// 클럽 하나만: ONLY_CLUB=<club id> (2026-12-15) — 전체 새로고침 없이 한 곳만 갱신.
+const clubs = process.env.ONLY_CLUB
+  ? allClubs.filter((c) => c.id === process.env.ONLY_CLUB)
+  : process.env.REFRESH_ALL
+    ? allClubs
+    : allClubs.filter((c) => c.google_rating == null);
 console.log(
   process.env.REFRESH_ALL
     ? "[전체 새로고침 모드]"

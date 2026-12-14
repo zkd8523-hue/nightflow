@@ -71,19 +71,19 @@ const CLUB_ABOUT: Record<string, Record<AboutLang, string[]>> = {
   "cc7db051-b75d-4c1f-9f95-29f7d8ce70d7": {
     en: [
       "DM SEOUL is a hip-hop lounge in Apgujeong — a smaller room than the big EDM clubs, playing hip-hop with EDM and K-pop mixed in. It opens Friday and Saturday from 23:00 until 05:30.",
-      "It has the lowest table minimum in Gangnam: ₩550,000, against ₩1,400,000 at most Gangnam clubs. Entry is free or ₩10,000–15,000 depending on the night. No slippers or flip-flops at the door, and vaping only inside.",
+      "Entry is free or ₩10,000–15,000 depending on the night. No slippers or flip-flops at the door, and vaping only inside.",
     ],
     ja: [
       "DM SEOULは狎鴎亭のヒップホップラウンジ。大箱EDMクラブより小さめの空間で、ヒップホップにEDMやK-POPも混ぜてかかります。営業は金・土の23時〜翌5時半。",
-      "テーブルの最低金額は江南で一番低い₩550,000（江南の多くのクラブは₩1,400,000）。入場料は日によって無料または₩10,000〜15,000。スリッパ・ビーチサンダル不可、店内は電子タバコのみ。",
+      "入場料は日によって無料または₩10,000〜15,000。スリッパ・ビーチサンダル不可、店内は電子タバコのみ。",
     ],
     zh: [
       "DM SEOUL 是狎鸥亭的嘻哈 lounge，比大场 EDM 夜店小，主放嘻哈，也混 EDM 和 K-POP。周五、周六 23:00 营业到早上 5:30。",
-      "卡座最低消费是江南最低的 ₩550,000（江南多数夜店是 ₩1,400,000）。门票按日期免费或 ₩10,000–15,000。门口不能穿拖鞋、人字拖，店内只能抽电子烟。",
+      "门票按日期免费或 ₩10,000–15,000。门口不能穿拖鞋、人字拖，店内只能抽电子烟。",
     ],
     "zh-tw": [
       "DM SEOUL 是狎鷗亭的嘻哈 lounge，比大場 EDM 夜店小，主放嘻哈，也混 EDM 和 K-POP。週五、週六 23:00 營業到早上 5:30。",
-      "包廂低消是江南最低的 ₩550,000（江南多數夜店是 ₩1,400,000）。門票依日期免費或 ₩10,000–15,000。門口不能穿拖鞋、夾腳拖，店內只能抽電子菸。",
+      "門票依日期免費或 ₩10,000–15,000。門口不能穿拖鞋、夾腳拖，店內只能抽電子菸。",
     ],
   },
   // Core Seoul
