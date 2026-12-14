@@ -25,7 +25,7 @@ import { getCurrentUtm } from "@/lib/analytics/userEvents";
 import { useSavedClubs } from "@/lib/clubs/savedClubs";
 import { MenuPicker, useMenuFx } from "@/components/foreign/MenuPicker";
 import { ContactButtons } from "@/components/foreign/ContactButtons";
-import { CONTACT_INSTAGRAM } from "@/lib/foreign/contact";
+import { CONTACT_INSTAGRAM, CONTACT_WHATSAPP } from "@/lib/foreign/contact";
 import { saveFormDraft, loadFormDraft, clearFormDraft, FOREIGN_BOOKING_DRAFT_KEY } from "@/lib/utils/formDraft";
 import { useUnsavedFormGuard } from "@/hooks/useUnsavedFormGuard";
 import type { ClubMenuItem, ClubMenuCombo, ClubMenuVariant, SelectedMenuSnapshot } from "@/types/database";
@@ -2151,7 +2151,9 @@ export const ForeignRequestForm = forwardRef<ForeignRequestFormHandle, {
     `shrink-0 whitespace-nowrap px-3.5 py-2 rounded-full text-[13px] font-extrabold transition-colors border ${
       on ? "bg-inverse text-inverse-foreground border-transparent" : "bg-card text-muted-foreground border-border hover:text-foreground"
     }`;
-  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
+  // 접수 완료 화면 "이어가기" 채널(2026-12-14 사장님 결정): 인스타 DM → WhatsApp. 문의 창·안내문·FAQ와 같은 번호.
+  // 예전엔 env가 비어 있어 모든 손님에게 인스타 DM 버튼이 떴다. env를 채우면 그 번호가 우선한다.
+  const whatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || CONTACT_WHATSAPP;
   const selectedClub = selectedClubId ? clubById[selectedClubId] : null;
 
   return (
