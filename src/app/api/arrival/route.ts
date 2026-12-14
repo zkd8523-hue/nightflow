@@ -72,10 +72,13 @@ export async function POST(req: NextRequest) {
       ? ([reqRowTyped.club_id].filter(Boolean) as string[])
       : (reqRowTyped.club_ids ?? []);
 
-  // 예약 당일(KST)에만 허용 — 클라이언트에서 버튼을 비활성화해도 devtools로
-  // 우회 가능하니 서버에서도 같은 기준으로 다시 막는다.
+  // 방문일 0시부터 다음 날 새벽 6시(KST)까지 허용 — 클라이언트에서 버튼을 비활성화해도 devtools로
+  // 우회 가능하니 서버에서도 같은 기준(BookingPass의 isEventDay)으로 다시 막는다.
+  // 2026-12-14: 예전엔 "오늘 날짜 = 방문일"만 봐서 자정 넘어 도착한 손님(새벽 1시 입장)이 403을 받았다.
+  // 클럽은 자정을 넘겨 영업하므로 영업일(새벽 6시 경계)로도 같은 날이면 받는다.
   const todayKst = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" }); // YYYY-MM-DD
-  if (reqRow.event_date !== todayKst) {
+  const businessTodayKst = new Date(Date.now() + (9 - 6) * 3600_000).toISOString().slice(0, 10);
+  if (reqRow.event_date !== todayKst && reqRow.event_date !== businessTodayKst) {
     return NextResponse.json({ error: "not_event_day" }, { status: 403 });
   }
 

@@ -104,6 +104,8 @@ const TEXT = {
     sendFail: "Could not send. Please call your host.",
     review: "Review",
     reviewNotConfirmed: "Your host hasn't confirmed your arrival yet — you can still leave a review once your visit is done.",
+    reviewAsk: (club: string | null) => (club ? `How was your night at ${club}?` : "How was your night?"),
+    reviewAskSub: "Tap a star. It takes about 20 seconds and helps the next visitor.",
     reviewThanks: "Thanks for your review!",
     reviewPlaceholder: "How was it? (optional)",
     reviewSubmit: "Submit review",
@@ -163,6 +165,8 @@ const TEXT = {
     sendFail: "전송에 실패했어요. 담당 MD에게 전화해 주세요.",
     review: "리뷰",
     reviewNotConfirmed: "MD가 아직 입장 확인을 안 했어요. 방문을 마쳤다면 리뷰는 지금 남길 수 있어요.",
+    reviewAsk: (club: string | null) => (club ? `${club}, 어떠셨나요?` : "어떠셨나요?"),
+    reviewAskSub: "별점만 눌러도 돼요. 20초면 끝나고, 다음 손님에게 도움이 됩니다.",
     reviewThanks: "리뷰 남겨주셔서 고마워요!",
     reviewPlaceholder: "어땠나요? (선택)",
     reviewSubmit: "리뷰 남기기",
@@ -206,12 +210,22 @@ function isPastEvent(eventDateIso: string): boolean {
   return eventDateIso < todayStr;
 }
 
+// 방문이 끝났는지 — 방문일 다음 날 새벽 6시(KST)부터(2026-12-14). 클럽은 자정을 넘겨 영업하므로
+// 자정 기준(isPastEvent)으로 자르면 그날 밤 새벽에 연 손님 화면이 "지난 예약"으로 바뀐다.
+// 영업일 경계는 다른 곳(proposal-reminders의 businessToday)과 같은 새벽 6시.
+// 이때부터 별점을 맨 위로 올리고 도착 알림·여권 안내를 숨긴다.
+function isVisitOver(eventDateIso: string): boolean {
+  const businessToday = new Date(Date.now() + (9 - 6) * 3600_000).toISOString().slice(0, 10);
+  return eventDateIso < businessToday;
+}
+
+// 도착 알림을 누를 수 있는 시간 — 방문일 0시부터 다음 날 새벽 6시(KST)까지(2026-12-14).
+// 예전엔 "오늘 날짜 = 방문일"만 봐서, 자정 넘어 도착하는 손님(새벽 1시 입장)은 버튼이 꺼져 있었다.
+// 서버(/api/arrival)도 같은 기준이다 — 한쪽만 바꾸면 버튼은 켜지는데 403이 난다.
 function isEventDay(eventDateIso: string): boolean {
-  const todayKst = new Date(
-    new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul" })
-  );
-  const todayStr = `${todayKst.getFullYear()}-${String(todayKst.getMonth() + 1).padStart(2, "0")}-${String(todayKst.getDate()).padStart(2, "0")}`;
-  return todayStr === eventDateIso;
+  const calendarToday = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Seoul" });
+  const businessToday = new Date(Date.now() + (9 - 6) * 3600_000).toISOString().slice(0, 10);
+  return eventDateIso === calendarToday || eventDateIso === businessToday;
 }
 
 export function BookingPass(p: Props) {
@@ -365,6 +379,57 @@ export function BookingPass(p: Props) {
     </div>
   );
 
+  // 방문이 끝난 예약(다음 날 새벽 6시 이후)은 별점을 카드 맨 위로 올린다 — 후기 부탁 링크로 들어온 손님이
+  // 예약 내용을 다 지나 스크롤해야 별점이 나오던 문제(2026-12-14). 그 전에는 예전 자리(맨 아래) 그대로.
+  const visitOver = isVisitOver(p.eventDate);
+  const reviewForm = (
+    reviewSaved ? (
+      <div className="flex items-center gap-2 h-11 rounded-xl bg-green-500/10 border border-green-500/30 px-3">
+        <Check className="w-4 h-4 text-money shrink-0" />
+        <span className="text-[13px] font-bold text-money">{t.reviewThanks}</span>
+      </div>
+    ) : (
+      <>
+        <div className="flex gap-1 mb-2">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <button
+              key={n}
+              type="button"
+              onClick={() => setReviewRating(n)}
+              className="p-0.5"
+            >
+              <Star
+                className={`w-6 h-6 ${
+                  n <= reviewRating
+                    ? "fill-brand-amber text-brand-amber"
+                    : "text-muted-foreground"
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+        <textarea
+          value={reviewComment}
+          onChange={(e) => setReviewComment(e.target.value)}
+          placeholder={t.reviewPlaceholder}
+          rows={2}
+          className="w-full px-3 py-2 rounded-xl bg-background border border-border text-foreground text-[13px] focus:border-amber-500 outline-none resize-none mb-2"
+        />
+        <button
+          type="button"
+          onClick={submitReview}
+          disabled={reviewSaving}
+          className="w-full h-11 rounded-xl bg-inverse text-inverse-foreground text-[13.5px] font-bold disabled:opacity-50"
+        >
+          {reviewSaving ? t.reviewSubmitting : t.reviewSubmit}
+        </button>
+        {reviewErr && (
+          <p className="text-center text-[12px] text-red-400 mt-2">{reviewErr}</p>
+        )}
+      </>
+    )
+  );
+
   return (
     <div className="min-h-screen bg-background text-foreground py-7 px-4">
       <div className="max-w-md mx-auto">
@@ -383,7 +448,7 @@ export function BookingPass(p: Props) {
           {/* 여권 필참 — 외국인은 여권이 없으면 입구에서 막힐 수 있다(2026-11-01, 사용자 요청).
               입구에서 보여주는 화면이라 카드 맨 위 띠로 둔다. 한국 예약엔 해당 없음.
               2026-11-06: 확정 메일과 같은 모양(양쪽 화살표 한 줄) — 버튼처럼 보이는 채운 띠·🛂 이모지(기기마다 파란 네모로 나옴)는 뺐다. */}
-          {!ko && !isCancelled && !isPastEvent(p.eventDate) && (
+          {!ko && !isCancelled && !visitOver && (
             <div className="bg-amber-500/[0.12] border-y-2 border-amber-500 px-2 py-3 text-center">
               <p className="text-[15px] leading-snug font-black text-foreground">
                 <span className="text-amber-500">→</span> Bring your passport — required <span className="text-amber-500">←</span>
@@ -442,6 +507,18 @@ export function BookingPass(p: Props) {
               </div>
             )}
           </div>
+
+          {/* 방문이 끝난 예약 — 별점을 맨 위에(예약 번호 바로 아래). 취소된 예약엔 안 보인다. */}
+          {!isCancelled && visitOver && (
+            <div className="px-5 pt-4 pb-4 border-b border-border">
+              <div className="text-[16px] font-black text-foreground leading-snug">{t.reviewAsk(p.clubName)}</div>
+              {!reviewSaved && (
+                <p className="text-[12px] text-muted-foreground mt-1 mb-3 leading-relaxed">{t.reviewAskSub}</p>
+              )}
+              {reviewSaved && <div className="h-3" />}
+              {reviewForm}
+            </div>
+          )}
 
           <div className="px-5 py-4">
             <Row k={t.date}>
@@ -520,7 +597,7 @@ export function BookingPass(p: Props) {
                 </p>
               </div>
             )}
-            {!isCancelled && p.includes.length > 0 && (
+            {!isCancelled && !visitOver && p.includes.length > 0 && (
               <div className="mb-4 rounded-xl border border-sky-400/40 bg-sky-400/[0.08] px-4 py-3">
                 <div className="text-[13px] font-black text-foreground">{t.drinksTitle}</div>
                 <p className="text-[12.5px] text-foreground/80 leading-relaxed mt-1">{t.drinksBody}</p>
@@ -630,7 +707,7 @@ export function BookingPass(p: Props) {
                 "10분 전"을 눌러도 "도착"은 그대로 눌러야 완료된다.
                 예약 당일(KST 기준)에만 활성화 — 그 전엔 눌러도 MD가 지금
                 마중 나갈 수 없고, 지나면 이미 끝난 얘기라 의미가 없다. */}
-            {!isCancelled && (
+            {!isCancelled && !visitOver && (
               <div className="mt-4 pt-3.5 border-t border-border">
                 {!isEventDay(p.eventDate) ? (
                   <p className="text-center text-[12px] text-muted-foreground mb-2">
@@ -685,7 +762,7 @@ export function BookingPass(p: Props) {
             {/* 리뷰 — 방문 전엔 숨긴다(2026-11-06): 일주일 남은 예약에도 별점 칸이 커서 도착 알림·취소가 밀렸다.
                 MD가 입장 완료를 누른 뒤, 또는 방문일이 지난 뒤부터 쓸 수 있다. MD가 그 버튼을 안 눌러도
                 방문은 끝났을 수 있어서 방문일이 지나면 작성 자체는 막지 않는다. */}
-            {!isCancelled && (p.arrivalConfirmed || isPastEvent(p.eventDate)) && (
+            {!isCancelled && !visitOver && (p.arrivalConfirmed || isPastEvent(p.eventDate)) && (
               <div className="mt-4 pt-3.5 border-t border-border">
                 <div className="text-[10px] font-bold tracking-[0.18em] uppercase text-muted-foreground mb-2">
                   {t.review}
@@ -695,51 +772,7 @@ export function BookingPass(p: Props) {
                     {t.reviewNotConfirmed}
                   </p>
                 )}
-                {reviewSaved ? (
-                  <div className="flex items-center gap-2 h-11 rounded-xl bg-green-500/10 border border-green-500/30 px-3">
-                    <Check className="w-4 h-4 text-money shrink-0" />
-                    <span className="text-[13px] font-bold text-money">{t.reviewThanks}</span>
-                  </div>
-                ) : (
-                  <>
-                    <div className="flex gap-1 mb-2">
-                      {[1, 2, 3, 4, 5].map((n) => (
-                        <button
-                          key={n}
-                          type="button"
-                          onClick={() => setReviewRating(n)}
-                          className="p-0.5"
-                        >
-                          <Star
-                            className={`w-6 h-6 ${
-                              n <= reviewRating
-                                ? "fill-brand-amber text-brand-amber"
-                                : "text-muted-foreground"
-                            }`}
-                          />
-                        </button>
-                      ))}
-                    </div>
-                    <textarea
-                      value={reviewComment}
-                      onChange={(e) => setReviewComment(e.target.value)}
-                      placeholder={t.reviewPlaceholder}
-                      rows={2}
-                      className="w-full px-3 py-2 rounded-xl bg-background border border-border text-foreground text-[13px] focus:border-amber-500 outline-none resize-none mb-2"
-                    />
-                    <button
-                      type="button"
-                      onClick={submitReview}
-                      disabled={reviewSaving}
-                      className="w-full h-11 rounded-xl bg-inverse text-inverse-foreground text-[13.5px] font-bold disabled:opacity-50"
-                    >
-                      {reviewSaving ? t.reviewSubmitting : t.reviewSubmit}
-                    </button>
-                    {reviewErr && (
-                      <p className="text-center text-[12px] text-red-400 mt-2">{reviewErr}</p>
-                    )}
-                  </>
-                )}
+                {reviewForm}
               </div>
             )}
 
