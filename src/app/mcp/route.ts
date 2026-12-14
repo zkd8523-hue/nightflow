@@ -27,7 +27,16 @@ type AreaKey = keyof typeof AREAS;
 
 type Row = Awaited<ReturnType<typeof fetchRealTablePrices>>[number];
 
-function clubOut(r: Row, groupSize?: number) {
+const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+/** clubs.open_dows — 비어 있으면(null) 영업 요일 미입력 = 매일로 본다(isClubOpenOn과 같은 규칙). */
+async function fetchOpenDows(ids: string[]): Promise<Map<string, number[] | null>> {
+  if (ids.length === 0) return new Map();
+  const { data } = await createAdminClient().from("clubs").select("id, open_dows").in("id", ids);
+  return new Map((data ?? []).map((c) => [c.id as string, (c.open_dows as number[] | null) ?? null]));
+}
+
+function clubOut(r: Row, groupSize?: number, openDows?: number[] | null) {
   return {
     club_id: r.id,
     name: r.name,
@@ -38,6 +47,7 @@ function clubOut(r: Row, groupSize?: number) {
     cheapest_menu_item: r.cheapest ? { name: r.cheapest.name, contents: r.cheapest.description, price_krw: r.cheapest.price } : null,
     page_url: r.href ? `${SITE}${r.href}` : null,
     booking_form_url: `${SITE}${r.bookHref}&utm_source=chatgpt_app&utm_medium=mcp`,
+    open_nights: openDows && openDows.length ? openDows.map((d) => DOW[d]).filter(Boolean) : null,
   };
 }
 
@@ -63,14 +73,21 @@ function buildServer() {
       inputSchema: {
         area: z.enum(["gangnam", "hongdae", "itaewon"]).optional().describe("Seoul district (Apgujeong and Cheongdam clubs are under gangnam). Omit for all."),
         group_size: z.number().int().min(1).max(40).optional().describe("Number of people, to show the price per person."),
+        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().describe("Night of the visit, YYYY-MM-DD (Korea time). If given, clubs closed that night are left out."),
       },
       annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false, idempotentHint: true },
     },
-    async ({ area, group_size }) => {
-      const rows = await fetchRealTablePrices("en");
-      const list = rows.filter((r) => !area || r.area === AREAS[area as AreaKey]).map((r) => clubOut(r, group_size));
+    async ({ area, group_size, date }) => {
+      const rows = (await fetchRealTablePrices("en")).filter((r) => !area || r.area === AREAS[area as AreaKey]);
+      const dows = await fetchOpenDows(rows.map((r) => r.id));
+      const list = rows
+        .filter((r) => !date || isClubOpenOn(dows.get(r.id) ?? null, date))
+        .map((r) => clubOut(r, group_size, dows.get(r.id)));
+      const note = date
+        ? `Clubs closed on ${date} are already left out.`
+        : "open_nights lists the nights each club opens (null = not listed). Pass date to leave out clubs closed that night.";
       return {
-        content: [{ type: "text", text: `${list.length} bookable clubs${area ? ` in ${area}` : ""}. ${HOW_IT_WORKS}` }],
+        content: [{ type: "text", text: `${list.length} bookable clubs${area ? ` in ${area}` : ""}${date ? ` open on ${date}` : ""}. ${note} ${HOW_IT_WORKS}` }],
         structuredContent: { clubs: list, how_it_works: HOW_IT_WORKS },
       };
     },
@@ -97,10 +114,9 @@ function buildServer() {
           structuredContent: { found: false },
         };
       }
-      const { data } = await createAdminClient().from("clubs").select("open_dows").eq("id", r.id).maybeSingle();
-      const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-      const open = ((data?.open_dows as number[] | null) ?? []).map((d) => DOW[d]).filter(Boolean);
-      const out = { found: true, ...clubOut(r, group_size), open_nights: open.length ? open : null };
+      const openDows = (await fetchOpenDows([r.id])).get(r.id) ?? null;
+      const open = (openDows ?? []).map((d) => DOW[d]).filter(Boolean);
+      const out = { found: true, ...clubOut(r, group_size, openDows) };
       return {
         content: [{ type: "text", text: `${r.name} (${r.areaLabel}): table minimum ${formatWon(r.from)}${open.length ? `, open ${open.join(", ")}` : ""}. ${HOW_IT_WORKS}` }],
         structuredContent: out,
