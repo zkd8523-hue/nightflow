@@ -50,6 +50,7 @@ export default function EnPrivacyPage() {
               <li><b>If you log in:</b> account information received from Kakao or Google (e.g. account ID, nickname, email)</li>
             </ul>
             <p>NightFlow does not take prepayment and does not collect card or other payment details.</p>
+            <p><b>Requests through the NightFlow app in ChatGPT:</b> we receive only the club, date, group size, budget, the name and email you give, and any notes. We do not receive your ChatGPT conversation or account. Your use of ChatGPT itself is covered by OpenAI&apos;s privacy policy.</p>
           </section>
 
           <section className="space-y-3">
