@@ -162,7 +162,15 @@ async function fetchEvent(date: string, slugParam: string) {
     venueOtherCount = count ?? 0;
   }
 
-  return { row, club: club ?? null, venueRow, venueOtherCount, performers, extra };
+  // 포스터(Mig 716)는 본 조회와 분리한다 — 컬럼이 없는 DB에서도 상세가 404가 되지 않게.
+  const { data: posterRow } = await supabase
+    .from("club_events")
+    .select("poster_url")
+    .eq("id", row.id)
+    .maybeSingle();
+  const posterUrl = (posterRow as { poster_url: string | null } | null)?.poster_url ?? null;
+
+  return { row, club: club ?? null, venueRow, venueOtherCount, performers, extra, posterUrl };
 }
 
 /**
@@ -203,7 +211,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const found = await fetchEvent(date, slug);
   if (!found) return {};
 
-  const { row, club, performers, extra } = found;
+  const { row, club, performers, extra, posterUrl } = found;
   const title = row.title ?? "공연";
   const venue = normalizeVenueName(row.club_name_raw) || club?.name || "";
   const area = club?.area ?? row.venue_area ?? "";
@@ -229,10 +237,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: names ? `라인업: ${names}` : `${head} ${dateLabel} 공연`,
       url,
       type: "website",
-      // 클럽 대표 사진이 있으면 그걸 카톡 공유 카드 이미지로 — 없으면 나플 공통
+      // 공연 포스터가 먼저, 다음으로 클럽 대표 사진이 있으면 그걸 카톡 공유 카드 이미지로 — 없으면 나플 공통
       // 이미지로 폴백.
-      images: club?.thumbnail_url
-        ? [{ url: club.thumbnail_url }]
+      images: posterUrl ?? club?.thumbnail_url
+        ? [{ url: (posterUrl ?? club?.thumbnail_url) as string }]
         : [{ url: "/og-image-v2.png", width: 1200, height: 630 }],
     },
   };
@@ -245,7 +253,8 @@ export default async function EventDetailPage({ params }: PageProps) {
   const found = await fetchEvent(date, slug);
   if (!found) notFound();
 
-  const { row, club, venueRow, venueOtherCount, performers, extra } = found;
+  const { row, club, venueRow, venueOtherCount, performers, extra, posterUrl } = found;
+  const imageUrl = posterUrl ?? club?.thumbnail_url ?? null;
   const title = row.title ?? "공연";
   const venue = normalizeVenueName(row.club_name_raw) || club?.name || "(장소 미상)";
   const area = club?.area ?? row.venue_area ?? "";
@@ -276,7 +285,7 @@ export default async function EventDetailPage({ params }: PageProps) {
       ...performers.map((p) => ({ "@type": "MusicGroup", name: p.artist?.display_name ?? p.raw_name })),
       ...extra.map((n) => ({ "@type": "MusicGroup", name: n })),
     ],
-    ...(club?.thumbnail_url ? { image: club.thumbnail_url } : {}),
+    ...(imageUrl ? { image: imageUrl } : {}),
     ...(row.ticket_url ? { offers: { "@type": "Offer", url: row.ticket_url, availability: "https://schema.org/InStock" } } : {}),
   };
 
@@ -333,6 +342,18 @@ export default async function EventDetailPage({ params }: PageProps) {
           <h1 className="text-[30px] font-black tracking-tight leading-tight break-keep">{title}</h1>
           <div className="clear-both" />
         </div>
+
+        {posterUrl && (
+          <Image
+            src={posterUrl}
+            alt={`${title} 포스터`}
+            width={1080}
+            height={1080}
+            priority
+            sizes="(max-width: 512px) 100vw, 480px"
+            className="w-full h-auto rounded-2xl border border-border"
+          />
+        )}
 
         {/* 핵심 정보 — 제목 아래 부제는 두지 않는다(이 카드와 완전 중복이라) */}
         {/* "일시" 줄은 뒀다가 지웠다 — club_events엔 시간 컬럼이 없어서 결국

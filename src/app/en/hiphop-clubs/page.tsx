@@ -3,6 +3,16 @@ import { AgodaStrip } from "@/components/affiliate/AgodaStrip";
 import Link from "next/link";
 import { ForeignPageTracker } from "@/components/analytics/ForeignPageTracker";
 
+// 공연이 끝난 예매 링크를 시간이 지나면 내리기 위해 주기적으로 다시 그린다.
+export const revalidate = 3600;
+
+// WITHBILL LIVE 예매 링크 — 회차마다 주소가 바뀐다. until 이후엔 링크가 숨고 코너가 아래로 내려간다.
+const WITHBILL_TICKETS = {
+  label: "Tickets for Dec 18–19",
+  href: "https://momoboard.com/events/50c5bf9e-11b2-4831-90f1-761456e4e7e3",
+  until: "2026-12-20T00:00:00+09:00",
+};
+
 export const metadata: Metadata = {
   title: {
     absolute:
@@ -100,6 +110,7 @@ const HIPHOP_VENUES: { name: string; district: string; vibe: string; bestFor: st
 ];
 
 export default function EnHiphopClubsPage() {
+  const showTickets = Date.now() < Date.parse(WITHBILL_TICKETS.until);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -128,6 +139,64 @@ export default function EnHiphopClubsPage() {
     ],
   };
 
+  // 예매 중인 회차가 있으면 맨 위, 끝나면 클럽 목록 아래로 내려간다.
+  const liveShow = (
+    <section className="space-y-4">
+      <h2 className="text-[20px] font-black">
+        {showTickets ? "Live Hip-Hop This Weekend" : "Prefer a Live Show to a Table?"}
+      </h2>
+      <div className="rounded-2xl bg-card border border-border overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/venues/withbill-live.jpg"
+          alt="A rapper on stage at WITHBILL LIVE in Seongsu, Seoul"
+          width={1280}
+          height={720}
+          loading={showTickets ? "eager" : "lazy"}
+          className="w-full aspect-video object-cover"
+        />
+        <div className="p-5 space-y-3">
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="font-bold text-[15px] text-foreground">WITHBILL LIVE</p>
+            <p className="text-[12px] text-muted-foreground">Seongsu</p>
+          </div>
+          <p className="text-[13px] text-muted-foreground leading-relaxed">
+            Live hip-hop and R&amp;B every Friday and Saturday. Rappers, singers and dance
+            crews perform through the night, with a DJ between sets.
+          </p>
+          <ul className="space-y-1 text-[13px] text-muted-foreground">
+            <li>Doors 18:00, live sets 20:00–24:00</li>
+            <li>₩35,000 online, welcome drink included. Door tickets are cash.</li>
+            <li>19 and over. Bring your passport.</li>
+            <li>SFACTORY Building B, 3 min walk from Seongsu Station Exit 3</li>
+          </ul>
+          <div className="flex flex-wrap gap-x-4 gap-y-2 text-[13px] font-bold">
+            {showTickets && (
+              <a
+                href={WITHBILL_TICKETS.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-nf-track="withbill_tickets"
+                className="text-brand-amber"
+              >
+                {WITHBILL_TICKETS.label} →
+              </a>
+            )}
+            <a
+              href="https://www.instagram.com/withbill_live/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-nf-track="withbill_instagram"
+              className="text-foreground"
+            >
+              Lineup and group questions: @withbill_live →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* SEO 유입 계측 — 서버 컴포넌트라 훅을 못 써서 별도 트래커를 얹음 */}
@@ -151,6 +220,8 @@ export default function EnHiphopClubsPage() {
           </p>
         </header>
 
+        {showTickets && liveShow}
+
         <section className="space-y-4">
           <h2 className="text-[20px] font-black">Top Hip-Hop Clubs in Seoul</h2>
           <div className="space-y-3">
@@ -171,6 +242,8 @@ export default function EnHiphopClubsPage() {
             ))}
           </div>
         </section>
+
+        {!showTickets && liveShow}
 
         <section className="space-y-3 text-center">
           <h2 className="text-[20px] font-black">Booking Tips for Hip-Hop Nights</h2>
