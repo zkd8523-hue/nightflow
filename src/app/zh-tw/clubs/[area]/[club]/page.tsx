@@ -587,9 +587,9 @@ export default async function ZhTwClubDetailPage({
       {/* 강남은 DM SEOUL 팝업(2026-12-04, DM 자기 페이지 제외), 그 외 지역은 컨시어지 팝업. 숨김 키 공유라 둘 중 하나만 뜬다. */}
       {club.area === "강남" ? (
         club.id !== DM_SEOUL_ID && <DmSpotlight lang="zh-tw" placement="gangnam_club_detail" fromClubId={club.id} />
-      ) : (
-        <BookPopup lang="zh-tw" clubId={club.id} bookable={bookable}
-          href={bookable ? bookHref : `/flags/new?lang=zh-tw&area=${encodeURIComponent(club.area)}`} />
+      ) : bookable && (
+        // 예약 안 되는 클럽엔 팝업을 띄우지 않는다 — 371명 중 80%가 닫고 2.7%만 눌렀다(2026-12-18).
+        <BookPopup lang="zh-tw" clubId={club.id} bookable={bookable} href={bookHref} />
       )}
     </div>
     </ForeignShell>
