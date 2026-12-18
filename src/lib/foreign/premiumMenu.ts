@@ -96,7 +96,7 @@ export function displayLabel(label: string | null, lang: string): string | null 
   return (LABEL_WORD[lang] ?? LABEL_WORD.en)(n);
 }
 
-export type NamedClub = { id: string; name: string; area: string; href: string | null; bookable: boolean };
+export type NamedClub = { id: string; name: string; area: string; href: string | null; bookable: boolean; image: string | null };
 
 /**
  * 정보성 글(K-pop 클럽 등)에 이름으로 실린 클럽을 실제 클럽 페이지·예약 가능 여부와 잇는다(2026-10-24).
@@ -108,7 +108,7 @@ export async function fetchClubsByName(lang: string, names: string[]): Promise<M
   const [clubsRes, menuIds] = await Promise.all([
     supabase
       .from("clubs")
-      .select("id, name, name_en, area, foreign_booking_agreed, partners:club_partners(md_id)")
+      .select("id, name, name_en, area, thumbnail_url, foreign_booking_agreed, partners:club_partners(md_id)")
       .is("deleted_at", null)
       .eq("status", "approved")
       .eq("is_test", false)
@@ -124,6 +124,7 @@ export async function fetchClubsByName(lang: string, names: string[]): Promise<M
       id: c.id,
       name: en,
       area: c.area,
+      image: c.thumbnail_url ?? null,
       href: areaSlug ? `/${lang}/clubs/${areaSlug}/${clubSlug(en)}` : null,
       bookable: isBookable({ name: c.name, has_md: (c.partners?.length ?? 0) > 0, agreed: !!c.foreign_booking_agreed, has_menu: menuIds.has(c.id) }),
     });

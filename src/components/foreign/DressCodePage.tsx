@@ -1,7 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ForeignShell } from "@/components/foreign/ForeignShell";
 import { ForeignPageTracker } from "@/components/analytics/ForeignPageTracker";
 import { AgodaStrip } from "@/components/affiliate/AgodaStrip";
+import { StickyBookBar } from "@/components/foreign/StickyReveal";
+import { CTA_CLASS, FaqAccordion, Mark } from "@/components/foreign/InfoBlocks";
 import { createClient } from "@/lib/supabase/server";
 import { type Lang, makeT } from "@/lib/i18n";
 import { clubSlug, canonicalAreaSlug } from "@/lib/clubs/slug";
@@ -11,7 +14,7 @@ import { translateClubMeta } from "@/lib/utils/clubMetaI18n";
 //
 // ⚠️ 다른 페이지와 달리 DB 근거가 약하다 — dresscode 컬럼이 채워진 곳이 몇 곳뿐이다.
 // 그래서 "클럽 N곳 데이터" 식으로 과장하지 않고, 명시된 곳만 실제 문구 그대로 인용하고
-// 나머지는 지역별 통념으로 설명한다. 명시된 곳들의 공통점이 전부 '신발' 규정이라는 점은
+// 나머지는 지역별 통념으로 설명한다. 명시된 곳들의 공통점이 대부분 '신발' 규정이라는 점은(도깨비만 슬리퍼 가능)
 // 그 자체로 유용한 사실이라 전면에 세운다.
 
 type Row = { name_en: string | null; name: string; area: string; dresscode: string | null };
@@ -39,6 +42,7 @@ export async function DressCodePage({ lang }: { lang: Lang }) {
   const districts = [
     {
       area: "강남",
+      level: 3,
       tone: t(
         "가장 깐깐합니다. 반바지·슬리퍼·트레이닝복은 남성 기준 거절 사유가 될 수 있습니다. 셔츠나 깔끔한 니트에 구두·클린한 스니커즈면 무난합니다.",
         "The strictest. Shorts, slippers and sweatpants can get men turned away. A shirt or clean knit with dress shoes or clean sneakers is safe.",
@@ -49,6 +53,7 @@ export async function DressCodePage({ lang }: { lang: Lang }) {
     },
     {
       area: "홍대",
+      level: 1,
       tone: t(
         "가장 자유롭습니다. 청바지에 스니커즈면 충분하고, 학생·젊은 층이 많아 스트릿 웨어가 오히려 자연스럽습니다.",
         "The most relaxed. Jeans and sneakers are plenty — the crowd skews young and streetwear fits right in.",
@@ -59,6 +64,7 @@ export async function DressCodePage({ lang }: { lang: Lang }) {
     },
     {
       area: "이태원",
+      level: 2,
       tone: t(
         "중간이고 국제적입니다. 외국인 손님이 많아 스타일 폭이 넓지만, 신발만은 슬리퍼를 피하세요.",
         "In between, and international. The crowd is mixed so style range is wide — just keep slippers off your feet.",
@@ -69,6 +75,7 @@ export async function DressCodePage({ lang }: { lang: Lang }) {
     },
     {
       area: "부산",
+      level: 1,
       tone: t(
         "해변 도시라 전반적으로 캐주얼하지만, 클럽 안에서는 여전히 슬리퍼가 걸립니다.",
         "Beach city, so casual overall — but slippers still catch you at club doors.",
@@ -77,6 +84,26 @@ export async function DressCodePage({ lang }: { lang: Lang }) {
         "海濱城市整體休閒,但夜店門口拖鞋依然會被擋。"
       ),
     },
+  ];
+
+  const levelLabel = [
+    "",
+    t("자유로움", "Relaxed", "ゆるい", "宽松", "寬鬆"),
+    t("중간", "In between", "ふつう", "适中", "適中"),
+    t("깐깐함", "Strict", "厳しい", "严格", "嚴格"),
+  ];
+  // 엄격한 순 — 강남 갈 사람이 가장 조심해야 한다
+  const byStrict = [...districts].sort((a, b) => b.level - a.level);
+
+  const dont = [
+    { img: "slides", label: t("슬리퍼", "Slippers", "スリッパ", "拖鞋", "拖鞋") },
+    { img: "flip-flops", label: t("쪼리", "Flip-flops", "ビーチサンダル", "人字拖", "夾腳拖") },
+    { img: "shorts", label: t("강남에선 반바지", "Shorts in Gangnam", "江南では短パン", "在江南穿短裤", "在江南穿短褲") },
+  ];
+  const good = [
+    { img: "sneakers", label: t("깨끗한 스니커즈", "Clean sneakers", "スニーカー", "干净的球鞋", "乾淨的球鞋") },
+    { img: "shirt", label: t("셔츠나 니트", "Shirt or knit", "シャツかニット", "衬衫或针织衫", "襯衫或針織衫") },
+    { img: "trousers", label: t("긴바지", "Long trousers", "長ズボン", "长裤", "長褲") },
   ];
 
   const faqs = [
@@ -113,11 +140,11 @@ export async function DressCodePage({ lang }: { lang: Lang }) {
     {
       q: t("문 앞에서 거절당하면 어떻게 하나요?", "What if I get turned away?", "入口で断られたらどうすればいいですか？", "如果被拒怎么办?", "如果被拒怎麼辦?"),
       a: t(
-        "그 자리에서 설득하기는 어렵습니다. 테이블을 미리 예약해두면 애초에 이 상황이 생기지 않습니다 — 예약자는 문 앞 판단 대상이 아닙니다.",
-        "Arguing at the door rarely works. Booking a table in advance avoids the situation entirely — reserved guests aren't subject to door screening.",
-        "その場で説得するのは難しいです。テーブルを事前に予約しておけばこの状況自体が起きません — 予約客は入口の判断対象ではありません。",
-        "在门口争论几乎没用。提前订好卡座就不会遇到这种情况 — 有预订的客人不在门口筛选之列。",
-        "在門口爭論幾乎沒用。提前訂好包廂就不會遇到這種情況 — 有預訂的客人不在門口篩選之列。"
+        "그 자리에서 설득하기는 어렵습니다. 테이블을 미리 예약해두면 이런 상황이 훨씬 줄어듭니다 — 그래도 신분증과 신발은 챙기세요.",
+        "Arguing at the door rarely works. Booking a table in advance makes it much less likely — but still bring your ID and wear proper shoes.",
+        "その場で説得するのは難しいです。テーブルを事前に予約しておけば、こうした状況はずっと減ります — それでも身分証と靴には気をつけてください。",
+        "在门口争论几乎没用。提前订好卡座，遇到这种情况的可能性会小很多 — 但证件和鞋子还是要准备好。",
+        "在門口爭論幾乎沒用。提前訂好包廂，遇到這種情況的可能性會小很多 — 但證件和鞋子還是要準備好。"
       ),
     },
   ];
@@ -139,7 +166,8 @@ export async function DressCodePage({ lang }: { lang: Lang }) {
       {/* SEO 유입 계측 — 서버 컴포넌트라 훅을 못 써서 별도 트래커를 얹음 */}
       <ForeignPageTracker kind="guide" lang={lang} meta={{ guide: "dress_code" }} />
 
-      <div className="max-w-lg lg:max-w-[900px] mx-auto px-4 lg:px-8 py-8 lg:py-10 space-y-8">
+      {/* overflow-wrap:anywhere — 일본어는 띄어쓰기가 없어 break-keep만 쓰면 긴 문장이 화면 밖으로 넘친다 */}
+      <div className="[overflow-wrap:anywhere] max-w-lg lg:max-w-[900px] mx-auto px-4 lg:px-8 py-6 lg:py-8 space-y-6 lg:space-y-7">
         <nav className="flex items-center gap-1.5 text-[12px] text-muted-foreground flex-wrap">
           <Link data-nf-track="breadcrumb_home" href={`/${lang}`} className="hover:text-foreground">NightFlow</Link>
           <span>/</span>
@@ -169,30 +197,51 @@ export async function DressCodePage({ lang }: { lang: Lang }) {
           </p>
         </header>
 
-        <section className="rounded-2xl bg-card border border-border p-5 space-y-2">
-          <h2 className="text-[15px] font-black text-brand-amber">
-            {t("한 줄 요약", "The short answer", "ひとことで言うと", "简单来说", "簡單來說")}
-          </h2>
-          <p className="text-[15px] leading-relaxed break-keep">
-            {t(
-              "신발만 신경 쓰면 대부분 해결됩니다. 드레스코드를 명시한 클럽들의 규정이 전부 슬리퍼·쪼리 금지였습니다 — 상의보다 발이 먼저 걸립니다.",
-              "Get your shoes right and you're mostly fine. Every club here that spells out a dress code writes the same thing: no slippers, no flip-flops. Your feet get judged before your shirt does.",
-              "靴さえ気をつければほとんど解決します。ドレスコードを明記しているクラブの規定はすべてスリッパ・ビーチサンダル禁止でした — トップスより足元が先に見られます。",
-              "把鞋穿对基本就没事。所有明确写出着装要求的夜店,写的都是同一件事:不能穿拖鞋、人字拖。鞋子比上衣先被看。",
-              "把鞋穿對基本就沒事。所有明確寫出服裝規定的夜店,寫的都是同一件事:不能穿拖鞋、夾腳拖。鞋子比上衣先被看。"
-            )}
+        {/* 옷 이야기라 글보다 사진이 먼저(2026-12-18 가독성 개편). 사진은 AI 생성 제품컷 — 브랜드 없음 */}
+        <section className="space-y-4">
+          <p className="text-[17px] leading-relaxed break-keep">
+            <strong className="font-extrabold text-brand-amber">{t("신발만 신경 쓰면", "Get your shoes right", "靴さえ気をつければ", "把鞋穿对", "把鞋穿對")}</strong>{" "}
+            {t("대부분 해결됩니다.", "and you're mostly fine.", "ほとんど解決します。", "基本就没事。", "基本就沒事。")}
           </p>
+          {[
+            { ok: false, title: t("숙소에 두고 오세요", "Leave at the hotel", "ホテルに置いていく", "留在酒店", "留在飯店"), items: dont },
+            { ok: true, title: t("무난한 선택", "Good choice", "無難な服装", "稳妥的选择", "穩妥的選擇"), items: good },
+          ].map(({ ok, title, items }) => (
+            <div key={title} className="space-y-2.5">
+              <h2 className="flex items-center gap-2 text-[16px] font-black"><Mark ok={ok} />{title}</h2>
+              <ul className="grid grid-cols-3 gap-2.5">
+                {items.map((x) => (
+                  <li key={x.img} className="rounded-2xl bg-card border border-border overflow-hidden text-center">
+                    {/* 사진 배경이 어두운 회색이라 밝은 테마에서도 사진 칸은 어둡게 둔다 */}
+                    <Image src={`/images/dress/${x.img}.webp`} alt={x.label} width={324} height={324} sizes="(min-width: 1024px) 280px, 33vw" className="w-full aspect-[3/2] lg:aspect-auto lg:h-[130px] object-contain bg-[#1b1b1d]" />
+                    <p className="px-1.5 py-2 min-h-[36px] flex items-center justify-center text-[13px] leading-tight font-extrabold break-keep">{x.label}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <Link id="book-cta" rel="nofollow" data-nf-track="book_cta" href={`/flags/new?lang=${lang}`} className={CTA_CLASS}>
+            {t("테이블 예약하기", "Book a table", "テーブルを予約", "预订卡座", "訂包廂")}
+          </Link>
         </section>
 
         <section className="space-y-3">
           <h2 className="text-[20px] font-black tracking-tight">
-            {t("지역별 기준", "By district", "エリア別の基準", "各区域标准", "各區域標準")}
+            {t("지역별로 얼마나 깐깐한가", "How strict is each area?", "エリア別の厳しさ", "各区域有多严格", "各區域有多嚴格")}
           </h2>
-          {districts.map((d) => {
+          {byStrict.map((d) => {
             const slug = canonicalAreaSlug(d.area);
             return (
               <div key={d.area} className="rounded-2xl bg-card border border-border p-4 space-y-2">
-                <h3 className="text-[17px] font-black">{areaLabel[d.area] ?? d.area}</h3>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-[17px] font-black">{areaLabel[d.area] ?? d.area}</h3>
+                  <span className="flex items-center gap-1">
+                    <span className="mr-1.5 text-[12px] font-bold text-muted-foreground">{levelLabel[d.level]}</span>
+                    {[1, 2, 3].map((i) => (
+                      <span key={i} aria-hidden="true" className={`w-5 h-2 rounded-full ${i <= d.level ? "bg-amber-500" : "bg-muted"}`} />
+                    ))}
+                  </span>
+                </div>
                 <p className="text-[14px] text-muted-foreground leading-relaxed break-keep">{d.tone}</p>
                 {slug && (
                   <Link data-nf-track="area_list" href={`/${lang}/clubs/${slug}`} className="inline-block text-[12px] text-brand-amber underline underline-offset-2">
@@ -231,6 +280,15 @@ export async function DressCodePage({ lang }: { lang: Lang }) {
                 );
               })}
             </ul>
+            <p className="text-[13px] text-muted-foreground leading-relaxed break-keep">
+              {t(
+                "드레스코드를 명시한 클럽은 대부분 같은 말을 씁니다: 슬리퍼·쪼리 금지. 상의보다 발이 먼저 걸립니다.",
+                "Most clubs that spell out a dress code write the same thing: no slippers, no flip-flops. Your feet get judged before your shirt does.",
+                "ドレスコードを明記しているクラブのほとんどが同じことを書いています：スリッパ・ビーチサンダル禁止。トップスより足元が先に見られます。",
+                "明确写出着装要求的夜店，大多写的是同一件事：不能穿拖鞋、人字拖。鞋子比上衣先被看。",
+                "明確寫出服裝規定的夜店，大多寫的是同一件事：不能穿拖鞋、夾腳拖。鞋子比上衣先被看。"
+              )}
+            </p>
             <p className="text-[12px] text-muted-foreground leading-relaxed break-keep">
               {t(
                 "나머지 클럽은 드레스코드를 따로 공지하지 않습니다 — 문 앞 재량으로 판단합니다.",
@@ -250,12 +308,7 @@ export async function DressCodePage({ lang }: { lang: Lang }) {
           <h2 className="text-[20px] font-black tracking-tight">
             {t("자주 묻는 질문", "Common questions", "よくある質問", "常见问题", "常見問題")}
           </h2>
-          {faqs.map((f) => (
-            <div key={f.q} className="space-y-1">
-              <h3 className="text-[15px] font-bold break-keep">{f.q}</h3>
-              <p className="text-[14px] text-muted-foreground leading-relaxed break-keep">{f.a}</p>
-            </div>
-          ))}
+          <FaqAccordion faqs={faqs} />
         </section>
 
         <nav className="flex flex-wrap gap-2">
@@ -274,11 +327,7 @@ export async function DressCodePage({ lang }: { lang: Lang }) {
         </nav>
       </div>
 
-      <div className="fixed bottom-0 inset-x-0 z-10 px-4 pt-3 pb-4 pb-safe bg-card/95 backdrop-blur-sm border-t border-border lg:hidden">
-        <Link rel="nofollow" data-nf-track="book_cta" href={`/flags/new?lang=${lang}`} className="flex items-center justify-center w-full max-w-lg mx-auto py-3.5 rounded-2xl bg-amber-500 text-black font-black text-[15px] hover:bg-amber-400 transition-colors">
-          🍾 {t("한국 클럽 예약하기", "Book Korean Clubs", "韓国のクラブを予約", "预订韩国夜店", "預訂韓國夜店")}
-        </Link>
-      </div>
+      <StickyBookBar className="lg:hidden" href={`/flags/new?lang=${lang}`} label={t("테이블 예약하기", "Book a table", "テーブルを予約", "预订卡座", "訂包廂")} />
     </div>
     </ForeignShell>
   );

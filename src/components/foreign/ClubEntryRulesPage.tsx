@@ -3,7 +3,9 @@ import { ForeignShell } from "@/components/foreign/ForeignShell";
 import { ForeignPageTracker } from "@/components/analytics/ForeignPageTracker";
 import { AgodaStrip } from "@/components/affiliate/AgodaStrip";
 import { StickyBookBar } from "@/components/foreign/StickyReveal";
+import { CTA_CLASS, FaqAccordion, Mark, smallMoney } from "@/components/foreign/InfoBlocks";
 import { type Lang, makeT } from "@/lib/i18n";
+import { getKrwRates } from "@/lib/utils/currency";
 
 // "한국 클럽 나이 제한 / 여권 필요한가 / 외국인 입장되나" 검색 대응.
 //
@@ -12,12 +14,16 @@ import { type Lang, makeT } from "@/lib/i18n";
 // 바뀐다 — 그래서 연도를 하드코딩하지 않고 렌더 시점에 계산한다.
 // 실물 신분증(외국인은 여권/ARC) 확인은 업장 의무라 사진·사본은 통하지 않는다.
 
-export function ClubEntryRulesPage({ lang }: { lang: Lang }) {
+export async function ClubEntryRulesPage({ lang }: { lang: Lang }) {
   const t = makeT(lang);
 
   // 연 나이 기준: 올해 − 출생연도 ≥ 19 → 기준 출생연도 = 올해 − 19
-  const year = new Date().getFullYear();
+  // 서버는 UTC라 한국 새해 첫 9시간이 작년으로 나온다 → 한국 시각으로 계산.
+  const kst = new Date(new Date().getTime() + 9 * 3600_000);
+  const year = kst.getUTCFullYear();
   const birthYear = year - 19;
+  const isDecember = kst.getUTCMonth() === 11;
+  const cash = smallMoney(20_000, 30_000, lang, (await getKrwRates()).rates);
 
   const faqs = [
     {
@@ -147,11 +153,30 @@ export function ClubEntryRulesPage({ lang }: { lang: Lang }) {
     })),
   };
 
-  const checklist = [
-    t("여권 또는 ARC 실물", "Physical passport or ARC", "パスポートまたはARCの実物", "护照或ARC原件", "護照或ARC正本"),
-    t(`${birthYear}년생 이전 출생`, `Born ${birthYear} or earlier`, `${birthYear}年生まれ以前`, `${birthYear}年及以前出生`, `${birthYear}年及以前出生`),
-    t("현금 2~3만원", "₩20,000–30,000 in cash", "現金₩20,000〜30,000", "₩20,000–30,000现金", "₩20,000–30,000現金"),
-    t("슬리퍼·쪼리 금지", "No slippers or flip-flops", "スリッパ・ビーチサンダル不可", "不能穿拖鞋、人字拖", "不能穿拖鞋、夾腳拖"),
+  const tiles = [
+    {
+      big: t("여권 실물", "Passport", "パスポート", "护照原件", "護照正本"),
+      small: t("또는 외국인등록증(ARC) 실물", "The physical one, or your ARC", "実物。またはARC（外国人登録証）", "或外国人登录证(ARC)原件", "或外國人登錄證(ARC)正本"),
+    },
+    {
+      big: cash,
+      small: t("입장료용 현금", "In cash, for the door fee (₩20,000–30,000)", "入場料用の現金（₩20,000〜30,000）", "入场费用的现金（₩20,000–30,000）", "入場費用的現金（₩20,000–30,000）"),
+    },
+    {
+      big: t("막힌 신발", "Real shoes", "普通の靴", "穿正常的鞋", "穿正常的鞋"),
+      small: t("슬리퍼·쪼리 금지", "No slippers or flip-flops", "スリッパ・ビーチサンダル不可", "不能穿拖鞋、人字拖", "不能穿拖鞋、夾腳拖"),
+    },
+    {
+      big: t("일행 구성", "Your group", "グループ構成", "同行的人", "同行的人"),
+      small: t("남자만 온 단체는 거절하는 곳도 있음", "Some doors refuse all-male groups", "男性だけのグループを断る店もあります", "有些店会拒绝全是男性的团", "有些店會拒絕全是男性的團"),
+    },
+  ];
+
+  const ids: { ok: boolean; label: string }[] = [
+    { ok: true, label: t("여권 실물", "Physical passport", "パスポート実物", "护照原件", "護照正本") },
+    { ok: false, label: t("휴대폰 사진", "Photo on your phone", "スマホの写真", "手机照片", "手機照片") },
+    { ok: true, label: t("ARC 실물", "ARC card", "ARC実物", "ARC原件", "ARC正本") },
+    { ok: false, label: t("복사본", "Photocopy", "コピー", "复印件", "影本") },
   ];
 
   return (
@@ -161,7 +186,8 @@ export function ClubEntryRulesPage({ lang }: { lang: Lang }) {
       {/* SEO 유입 계측 — 서버 컴포넌트라 훅을 못 써서 별도 트래커를 얹음 */}
       <ForeignPageTracker kind="guide" lang={lang} meta={{ guide: "entry_rules" }} />
 
-      <div className="max-w-lg lg:max-w-[900px] mx-auto px-4 lg:px-8 py-8 lg:py-10 space-y-8">
+      {/* overflow-wrap:anywhere — 일본어는 띄어쓰기가 없어 break-keep만 쓰면 긴 문장이 화면 밖으로 넘친다 */}
+      <div className="[overflow-wrap:anywhere] max-w-lg lg:max-w-[900px] mx-auto px-4 lg:px-8 py-8 lg:py-10 space-y-8">
         <nav className="flex items-center gap-1.5 text-[12px] text-muted-foreground flex-wrap">
           <Link data-nf-track="breadcrumb_home" href={`/${lang}`} className="hover:text-foreground">NightFlow</Link>
           <span>/</span>
@@ -191,47 +217,73 @@ export function ClubEntryRulesPage({ lang }: { lang: Lang }) {
           </p>
         </header>
 
-        {/* 체크리스트 — 스니펫으로 잡히기 좋고, 실제로 가장 쓸모 있는 형태 */}
-        <section className="rounded-2xl bg-card border border-border p-5 space-y-3">
-          <h2 className="text-[15px] font-black text-brand-amber">
-            {t("가기 전 체크리스트", "Before you go", "行く前のチェックリスト", "出发前清单", "出發前清單")}
-          </h2>
-          <ul className="space-y-2">
-            {checklist.map((c) => (
-              <li key={c} className="flex items-start gap-2 text-[15px] leading-relaxed break-keep">
-                <span className="text-money shrink-0">✓</span>
-                <span>{c}</span>
+        {/* 이 페이지로 오는 사람의 첫 질문 = "몇 년생부터?" — 숫자 하나를 가장 크게(2026-12-18 가독성 개편) */}
+        <section className="space-y-2.5">
+          <div className="rounded-[20px] bg-amber-500 text-black p-5">
+            <h2 className="text-[14px] font-extrabold break-keep">
+              {t("입장할 수 있는 출생연도", "You can get in if you were born in", "入場できる生まれ年", "可以入场的出生年份", "可以入場的出生年份")}
+            </h2>
+            <p className="mt-1 text-[54px] leading-none font-black tracking-tighter">{birthYear}</p>
+            <p className="mt-2 text-[16px] font-extrabold break-keep">
+              {t("년생까지. 생일은 상관없습니다.", "or earlier. Your birthday doesn't matter.", "年生まれまで。誕生日は関係ありません。", "年及以前出生。不看具体生日。", "年及以前出生。不看具體生日。")}
+            </p>
+            {isDecember && (
+              <p className="mt-3.5 pt-3 border-t border-black/25 text-[14px] font-bold break-keep">
+                {t(
+                  `${year + 1}년 1월 1일부터: ${birthYear + 1}년생까지`,
+                  `From January 1, ${year + 1}: ${birthYear + 1} or earlier`,
+                  `${year + 1}年1月1日から：${birthYear + 1}年生まれまで`,
+                  `${year + 1}年1月1日起：${birthYear + 1}年及以前出生`,
+                  `${year + 1}年1月1日起：${birthYear + 1}年及以前出生`
+                )}
+              </p>
+            )}
+          </div>
+          <ul className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+            {tiles.map((x) => (
+              <li key={x.big} className="rounded-2xl bg-card border border-border px-3.5 py-4">
+                <p className="text-[18px] leading-tight font-black break-keep">{x.big}</p>
+                <p className="mt-1.5 text-[13px] leading-snug text-muted-foreground break-keep">{x.small}</p>
               </li>
             ))}
           </ul>
-          {/* 다음 행동 한 줄(2026-10-24) — 나갈 때 스크롤 중앙값 0%(첫 화면만 보고 나감)인데 본문에 예약 버튼이
-              없었다. 아래 "문 앞이 걱정된다면" 박스를 여기로 올렸다. */}
-          <div className="pt-3 mt-1 border-t border-border space-y-2.5">
-            <p className="text-[13px] text-muted-foreground leading-relaxed break-keep">
-              {t(
-                "테이블을 예약하면 도착 전에 클럽이 이름을 받아둡니다. 입장 여부는 저희가 미리 확인해요.",
-                "Booking a table? The club has your name before you arrive — we confirm the door with them first.",
-                "テーブルを予約すれば、到着前にクラブがお名前を受け取ります。入場可否は私たちが事前に確認します。",
-                "预订卡座的话，夜店会在你到之前拿到名字，能不能进由我们先确认。",
-                "訂包廂的話，夜店會在你到之前拿到名字，能不能進由我們先確認。"
-              )}
-            </p>
-            <Link id="book-cta" rel="nofollow" data-nf-track="book_cta" href={`/flags/new?lang=${lang}`} className="inline-block px-5 py-2.5 rounded-full border border-amber-500/70 text-brand-amber font-black text-[14px] hover:bg-amber-500/10 transition-colors">
-              {t("테이블 예약하기", "Book a table", "テーブルを予約", "预订卡座", "訂包廂")}
-            </Link>
-          </div>
         </section>
 
-        <section className="space-y-4">
+        <section className="space-y-3">
+          <Link id="book-cta" rel="nofollow" data-nf-track="book_cta" href={`/flags/new?lang=${lang}`} className={CTA_CLASS}>
+            {t("테이블 예약하기", "Book a table", "テーブルを予約", "预订卡座", "訂包廂")}
+          </Link>
+          <p className="text-[13px] text-muted-foreground leading-relaxed break-keep">
+            {t(
+              "테이블을 예약하면 도착 전에 클럽이 이름을 받아둡니다. 입장 여부는 저희가 미리 확인해요.",
+              "Booking a table? The club has your name before you arrive — we confirm the door with them first.",
+              "テーブルを予約すれば、到着前にクラブがお名前を受け取ります。入場可否は私たちが事前に確認します。",
+              "预订卡座的话，夜店会在你到之前拿到名字，能不能进由我们先确认。",
+              "訂包廂的話，夜店會在你到之前拿到名字，能不能進由我們先確認。"
+            )}
+          </p>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="text-[20px] font-black tracking-tight">
+            {t("문 앞에서 통하는 신분증", "ID at the door", "入口で使える身分証", "门口认哪种证件", "門口認哪種證件")}
+          </h2>
+          <ul className="grid grid-cols-2 gap-2.5">
+            {ids.map((x) => (
+              <li key={x.label} className="flex items-center gap-2 min-h-[50px] px-3 py-2 rounded-xl bg-card border border-border text-[14px] font-bold break-keep">
+                <Mark ok={x.ok} />
+                <span className="sr-only">{x.ok ? t("가능", "Accepted:", "可：", "可以：", "可以：") : t("불가", "Not accepted:", "不可：", "不可以：", "不可以：")}</span>
+                {x.label}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="space-y-3">
           <h2 className="text-[20px] font-black tracking-tight">
             {t("자주 묻는 질문", "Common questions", "よくある質問", "常见问题", "常見問題")}
           </h2>
-          {faqs.map((f) => (
-            <div key={f.q} className="space-y-1">
-              <h3 className="text-[15px] font-bold break-keep">{f.q}</h3>
-              <p className="text-[14px] text-muted-foreground leading-relaxed break-keep">{f.a}</p>
-            </div>
-          ))}
+          <FaqAccordion faqs={faqs} />
         </section>
 
         {/* 본문 마지막 섹션 위 — 입장 규칙을 읽은 사람의 다음 고민이 숙소 */}

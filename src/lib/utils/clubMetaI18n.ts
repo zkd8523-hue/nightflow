@@ -446,6 +446,13 @@ function replaceCurrency(s: string, lang: Lang): string {
 // 키는 공백을 하나로 접은 원문. 빈 문자열 = 정보 없음(화면에서 숨김).
 const FULL: Record<string, Partial<Record<Lang, string>>> = {
   "확인 필요": { en: "", ja: "", zh: "", "zh-tw": "" },
+  // 드레스코드(도깨비) — 단어 치환으로는 "casual,slippers freely Entry allowed!"가 나왔다
+  "캐주얼,슬리퍼 자유롭게 입장 가능합니다!": {
+    en: "Casual is fine, slippers included",
+    ja: "カジュアルOK、スリッパも可",
+    zh: "休闲装即可，拖鞋也行",
+    "zh-tw": "休閒服裝即可，拖鞋也行",
+  },
   "목·금·토·일 20:00~ (휴일 전날 20:00~)": {
     en: "Thu–Sun from 20:00 (also from 20:00 the night before public holidays)",
     ja: "木・金・土・日 20:00〜（祝日前日も20:00〜）",
