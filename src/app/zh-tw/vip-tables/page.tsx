@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ForeignPageTracker } from "@/components/analytics/ForeignPageTracker";
 import { RealTablePrices, fetchRealTablePrices, realTablePricesJsonLd, realTablePricesFaqs } from "@/components/foreign/RealTablePrices";
 import { MarketFaq, marketFaqs } from "@/components/foreign/MarketFaq";
-import { DmSpotlight } from "@/components/foreign/DmSpotlight";
 
 export const metadata: Metadata = {
   title: {
@@ -152,7 +151,6 @@ export default async function ZhTwVipTablesPage() {
           <Link href="/zh-tw/faq" className="text-[12px] text-blue-400 hover:underline">查看 FAQ →</Link>
         </section>
       </div>
-      <DmSpotlight lang="zh-tw" placement="vip_tables" />
     </div>
   );
 }

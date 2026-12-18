@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ForeignPageTracker } from "@/components/analytics/ForeignPageTracker";
 import { RealTablePrices, fetchRealTablePrices, realTablePricesJsonLd, realTablePricesFaqs } from "@/components/foreign/RealTablePrices";
 import { MarketFaq, marketFaqs } from "@/components/foreign/MarketFaq";
-import { DmSpotlight } from "@/components/foreign/DmSpotlight";
 
 export const metadata: Metadata = {
   title: { absolute: "ソウル クラブ テーブル料金 2026 — 実メニュー23軒（50万ウォン〜）" },
@@ -98,7 +97,6 @@ export default async function JaVipTablesPage() {
 
         <section className="text-center pt-4"><Link href="/ja/faq" className="text-[12px] text-blue-400 hover:underline">FAQを見る →</Link></section>
       </div>
-      <DmSpotlight lang="ja" placement="vip_tables" />
     </div>
   );
 }

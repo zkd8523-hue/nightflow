@@ -6,7 +6,6 @@ import Link from "next/link";
 import { ForeignPageTracker } from "@/components/analytics/ForeignPageTracker";
 import { RealTablePrices, fetchRealTablePrices, realTablePricesJsonLd, realTablePricesFaqs } from "@/components/foreign/RealTablePrices";
 import { MarketFaq, marketFaqs } from "@/components/foreign/MarketFaq";
-import { DmSpotlight } from "@/components/foreign/DmSpotlight";
 
 export const metadata: Metadata = {
   title: {
@@ -186,7 +185,6 @@ export default async function EnVipTablesPage() {
           </Link>
         </section>
       </div>
-      <DmSpotlight lang="en" placement="vip_tables" />
     </div>
   );
 }

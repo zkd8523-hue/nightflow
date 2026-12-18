@@ -12,7 +12,7 @@ import { getGoogleReviewsUrl } from "@/lib/utils/clubReviews";
 import { SaveClubButton } from "@/components/clubs/SaveClubButton";
 import { ForeignPageTracker } from "@/components/analytics/ForeignPageTracker";
 import { ForeignShell, type ForeignSidebarCta } from "@/components/foreign/ForeignShell";
-import { SeeBookableStickyButton, bookableListHref, seeBookableLabels } from "@/components/foreign/SeeBookableCta";
+import { bookableListHref, seeBookableLabels } from "@/components/foreign/SeeBookableCta";
 import { localizeReviews } from "@/lib/clubs/reviewI18n";
 import { isBookable, fetchMenuClubIds } from "@/lib/clubs/bookable";
 import { BookingComingSoon } from "@/components/foreign/BookingComingSoon";
@@ -21,12 +21,9 @@ import { bookingSeoBits, bookingFaqs, bookingJsonLdFragment } from "@/lib/seo/cl
 import { ClubBookingSection } from "@/components/foreign/ClubBookingSection";
 import { GuestReviewsSection } from "@/components/foreign/GuestReviews";
 import { fetchGuestReviews } from "@/lib/foreign/guestReviews";
-import { BookPopup } from "@/components/foreign/BookPopup";
 import { CopyAddressButton } from "@/components/foreign/CopyAddressButton";
 import { getKrwRates } from "@/lib/utils/currency";
 import { isRatingShown } from "@/lib/clubs/ratingDisplay";
-import { DmSpotlight } from "@/components/foreign/DmSpotlight";
-import { DM_SEOUL_ID } from "@/lib/clubs/gangnamPicks";
 import { ClubStickyBar } from "@/components/foreign/StickyReveal";
 import { IgSlowNote, InstagramQuickAsk } from "@/components/foreign/ClubChatButtons";
 import { clubAbout, CLUB_ABOUT_TITLE, CLUB_ABOUT_CHECKED } from "@/lib/clubs/clubAbout";
@@ -401,7 +398,14 @@ export default async function ZhClubDetailPage({
           <span className="text-foreground font-bold">{name}</span>
         </nav>
 
-        <header className="space-y-2">
+        {/* 예약 불가: 큰 사진 대신 작은 로고 — 추천 클럽 카드를 첫 화면으로 당긴다(2026-12-18) */}
+        <header className={bookable ? undefined : "flex items-center gap-3.5"}>
+          {!bookable && club.thumbnail_url && (
+            <span className="relative shrink-0 w-16 h-16 rounded-2xl overflow-hidden">
+              <Image src={club.thumbnail_url} alt="" fill className="object-cover" sizes="64px" priority />
+            </span>
+          )}
+          <div className="space-y-2 min-w-0">
           <h1 className="text-3xl font-black tracking-tight">{name}</h1>
           <p className="text-muted-foreground text-[14px]">
             {areaZh}{area === "busan" ? "" : "（首尔）"}夜店
@@ -416,10 +420,11 @@ export default async function ZhClubDetailPage({
               </span>
             </a>
           )}
+          </div>
         </header>
 
-        {club.thumbnail_url && (
-          <div className={`relative w-full ${bookable ? "h-40" : "h-28"} rounded-2xl overflow-hidden`}>
+        {bookable && club.thumbnail_url && (
+          <div className="relative w-full h-40 rounded-2xl overflow-hidden">
             <Image src={club.thumbnail_url} alt={`${name} — ${areaZh}夜店${area === "busan" ? "" : "，首尔"}`} fill
               className="object-cover" sizes="(max-width: 640px) 100vw, 512px" priority />
           </div>
@@ -463,7 +468,7 @@ export default async function ZhClubDetailPage({
         )}
 
         <section>
-          <h2 className="text-[18px] font-black mb-1">{name} — 营业时间・入场费・地址</h2>
+          <h2 className="text-[18px] font-black mb-1">{name} — {fee ? "营业时间・入场费・地址" : "营业时间・地址"}</h2>
           <dl className="rounded-2xl bg-card border border-border px-4">
             {hours && fact(<Clock className="w-4 h-4" />, "营业时间", hours)}
             {fee && fact(<Ticket className="w-4 h-4" />, "入场费", fee)}
@@ -557,6 +562,8 @@ export default async function ZhClubDetailPage({
 
       </div>
 
+      {/* 예약 불가인데 추천 클럽이 있으면 바를 숨긴다 — 추천 카드 버튼과 경쟁(2026-12-18) */}
+      {(bookable || bookableSiblingCount === 0) && (
       <ClubStickyBar reveal={bookable}>
         <div className="flex items-stretch gap-2 w-full max-w-lg lg:max-w-[900px] mx-auto">
           {bookable ? (
@@ -565,10 +572,6 @@ export default async function ZhClubDetailPage({
               className="flex-[8] min-w-0 flex items-center justify-center py-3.5 rounded-xl bg-amber-500 text-black font-black text-[15px] hover:bg-amber-400 transition-colors">
               {seoBits.ctaShort}
             </Link>
-          ) : bookableSiblingCount > 0 ? (
-            // 비예약 — 특정 클럽 이름 대신 이 지역 예약 가능 목록으로(목록 기본 탭이 Bookable).
-            // "Book Groove & Spot instead · from ₩500k"는 JEJE 페이지에 남의 이름이 뜨고 모바일에서 잘렸다(2026-09-26).
-            <SeeBookableStickyButton lang="zh" href={listHref} className="flex-[8] min-w-0" />
           ) : (
             <div className="flex-[8] min-w-0">
               <BookingComingSoon lang="zh" />
@@ -582,13 +585,6 @@ export default async function ZhClubDetailPage({
           />
         </div>
       </ClubStickyBar>
-      {/* 예약 유도 팝업(3초 뒤 1회). 예약 안 되는 클럽은 같은 지역 폼으로 — 폼이 예약 가능한 클럽을 추천한다. */}
-      {/* 강남은 DM SEOUL 팝업(2026-12-04, DM 자기 페이지 제외), 그 외 지역은 컨시어지 팝업. 숨김 키 공유라 둘 중 하나만 뜬다. */}
-      {club.area === "강남" ? (
-        club.id !== DM_SEOUL_ID && <DmSpotlight lang="zh" placement="gangnam_club_detail" fromClubId={club.id} />
-      ) : bookable && (
-        // 예약 안 되는 클럽엔 팝업을 띄우지 않는다 — 371명 중 80%가 닫고 2.7%만 눌렀다(2026-12-18).
-        <BookPopup lang="zh" clubId={club.id} bookable={bookable} href={bookHref} />
       )}
     </div>
     </ForeignShell>

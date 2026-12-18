@@ -82,8 +82,11 @@ const T = {
     howItWorks: "How booking works",
     allFrom: (p: string) => `All from ${p}`,
     moreH3: (a: string) => `Other ${a} clubs you can book`,
-    notH2: (_n: string, a: string) => `Tables in ${a} we can arrange`,
-    notP: (n: string, a: string, k: number) => k > 0 ? `We can't arrange ${n} yet — these ${a} clubs we can.` : `We don't handle tables at ${n} yet. See which Seoul clubs we can book for you right now.`,
+    notP: (n: string, _a: string) => `We don't handle tables at ${n} yet. See which Seoul clubs we can book for you right now.`,
+    pickH2: (n: string) => `We don't book tables at ${n}`,
+    pickP: (a: string) => `Want a table in ${a}? This is our pick.`,
+    pickCta: (n: string) => `See tables at ${n}`,
+    pickMore: (a: string) => `More clubs in ${a}`,
     altFrom: "from",
     altBook: "Request",
     altDetails: "Details",
@@ -114,8 +117,11 @@ const T = {
     howItWorks: "予約の流れ",
     allFrom: (p: string) => `すべて${p}〜`,
     moreH3: (a: string) => `${a}で予約できる他のクラブ`,
-    notH2: (_n: string, a: string) => `${a}で手配できるテーブル`,
-    notP: (n: string, a: string, k: number) => k > 0 ? `${n}はまだお取り扱いしていません。` : `${n}のテーブルはまだお取り扱いしていません。今すぐ予約できるクラブをご覧ください。`,
+    notP: (n: string, _a: string) => `${n}のテーブルはまだお取り扱いしていません。今すぐ予約できるクラブをご覧ください。`,
+    pickH2: (n: string) => `${n}のテーブルは予約を承っていません`,
+    pickP: (a: string) => `${a}でテーブルをお探しなら、こちらがおすすめです。`,
+    pickCta: (n: string) => `${n}のテーブルを見る`,
+    pickMore: (a: string) => `${a}のほかのクラブ`,
     altFrom: "",
     altBook: "リクエスト",
     altDetails: "詳細",
@@ -146,8 +152,11 @@ const T = {
     howItWorks: "预订流程",
     allFrom: (p: string) => `均 ${p} 起`,
     moreH3: (a: string) => `${a}其他可预订的夜店`,
-    notH2: (_n: string, a: string) => `${a}可为您安排的卡座`,
-    notP: (n: string, a: string, k: number) => k > 0 ? `${n}暂不可安排。` : `我们目前还不能代订${n}的卡座。看看现在可以预订的夜店。`,
+    notP: (n: string, _a: string) => `我们目前还不能代订${n}的卡座。看看现在可以预订的夜店。`,
+    pickH2: (n: string) => `${n}暂不支持代订卡座`,
+    pickP: (a: string) => `想在${a}订卡座？推荐这家。`,
+    pickCta: (n: string) => `查看${n}的卡座`,
+    pickMore: (a: string) => `${a}其他夜店`,
     altFrom: "",
     altBook: "申请",
     altDetails: "详情",
@@ -179,8 +188,11 @@ const T = {
     howItWorks: "訂位流程",
     allFrom: (p: string) => `皆 ${p} 起`,
     moreH3: (a: string) => `${a}其他可訂包廂的夜店`,
-    notH2: (_n: string, a: string) => `${a}可為您安排的包廂`,
-    notP: (n: string, a: string, k: number) => k > 0 ? `${n}暫不可安排。` : `我們目前還不能代訂${n}的包廂。看看現在可以訂包廂的夜店。`,
+    notP: (n: string, _a: string) => `我們目前還不能代訂${n}的包廂。看看現在可以訂包廂的夜店。`,
+    pickH2: (n: string) => `${n}目前無法代訂包廂`,
+    pickP: (a: string) => `想在${a}訂包廂？推薦這家。`,
+    pickCta: (n: string) => `查看${n}的包廂`,
+    pickMore: (a: string) => `${a}其他夜店`,
     altFrom: "",
     altBook: "申請",
     altDetails: "詳情",
@@ -248,6 +260,52 @@ function AltCards({ alts, lang, rates, hidePrice = false, noBook = false }: { al
         </li>
       ))}
     </ul>
+  );
+}
+
+// 예약 안 되는 클럽 — 지역 추천(area_pick, 관리자 PICK) 1곳만 크게. 4곳을 나란히 두니 4%만 눌렀다(2026-12-18).
+// alts[0]이 추천이다: 페이지가 area_pick → 구글 리뷰 많은 순으로 정렬해 넘긴다.
+function AltPick({ name, areaLabel, alts, lang, rates }: { name: string; areaLabel: string; alts: AltClub[]; lang: SeoLang; rates?: KrwRates }) {
+  const t = T[lang];
+  const [pick, ...rest] = alts;
+  const local = localFirst(pick.from!, lang, rates);
+  return (
+    <section className="space-y-3">
+      <div>
+        <h2 className="text-[18px] font-black break-keep">{t.pickH2(name)}</h2>
+        <p className="text-[14px] text-muted-foreground mt-1 break-keep">{t.pickP(areaLabel)}</p>
+      </div>
+      {/* 사진은 왼쪽 정사각 — 가로 배너로 두면 버튼이 첫 화면(390×844) 밖으로 밀린다 */}
+      <Link href={pick.href} data-nf-track="alt_pick_cta" className="block rounded-2xl bg-card border border-amber-500/40 p-4">
+        <span className="flex items-center gap-3.5">
+          {pick.thumb && (
+            <span className="relative block shrink-0 w-20 h-20 rounded-xl overflow-hidden bg-muted">
+              <Image src={pick.thumb} alt="" fill sizes="80px" className="object-cover" />
+            </span>
+          )}
+          <span className="block min-w-0">
+            <span className="block text-[19px] font-black text-foreground leading-tight">{pick.name}</span>
+            {pick.rating != null && pick.rating >= MIN_SHOWN_RATING && (
+              <span className="mt-1 flex items-center gap-1 text-[13px] text-muted-foreground">
+                <Star className="w-3.5 h-3.5 fill-current text-brand-amber" />{pick.rating.toFixed(1)}
+                {pick.reviewCount ? <span>· {pick.reviewCount.toLocaleString()} {t.reviews}</span> : null}
+              </span>
+            )}
+            <span className="block mt-1 text-[15px] font-bold text-brand-amber tabular-nums">
+              {t.altFrom ? `${t.altFrom} ` : ""}{local ?? formatWon(pick.from!)}{t.altFrom ? "" : "~"}
+              {local && <span className="ml-1.5 text-[13px] font-normal text-muted-foreground">{formatWon(pick.from!)}</span>}
+            </span>
+          </span>
+        </span>
+        <span className="mt-3 block rounded-xl bg-amber-500 py-3.5 text-center text-[15px] font-black text-black">{t.pickCta(pick.name)} →</span>
+      </Link>
+      {rest.length > 0 && (
+        <details className="rounded-2xl bg-card border border-border px-4 py-3">
+          <summary className="cursor-pointer text-[14px] font-bold text-foreground">{t.pickMore(areaLabel)}</summary>
+          <div className="mt-3"><AltCards alts={rest} lang={lang} rates={rates} /></div>
+        </details>
+      )}
+    </section>
   );
 }
 
@@ -389,12 +447,11 @@ export function ClubBookingSection({
     );
   }
 
-  // 예약 불가 — 같은 지역에서 지금 잡을 수 있는 클럽을 가격과 함께.
+  // 예약 불가 — 이 지역 추천 1곳을 크게. 추천할 곳이 없으면 안내 문장만.
+  if (alts.length > 0) return <AltPick name={name} areaLabel={areaLabel} alts={alts} lang={lang} rates={rates} />;
   return (
-    <section className="rounded-2xl bg-card border border-border p-5 space-y-3">
-      {alts.length > 0 && <h2 className="text-[18px] font-black">{t.notH2(name, areaLabel)}</h2>}
-      <p className="text-[13px] text-muted-foreground leading-relaxed break-keep">{t.notP(name, areaLabel, alts.length)}</p>
-      {alts.length > 0 && <AltCards alts={alts} lang={lang} rates={rates} />}
+    <section className="rounded-2xl bg-card border border-border p-5">
+      <p className="text-[13px] text-muted-foreground leading-relaxed break-keep">{t.notP(name, areaLabel)}</p>
     </section>
   );
 }

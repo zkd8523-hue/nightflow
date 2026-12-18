@@ -14,7 +14,6 @@ import { ClubsClient } from "../../../en/clubs/ClubsClient";
 import { clubSlug } from "@/lib/clubs/slug";
 import { localizeReviews } from "@/lib/clubs/reviewI18n";
 import { isRatingShown, shownReviews } from "@/lib/clubs/ratingDisplay";
-import { DmSpotlight } from "@/components/foreign/DmSpotlight";
 
 type AreaSlug = "gangnam" | "hongdae" | "itaewon" | "busan" | "apgujeong";
 
@@ -433,7 +432,6 @@ export default async function ZhClubsAreaPage({
           })}
         </div>
       </nav>
-      {config.koreanArea === "강남" && <DmSpotlight lang="zh" placement="gangnam_club_list" />}
     </>
   );
 }
