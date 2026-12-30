@@ -39,7 +39,7 @@ Seomyeon is Busan's club street and its largest downtown. Visit Busan describes 
 
 Three Seomyeon clubs can be booked through NightFlow:
 
-- **Groove & Spot:** open nightly, hip-hop and EDM, buy one drink to enter.
+- **Groove & Spot:** open nightly, hip-hop and EDM, free admission. One drink per person is standard, waived if you follow @groovenspot on Instagram.
 - **BELPOS:** Fridays and Saturdays, no slippers.
 - **Azit:** Thursday to Sunday, opens around 1 a.m., ₩20,000 entry. A late second stop.
 

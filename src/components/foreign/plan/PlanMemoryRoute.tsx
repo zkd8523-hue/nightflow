@@ -39,7 +39,7 @@ async function loadClubs(route: Route): Promise<ClubRow[]> {
 
 // 부산 서면 3곳의 요일·입장 줄 — facts-nr-busan-s.md(나플 표기 기준). DB 컬럼 형식이 제각각이라 여기서만 고정 문구.
 const BUSAN_NOTE: Record<string, string> = {
-  "groove & spot": "Open nightly · hip-hop & EDM · buy 1 drink to enter",
+  "groove & spot": "Open nightly · hip-hop & EDM · free admission",
   belpos: "Fri–Sat · no slippers",
   azit: "Thu–Sun from ~1 a.m. · entry ₩20,000",
 };

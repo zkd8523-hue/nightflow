@@ -465,6 +465,13 @@ const FULL: Record<string, Partial<Record<Lang, string>>> = {
     zh: "2楼嘻哈区：周日至周四 21:30–5:30，周五、周六 21:00–7:00 ／ 3楼EDM区：周日至周四 23:00–5:30，周五、周六 23:00–7:00",
     "zh-tw": "2樓嘻哈區：週日至週四 21:30–5:30，週五、週六 21:00–7:00 ／ 3樓EDM區：週日至週四 23:00–5:30，週五、週六 23:00–7:00",
   },
+  // 클럽 측 메일 요청(2026-12-30): 일~목 마감 06:00, 공휴일 전날 추가. 위 옛 문구는 DB 교체 후 지워도 된다.
+  "2층 힙합존 월/화/수/목/일 21:30~06:00, 금/토 21:00~07:00 / 3층 EDM존 월/화/수/목/일 23:00~06:00, 금/토 23:00~07:00 / 공휴일 전날 21:00~07:00": {
+    en: "2F hip-hop: Sun–Thu 21:30–06:00, Fri–Sat 21:00–07:00 · 3F EDM: Sun–Thu 23:00–06:00, Fri–Sat 23:00–07:00 · Nights before Korean public holidays: 21:00–07:00",
+    ja: "2階ヒップホップ：日〜木 21:30〜6:00、金・土 21:00〜7:00 ／ 3階EDM：日〜木 23:00〜6:00、金・土 23:00〜7:00 ／ 韓国の祝日前日 21:00〜7:00",
+    zh: "2楼嘻哈区：周日至周四 21:30–6:00，周五、周六 21:00–7:00 ／ 3楼EDM区：周日至周四 23:00–6:00，周五、周六 23:00–7:00 ／ 韩国公休日前一天 21:00–7:00",
+    "zh-tw": "2樓嘻哈區：週日至週四 21:30–06:00，週五、週六 21:00–07:00 ／ 3樓EDM區：週日至週四 23:00–06:00，週五、週六 23:00–07:00 ／ 公休日前一天 21:00–07:00",
+  },
   "목·금·토·일 정상영업 (공휴일 전날 당일 오픈)": {
     en: "Open Thu–Sun (also open the night before public holidays)",
     ja: "木〜日営業（祝日前日も営業）",
@@ -490,6 +497,12 @@ const FULL: Record<string, Partial<Record<Lang, string>>> = {
     ja: "1ドリンク注文制・2階禁煙／3階電子タバコ可",
     zh: "需点一杯饮品 · 2楼禁烟 / 3楼可电子烟",
     "zh-tw": "需點一杯飲品 · 2樓禁菸 / 3樓可電子菸",
+  },
+  "입장료 무료 · 1인 1잔 주문 기본 (인스타그램 @groovenspot 팔로우 시 면제) · 2층 금연 / 3층 전자담배 OK": {
+    en: "Free admission · One drink per person is standard, waived if you follow @groovenspot on Instagram · No smoking on 2F · E-cigarettes OK on 3F",
+    ja: "入場無料・1人1ドリンク注文が基本（Instagram @groovenspot をフォローすると免除）・2階禁煙／3階電子タバコ可",
+    zh: "免费入场 · 每人基本消费一杯饮品，关注 Instagram @groovenspot 即可免除 · 2楼禁烟 / 3楼可电子烟",
+    "zh-tw": "入場費：免費 · 每人基本消費一杯飲品，追蹤 Instagram @groovenspot 即可免除 · 2樓禁菸 / 3樓可電子菸",
   },
   "입장료 10,000원 (여성 입장료 면제, 래퍼 라이브 공연 시 변동)": {
     en: "₩10,000 entry (free for women; varies on live rap show nights)",
